@@ -1,0 +1,147 @@
+{% extends 'layouts/application.html' %}
+{% block content %}
+
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li><a href="/"> Inicio</a><i class="fa fa-circle"></i></li>
+        <li><span>Configuración Básica</span></li>
+    </ul>
+</div>
+<br>
+<div class="row">
+    <div class="col-md-12">
+        <div class="portlet light bordered">
+            <div class="portlet-title">
+                <div class="caption font-dark"><i class="fa fa-cog font-dark"></i>
+                    <span class="caption-subject bold uppercase">Configuración Básica</span>
+                </div>
+            </div>
+            <div class="portlet-body">
+                <div class="row">
+                    <div class="col-md-9">
+                        <!-- div class="form-group"><label class="col-md-6"><input id="false_resolution"
+                                    name="required_resolutions" onclick="window.location='/config_resolutions'"
+                                    type="radio" value="false"> No requiero el manejo de resoluciones de
+                                venta</label><label class="col-md-6"><input checked="" id="true_resolution"
+                                    name="required_resolutions" type="radio" value="true"> Requiero el manejo de
+                                resoluciones de venta</label></div -->
+                        <div class="col-md-12">
+                            <form class="edit_resolution" id="new_resolution" {% if resolution %} action="/configs/resolutions/{{resolution.id}}/edit" {% endif %} action="/configs/resolutions/new"
+                                accept-charset="UTF-8" method="post"><input name="utf8" type="hidden" value="✓"><input
+                                    type="hidden" name="_method" value="patch">
+                                {% csrf_token %}
+                                <div class="form-horizontal">
+                                    <div class="col-md-12">
+                                        <span class="bold uppercase">Resolución</span>
+                                    </div>
+                                    <br>
+                                    <br>
+                                    <div class="form-group"><label class="col-md-3 control-label"
+                                            for="resolution_Número de resolución">Número de resolución <span
+                                                class="required">*</span></label>
+                                        <div class="col-md-9"><input class="form-control" type="text"
+                                                placeholder="Ingrese N° resolución" value="{{resolution.number_resolutions}}"
+                                                name="resolution[number_resolutions]"
+                                                id="resolution_number_resolutions"></div>
+                                    </div>
+                                    <div class="form-group"><label class="col-md-3 control-label"
+                                            for="resolution_Fecha resolución">Fecha resolución <span
+                                                class="required">*</span></label>
+                                        <div class="col-md-9">
+                                            <div class="input-group date date_picker"><input class="form-control"
+                                                    type="text" value="{{resolution.date|slugify}}" name="resolution[date]"
+                                                    id="resolution_date"><span class="input-group-addon"><span
+                                                        class="fa fa-calendar"></span></span></div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group"><label class="col-md-3 control-label"
+                                            for="resolution_Fecha Vencimiento">Fecha Vencimiento <span
+                                                class="required">*</span></label>
+                                        <div class="col-md-9">
+                                            <div class="input-group date date_picker"><input class="form-control"
+                                                    type="text" value="{{resolution.date_expiration|slugify}}" name="resolution[date_expiration]"
+                                                    id="resolution_date_expiration"><span
+                                                    class="input-group-addon"><span
+                                                        class="fa fa-calendar"></span></span></div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="col-md-3 control-label" for="resolution_Habilitada">Habilitada?</label>
+                                        <div class="col-md-6">
+                                            <input name="resolution[state]" type="hidden" value="{{resolution.state}}">
+                                            <div class="bootstrap-switch-container" style="width: 99px; margin-left: 0px;">
+                                                <input class="make-switch" data-size="small" data-on-text="si" data-off-text="no" type="checkbox" {% if resolution.state == 1 %} data-switch="true" {% endif %} name="resolution[state]" id="resolution_state">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <br>
+                                    <div class="col-md-12">
+                                        <span class="bold uppercase">Numeración de Factura</span>
+                                    </div>
+                                    <br>
+                                    <br>
+                                    <div class="form-group"><label class="col-md-3 control-label"
+											for="resolutions_code_Prefijo">Prefijo <span
+												class="required">*</span></label>
+										<div class="col-md-6"><input class="form-control" type="text"
+												placeholder="Ingrese prefijo" name="resolutions_code[prefix]"
+												id="resolutions_code_prefix" value="{{resolutionCodes.prefix}}"></div>
+									</div>
+									<div class="form-group"><label class="col-md-3 control-label"
+											for="resolutions_code_Número inicial">Número inicial <span
+												class="required">*</span></label>
+										<div class="col-md-6"><input class="form-control spinner" type="text"
+												placeholder="Ingrese número inicial"
+												name="resolutions_code[number_start]"
+												id="resolutions_code_number_start" value="{{resolutionCodes.number_start}}"></div>
+									</div>
+									<div class="form-group"><label class="col-md-3 control-label"
+											for="resolutions_code_Número final">Número final <span
+												class="required">*</span></label>
+										<div class="col-md-6"><input class="form-control" type="text"
+												placeholder="Ingrese número final"
+												name="resolutions_code[number_end]"
+												id="resolutions_code_number_end" value="{{resolutionCodes.number_end}}"></div>
+									</div>
+									<div class="form-group"><label class="col-md-3 control-label"
+											for="resolutions_code_Número actual">Número actual <span
+												class="required">*</span></label>
+										<div class="col-md-6"><input class="form-control" type="text"
+												placeholder="Ingrese número actual"
+												name="resolutions_code[current_number]"
+                                                       id="resolutions_code_current_number" value="{{resolutionCodes.current_number}}"></div>
+									</div>
+                                    <br>
+                                    <br>
+                                    <div class="form-actions pull-right">
+                                        <button class="btn btn-primary" type="submit">Guardar</button>&nbsp;
+                                        <a class="btn red" href="/configs/resolutions">Cancelar</a>
+                                    </div>
+                                </div>
+                            </form>
+                            <hr>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <ul class="nav pull-right">
+                            <li style="padding-left: 10px;"><a href="/configs/general">General</a></li>
+                            <li style="padding-left: 10px;"><a href="/configs/resolutions">Resoluciones</a></li>
+                            <li style="padding-left: 10px;"><a href="/configs/consecutives">Consecutivos</a></li>
+                            <span>Cuentas</span>
+                            <li style="padding-left: 10px;"><a href="/configs/accounts/banks">Bancos</a></li>
+                            <li style="padding-left: 10px;"><a href="/configs/accounts/boxes">Cajas</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function(){
+        ConfigResolution.init_new_resolution();
+    })
+</script>
+
+{% endblock %}

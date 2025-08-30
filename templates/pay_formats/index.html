@@ -1,0 +1,65 @@
+{% extends 'layouts/application.html' %}
+{% block content %}
+
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li><a href="/"> Inicio</a><i class="fa fa-circle"></i><a href="/"> Parametrizacion</a><i
+                class="fa fa-circle"></i></li>
+        <li><span>Formas de pago</span></li>
+    </ul>
+</div>
+<br>
+<div class="row">
+    <div class="col-md-12">
+        <div class="portlet light bordered">
+            <div class="portlet-title">
+                <div class="caption font-dark"><i class="fa fa-cog font-dark"></i><span
+                        class="caption-subject bold uppercase">Formas de pago</span></div>
+                <div class="actions">
+                    <div class="btn-group"><a class="btn red btn-outline btn-circle" data-toggle="dropdown"
+                            href="javascript:;"><i class="fa fa-share"></i><span class="hidden-xs">Acciones</span><i
+                                class="fa fa-angle-down"></i></a>
+                        <ul class="dropdown-menu pull-right">
+                            <li><a class="tool-action" data-action="1" href="/parameters/pay_formats/new"><i
+                                        class="fa fa-check"></i>Agregar</a></li>
+                            <li><a class="tool-action" data-action="2" href="javascript:;"><i
+                                        class="fa fa-file"></i>PDF</a></li>
+                            <li><a class="tool-action" data-action="3"
+                                    href="/pay_formats?action=index&amp;controller=pay_formats&amp;format=xlsx&amp;per_page=4"><i
+                                        class="fa fa-file-excel-o"></i>Excel</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="portlet-body">
+                <div class="text-right">
+                    <form class="form-inline" id="pay_format_search" action="/parameters/pay_formats" accept-charset="UTF-8"
+                        method="get"><input name="utf8" type="hidden" value="✓">
+                        <div class="form-group"><input type="submit" name="commit" value="Buscar"
+                                class="btn btn-primary" data-disable-with="Buscar"><input placeholder="Buscar"
+                                class="form-control" type="search" name="q[name_cont]" id="q_name_cont"></div>
+                    </form>
+                </div>
+                <table class="table table-striped table-bordered table-hover">
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th colspan="2">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for payFormat in payFormats %}
+                        <tr>
+                            <td>{{payFormat.name}}</td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table><br>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

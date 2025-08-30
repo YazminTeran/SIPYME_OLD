@@ -1,0 +1,750 @@
+from django.db import models
+from django.contrib.auth.base_user import AbstractBaseUser, BaseUserManager
+from django.contrib.auth.models import PermissionsMixin
+
+class ArInternalMetadata(models.Model):
+    key = models.CharField(primary_key=True, max_length=255)
+    value = models.CharField(max_length=255, blank=True, null=True)
+    created_at = models.DateTimeField()
+    updated_at = models.DateTimeField()
+
+    class Meta:
+        db_table = 'ar_internal_metadata'
+
+class Countries(models.Model):
+    id = models.BigAutoField(primary_key=True)
+    name = models.CharField(max_length=255, blank=True, null=True)
+    created_at = models.DateTimeField()
+    updated_at = models.DateTimeField()
+
+    class Meta:
+        db_table = 'countries'
+
+class Departments(models.Model):
+    id = models.BigAutoField(primary_key=True)
+    name = models.CharField(max_length=255, blank=True, null=True)
+    country = models.ForeignKey(Countries, on_delete=models.CASCADE, null=True)
+    capital = models.CharField(max_length=255, blank=True, null=True)
+    created_at = models.DateTimeField()
+    updated_at = models.DateTimeField()
+
+    class Meta:
+        db_table = 'departments'
+
+class Cities(models.Model):
+    id = models.BigAutoField(primary_key=True)
+    name = models.CharField(max_length=255, blank=True, null=True)
+    department = models.ForeignKey(Departments, on_delete=models.CASCADE, null=True)
+    created_at = models.DateTimeField()
+    updated_at = models.DateTimeField()
+
+    class Meta:
+        db_table = 'cities'
+
+class Enterprises(models.Model):
+    id = models.BigAutoField(primary_key=True)
+    name = models.CharField(max_length=255, blank=True, null=True)
+    type_doc = models.CharField(max_length=255, blank=True, null=True)
+    number_doc = models.CharField(max_length=255, blank=True, null=True)
+    business_name = models.CharField(max_length=255, blank=True, null=True)
+    regiman_id = models.IntegerField(blank=True, null=True)
+    sector = models.IntegerField(blank=True, null=True)
+    tradename = models.CharField(max_length=255, blank=True, null=True)
+    representative_first_name = models.CharField(max_length=255, blank=True, null=True)
+    representative_second_name = models.CharField(max_length=255, blank=True, null=True)
+    representative_first_surname = models.CharField(max_length=255, blank=True, null=True)
+    representative_second_surname = models.CharField(max_length=255, blank=True, null=True)
+    representative_type_doc = models.CharField(max_length=255, blank=True, null=True)
+    representative_number_doc = models.CharField(max_length=255, blank=True, null=True)
+    address_enterprise = models.CharField(max_length=255, blank=True, null=True)
+    city = models.ForeignKey(Cities, on_delete=models.CASCADE, blank=True, null=True)
+    email_enterprise = models.CharField(max_length=255, blank=True, null=True)
+    phone_1 = models.CharField(max_length=255, blank=True, null=True)
+    phone_2 = models.CharField(max_length=255, blank=True, null=True)
+    cellphone = models.CharField(max_length=255, blank=True, null=True)
+    webpage = models.CharField(max_length=255, blank=True, null=True)
+    twitter = models.CharField(max_length=255, blank=True, null=True)
+    facebook = models.CharField(max_length=255, blank=True, null=True)
+    logo_document = models.CharField(max_length=255, blank=True, null=True)
+    logo_pos = models.CharField(max_length=255, blank=True, null=True)
+    logo_red_social = models.CharField(max_length=255, blank=True, null=True)
+    created_at = models.DateTimeField()
+    updated_at = models.DateTimeField()
+
+    class Meta:
+        db_table = 'enterprises'
+
+class PucClasses(models.Model):
+    id = models.BigAutoField(primary_key=True)
+    name = models.CharField(max_length=255, blank=True, null=True)
+    code = models.CharField(max_length=255, blank=True, null=True)
+    created_at = models.DateTimeField()
+    updated_at = models.DateTimeField()
+    enterprise = models.ForeignKey(Enterprises, on_delete=models.CASCADE, blank=True, null=True)
+
+    class Meta:
+        db_table = 'puc_classes'
+
+class Taxes(models.Model):
+    id = models.BigAutoField(primary_key=True)
+    name = models.CharField(max_length=255, blank=True, null=True)
+    description = models.TextField(blank=True, null=True)
+    percentage = models.FloatField(blank=True, null=True)
+    type_tax = models.IntegerField(blank=True, null=True)
+    is_admin = models.IntegerField(blank=True, null=True)
+    enterprise = models.ForeignKey(Enterprises, on_delete=models.CASCADE, blank=True, null=True)
+    created_at = models.DateTimeField()
+    updated_at = models.DateTimeField()
+
+    class Meta:
+        db_table = 'taxes'
+
+class Units(models.Model):
+    id = models.BigAutoField(primary_key=True)
+    name = models.CharField(max_length=255, blank=True, null=True)
+    description = models.TextField(blank=True, null=True)
+    is_admin = models.IntegerField(blank=True, null=True)
+    enterprise = models.ForeignKey(Enterprises, on_delete=models.CASCADE, blank=True, null=True)
+    created_at = models.DateTimeField()
+    updated_at = models.DateTimeField()
+
+    class Meta:
+        db_table = 'units'
+
+class Regimen(models.Model):
+    id = models.BigAutoField(primary_key=True)
+    name = models.CharField(max_length=255, blank=True, null=True)
+    enterprise = models.ForeignKey(Enterprises ,on_delete = models.CASCADE, null=True)
+    created_at = models.DateTimeField()
+    updated_at = models.DateTimeField()
+
+    class Meta:
+        db_table = 'regimen'
+
+class Rols(models.Model):
+    id = models.BigAutoField(primary_key=True)
+    name = models.CharField(max_length=255, blank=True, null=True)
+    is_admin = models.IntegerField(blank=True, null=True)
+    enterprise = models.ForeignKey(Enterprises ,on_delete = models.CASCADE, null=True)
+    created_at = models.DateTimeField()
+    updated_at = models.DateTimeField()
+
+    class Meta:
+        db_table = 'rols'
+
+#class Users(models.Model):
+#    id = models.BigAutoField(primary_key=True)
+#    email = models.CharField(unique=True, max_length=255)
+#    created_at = models.DateTimeField()
+#    updated_at = models.DateTimeField()
+#
+#    class Meta:
+#        db_table = 'users'
+
+class CustomUserManager(BaseUserManager):
+    """custom user manager class"""
+    use_in_migration = True
+
+    def _create_user(self, email, password, **extra_fields):
+        """
+        Creates and saves a User with the given email and password.
+        """
+        if not email:
+            raise ValueError('The given email must be set')
+        email = self.normalize_email(email)
+        user = self.model(email=email, **extra_fields)
+        user.set_password(password)
+        user.save(using=self._db)
+        return user
+
+    def create_user(self, email, password=None, **extra_fields):
+        extra_fields.setdefault('is_superuser', False)
+        return self._create_user(email, password, **extra_fields)
+
+    def create_superuser(self, email, password, **extra_fields):
+        extra_fields.setdefault('is_superuser', True)
+
+        if extra_fields.get('is_superuser') is not True:
+            raise ValueError('Superuser must have is_superuser=True.')
+
+        return self._create_user(email, password, **extra_fields)
+
+class User(AbstractBaseUser, PermissionsMixin):
+    """ Custom user model class"""
+    email = models.EmailField(unique=True, default='')
+    name = models.CharField(max_length=50, blank=False)
+    last_name = models.CharField(max_length=255, blank=True, null=True)
+    rol = models.ForeignKey(Rols, on_delete=models.CASCADE, blank=True, null=True)
+    enterprise = models.ForeignKey(Enterprises, on_delete=models.CASCADE, blank=True, null=True)
+    is_superadmin = models.BooleanField(default=False)
+    is_active = models.BooleanField(default=True)
+    is_staff = models.BooleanField(default=True)
+    created_at = models.DateTimeField(null=True)
+    updated_at = models.DateTimeField(null=True)
+
+    USERNAME_FIELD = 'email'
+    REQUIRED_FIELDS = ['name', 'enterprise', 'rol']
+    objects = CustomUserManager()
+
+    class Meta:
+        verbose_name = 'Usuario'
+        verbose_name_plural = 'Usuarios'
+
+    def __str__(self):
+        return self.email
+
+class PayFormats(models.Model):
+    id = models.BigAutoField(primary_key=True)
+    name = models.CharField(max_length=255, blank=True, null=True)
+    is_admin = models.IntegerField(blank=True, null=True)
+    enterprise = models.ForeignKey(Enterprises, on_delete=models.CASCADE, blank=True, null=True)
+    number_day = models.CharField(max_length=255, blank=True, null=True)
+    created_at = models.DateTimeField()
+    updated_at = models.DateTimeField()
+
+    class Meta:
+        db_table = 'pay_formats'
+
+class ThirdParties(models.Model):
+    id = models.BigAutoField(primary_key=True)
+    first_name = models.CharField(max_length=255, blank=True, null=True)
+    last_name = models.CharField(max_length=255, blank=True, null=True)
+    type_doc = models.IntegerField(blank=True, null=True)
+    number_doc = models.CharField(max_length=255, blank=True, null=True)
+    phone_1 = models.CharField(max_length=255, blank=True, null=True)
+    phone_2 = models.CharField(max_length=255, blank=True, null=True)
+    cellphone = models.CharField(max_length=255, blank=True, null=True)
+    city = models.ForeignKey(Cities, on_delete = models.CASCADE, blank=True, null=True)
+    email = models.CharField(max_length=255, blank=True, null=True)
+    business_name = models.CharField(max_length=255, blank=True, null=True)
+    regimen = models.ForeignKey(Regimen, on_delete = models.CASCADE, blank=True, null=True)
+    #list_price = models.ForeignKey(ListPrices, on_delete = models.CASCADE, blank=True, null=True)
+    observation = models.TextField(blank=True, null=True)
+    seller = models.ForeignKey(User, on_delete = models.CASCADE, blank=True, null=True)
+    pay_format = models.ForeignKey(PayFormats, on_delete = models.CASCADE, blank=True, null=True)
+    credit_coupe = models.FloatField(blank=True, null=True)
+    webpage = models.CharField(max_length=255, blank=True, null=True)
+    twitter = models.CharField(max_length=255, blank=True, null=True)
+    facebook = models.CharField(max_length=255, blank=True, null=True)
+    address = models.CharField(max_length=255, blank=True, null=True)
+    enterprise = models.ForeignKey(Enterprises, on_delete = models.CASCADE, blank=True, null=True)
+    name_2 = models.CharField(max_length=255, blank=True, null=True)
+    last_2 = models.CharField(max_length=255, blank=True, null=True)
+    retention_agent_id = models.IntegerField(blank=True, null=True)
+    created_at = models.DateTimeField()
+    updated_at = models.DateTimeField()
+    type = models.CharField(max_length=255, blank=True, null=True)
+
+    class Meta:
+        db_table = 'third_parties'
+
+class Resolutions(models.Model):
+    id = models.BigAutoField(primary_key=True)
+    enterprise = models.ForeignKey(Enterprises, on_delete=models.CASCADE, blank=True, null=True)
+    required = models.IntegerField(blank=True, null=True)
+    number_resolutions = models.CharField(max_length=255, blank=True, null=True)
+    date = models.DateField(blank=True, null=True)
+    date_expiration = models.DateField(blank=True, null=True)
+    state = models.IntegerField(blank=True, null=True)
+    created_at = models.DateTimeField()
+    updated_at = models.DateTimeField()
+
+    class Meta:
+        db_table = 'resolutions'
+
+
+class ResolutionsCodes(models.Model):
+    id = models.BigAutoField(primary_key=True)
+    resolution = models.ForeignKey(Resolutions, on_delete=models.CASCADE, blank=True, null=True)
+    prefix = models.CharField(max_length=255, blank=True, null=True)
+    number_start = models.CharField(max_length=255, blank=True, null=True)
+    number_end = models.CharField(max_length=255, blank=True, null=True)
+    current_number = models.IntegerField(blank=True, null=True)
+    created_at = models.DateTimeField()
+    updated_at = models.DateTimeField()
+
+    class Meta:
+        db_table = 'resolutions_codes'
+
+class Bills(models.Model):
+    id = models.BigAutoField(primary_key=True)
+    code = models.CharField(max_length=255, blank=True, null=True)
+    email = models.CharField(max_length=255, blank=True, null=True)
+    code_auto = models.IntegerField(blank=True, null=True)
+    third_party = models.ForeignKey(ThirdParties, on_delete=models.CASCADE, blank=True, null=True)
+    status = models.CharField(max_length=255, blank=True, null=True)
+    seller = models.ForeignKey(User, on_delete=models.CASCADE, blank=True, null=True)
+    message = models.TextField(blank=True, null=True)
+    observation = models.TextField(blank=True, null=True)
+    services = models.TextField(blank=True, null=True)
+    date_bill = models.DateTimeField(blank=True, null=True)
+    address = models.CharField(max_length=255, blank=True, null=True)
+    list_default_client = models.IntegerField(blank=True, null=True)
+    enterprise = models.ForeignKey(Enterprises, on_delete=models.CASCADE, blank=True, null=True)
+    type_bill_id = models.IntegerField(blank=True, null=True)
+    prefix = models.ForeignKey(ResolutionsCodes, on_delete=models.CASCADE, blank=True, null=True)
+    pay_format_id = models.IntegerField(blank=True, null=True)
+    date_due = models.DateField(blank=True, null=True)
+    provider_id = models.IntegerField(blank=True, null=True)
+    state = models.IntegerField(blank=True, null=True)
+    bill = models.ForeignKey('self', on_delete=models.CASCADE, blank=True, null=True)
+    created_at = models.DateTimeField()
+    updated_at = models.DateTimeField()
+    type = models.CharField(max_length=255, blank=True, null=True)
+    total = models.FloatField(blank=True, null=True)
+    subtotal = models.FloatField(blank=True, null=True)
+    discount = models.FloatField(blank=True, null=True)
+    total_pay = models.FloatField(blank=True, null=True)
+    taxable_base = models.FloatField(blank=True, null=True)
+    concept_id = models.IntegerField(blank=True, null=True)
+
+    class Meta:
+        db_table = 'bills'
+
+class ConfigResolutions(models.Model):
+    id = models.BigAutoField(primary_key=True)
+    enterprise = models.ForeignKey(Enterprises, on_delete=models.CASCADE, blank=True, null=True)
+    required = models.IntegerField(blank=True, null=True)
+    created_at = models.DateTimeField()
+    updated_at = models.DateTimeField()
+
+    class Meta:
+        db_table = 'config_resolutions'
+
+
+class Configs(models.Model):
+    id = models.BigAutoField(primary_key=True)
+    name_config = models.CharField(max_length=255, blank=True, null=True)
+    value = models.CharField(max_length=255, blank=True, null=True)
+    enterprise = models.ForeignKey(Enterprises, on_delete=models.CASCADE, blank=True, null=True)
+    type_config = models.IntegerField(blank=True, null=True)
+    created_at = models.DateTimeField()
+    updated_at = models.DateTimeField()
+
+    class Meta:
+        db_table = 'configs'
+
+
+class Consecutives(models.Model):
+    id = models.BigAutoField(primary_key=True)
+    enterprise = models.ForeignKey(Enterprises, on_delete=models.CASCADE, blank=True, null=True)
+    type_bill = models.IntegerField(blank=True, null=True)
+    current_number = models.IntegerField(blank=True, null=True)
+    prefix = models.CharField(max_length=255, blank=True, null=True)
+    required_prefix = models.IntegerField(blank=True, null=True)
+    created_at = models.DateTimeField()
+    updated_at = models.DateTimeField()
+
+    class Meta:
+        db_table = 'consecutives'
+
+
+class Contacts(models.Model):
+    id = models.BigAutoField(primary_key=True)
+    third_party = models.ForeignKey(ThirdParties, on_delete=models.CASCADE, blank=True, null=True)
+    first_name = models.CharField(max_length=255, blank=True, null=True)
+    phone = models.CharField(max_length=255, blank=True, null=True)
+    cellphone = models.CharField(max_length=255, blank=True, null=True)
+    email = models.CharField(max_length=255, blank=True, null=True)
+    twitter = models.CharField(max_length=255, blank=True, null=True)
+    facebook = models.CharField(max_length=255, blank=True, null=True)
+    created_at = models.DateTimeField()
+    updated_at = models.DateTimeField()
+
+    class Meta:
+        db_table = 'contacts'
+
+class Sections(models.Model):
+    id = models.BigAutoField(primary_key=True)
+    name = models.CharField(max_length=255, blank=True, null=True)
+    description = models.TextField(blank=True, null=True)
+    is_admin = models.IntegerField(blank=True, null=True)
+    enterprise = models.ForeignKey(Enterprises, on_delete=models.CASCADE, blank=True, null=True)
+    created_at = models.DateTimeField()
+    updated_at = models.DateTimeField()
+
+    class Meta:
+        db_table = 'sections'
+
+
+class Families(models.Model):
+    id = models.BigAutoField(primary_key=True)
+    name = models.CharField(max_length=255, blank=True, null=True)
+    description = models.TextField(blank=True, null=True)
+    section = models.ForeignKey(Sections, on_delete=models.CASCADE, blank=True, null=True)
+    is_admin = models.IntegerField(blank=True, null=True)
+    enterprise = models.ForeignKey(Enterprises, on_delete=models.CASCADE, blank=True, null=True)
+    created_at = models.DateTimeField()
+    updated_at = models.DateTimeField()
+
+    class Meta:
+        db_table = 'families'
+
+
+class FileBills(models.Model):
+    id = models.BigAutoField(primary_key=True)
+    bill = models.ForeignKey(Bills, on_delete=models.CASCADE, blank=True, null=True)
+    file_attachment = models.CharField(max_length=255, blank=True, null=True)
+    created_at = models.DateTimeField()
+    updated_at = models.DateTimeField()
+
+    class Meta:
+        db_table = 'file_bills'
+
+
+class FileImports(models.Model):
+    id = models.BigAutoField(primary_key=True)
+    name = models.CharField(max_length=255, blank=True, null=True)
+    file_attachment = models.CharField(max_length=255, blank=True, null=True)
+    enterprise = models.ForeignKey(Enterprises, on_delete=models.CASCADE, blank=True, null=True)
+    created_at = models.DateTimeField()
+    updated_at = models.DateTimeField()
+
+    class Meta:
+        db_table = 'file_imports'
+
+
+
+class Groups(models.Model):
+    id = models.BigAutoField(primary_key=True)
+    name = models.CharField(max_length=255, blank=True, null=True)
+    code = models.CharField(max_length=255, blank=True, null=True)
+    puc_class = models.ForeignKey(PucClasses, on_delete=models.CASCADE, blank=True, null=True)
+    full_code = models.CharField(max_length=255, blank=True, null=True)
+    created_at = models.DateTimeField()
+    updated_at = models.DateTimeField()
+    enterprise = models.ForeignKey(Enterprises, on_delete=models.CASCADE, blank=True, null=True)
+
+    class Meta:
+        db_table = 'groups'
+
+class Accounts(models.Model):
+    id = models.BigAutoField(primary_key=True)
+    name = models.CharField(max_length=255, blank=True, null=True)
+    code = models.CharField(max_length=255, blank=True, null=True)
+    group = models.ForeignKey(Groups, on_delete=models.CASCADE, null=True)
+    full_code = models.CharField(max_length=255, blank=True, null=True)
+    created_at = models.DateTimeField()
+    updated_at = models.DateTimeField()
+    enterprise = models.ForeignKey(Enterprises, on_delete=models.CASCADE, blank=True, null=True)
+
+    class Meta:
+        db_table = 'accounts'
+
+
+class ListPriceMovements(models.Model):
+    id = models.BigAutoField(primary_key=True)
+    service_movement_id = models.IntegerField(blank=True, null=True)
+    list_price_value_id = models.IntegerField(blank=True, null=True)
+    margin = models.FloatField(blank=True, null=True)
+    predetermined = models.IntegerField(blank=True, null=True)
+    price_sold = models.FloatField(blank=True, null=True)
+    price_sold_tax = models.FloatField(blank=True, null=True)
+    created_at = models.DateTimeField()
+    updated_at = models.DateTimeField()
+
+    class Meta:
+        db_table = 'list_price_movements'
+
+class Permissions(models.Model):
+    id = models.BigAutoField(primary_key=True)
+    subject_class = models.CharField(max_length=255, blank=True, null=True)
+    action = models.CharField(max_length=255, blank=True, null=True)
+    name_model = models.CharField(max_length=255, blank=True, null=True)
+    created_at = models.DateTimeField()
+    updated_at = models.DateTimeField()
+
+    class Meta:
+        db_table = 'permissions'
+
+
+class PermissionsRols(models.Model):
+    id = models.BigAutoField(primary_key=True)
+    permission = models.ForeignKey(Permissions, on_delete=models.CASCADE, blank=True, null=True)
+    rol = models.ForeignKey(Rols, on_delete=models.CASCADE, blank=True, null=True)
+    created_at = models.DateTimeField()
+    updated_at = models.DateTimeField()
+
+    class Meta:
+        db_table = 'permissions_rols'
+
+
+class Providers(models.Model):
+    id = models.BigAutoField(primary_key=True)
+    enterprise = models.ForeignKey(Enterprises, on_delete=models.CASCADE, blank=True, null=True)
+    first_name = models.CharField(max_length=255, blank=True, null=True)
+    last_name = models.CharField(max_length=255, blank=True, null=True)
+    phone = models.CharField(max_length=255, blank=True, null=True)
+    cellphone = models.CharField(max_length=255, blank=True, null=True)
+    state = models.IntegerField(blank=True, null=True)
+    created_at = models.DateTimeField()
+    updated_at = models.DateTimeField()
+
+    class Meta:
+        db_table = 'providers'
+
+class Retentions(models.Model):
+    id = models.BigAutoField(primary_key=True)
+    name = models.CharField(max_length=255, blank=True, null=True)
+    percentage = models.FloatField(blank=True, null=True)
+    description = models.TextField(blank=True, null=True)
+    retention_type = models.IntegerField(blank=True, null=True)
+    is_admin = models.IntegerField(blank=True, null=True)
+    enterprise = models.ForeignKey(Enterprises, on_delete=models.CASCADE, blank=True, null=True)
+    created_at = models.DateTimeField()
+    updated_at = models.DateTimeField()
+
+    class Meta:
+        db_table = 'retentions'
+
+class RetentionBills(models.Model):
+    id = models.BigAutoField(primary_key=True)
+    retention = models.ForeignKey(Retentions, on_delete=models.CASCADE, blank=True, null=True)
+    bill = models.ForeignKey(Bills, on_delete=models.CASCADE, blank=True, null=True)
+    retention_type = models.IntegerField(blank=True, null=True)
+    percentaje = models.FloatField(blank=True, null=True)
+    value = models.FloatField(blank=True, null=True)
+    created_at = models.DateTimeField()
+    updated_at = models.DateTimeField()
+
+    class Meta:
+        db_table = 'retention_bills'
+
+class SchemaMigrations(models.Model):
+    version = models.CharField(primary_key=True, max_length=255)
+
+    class Meta:
+        db_table = 'schema_migrations'
+
+class Services(models.Model):
+    id = models.BigAutoField(primary_key=True)
+    code = models.CharField(max_length=255, blank=True, null=True)
+    code_auto = models.IntegerField(blank=True, null=True)
+    barcode = models.CharField(max_length=255, blank=True, null=True)
+    reference = models.CharField(max_length=255, blank=True, null=True)
+    description = models.TextField(blank=True, null=True)
+    unit = models.ForeignKey(Units, on_delete=models.CASCADE, blank=True, null=True)
+    is_service = models.IntegerField(blank=True, null=True)
+    section = models.ForeignKey(Sections, on_delete=models.CASCADE, blank=True, null=True)
+    family = models.ForeignKey(Families, on_delete=models.CASCADE, blank=True, null=True)
+    cost_price = models.FloatField(blank=True, null=True)
+    average_price = models.FloatField(blank=True, null=True)
+    serial = models.IntegerField(blank=True, null=True)
+    color = models.IntegerField(blank=True, null=True)
+    size = models.IntegerField(blank=True, null=True)
+    name = models.CharField(max_length=255, blank=True, null=True)
+    tax = models.ForeignKey(Taxes, on_delete=models.CASCADE, blank=True, null=True)
+    price_tax = models.FloatField(blank=True, null=True)
+    enterprise = models.ForeignKey(Enterprises, on_delete=models.CASCADE)
+    provider = models.ForeignKey(ThirdParties, on_delete=models.CASCADE, blank=True, null=True)
+    status = models.CharField(max_length=255, blank=True, null=True)
+    created_at = models.DateTimeField()
+    updated_at = models.DateTimeField()
+
+    class Meta:
+        db_table = 'services'
+
+class ListPrices(models.Model):
+    id = models.BigAutoField(primary_key=True)
+    name = models.CharField(max_length=255, blank=True, null=True)
+    margin = models.FloatField(blank=True, null=True)
+    predetermined = models.IntegerField(blank=True, null=True)
+    enterprise = models.ForeignKey(Enterprises ,on_delete = models.CASCADE, null=True)
+    created_at = models.DateTimeField()
+    updated_at = models.DateTimeField()
+
+    class Meta:
+        db_table = 'list_prices'
+
+class ListPriceValues(models.Model):
+    id = models.BigAutoField(primary_key=True)
+    service = models.ForeignKey(Services, on_delete=models.CASCADE, blank=True, null=True)
+    list_price = models.ForeignKey(ListPrices, on_delete=models.CASCADE, blank=True, null=True)
+    margin = models.FloatField(blank=True, null=True)
+    predetermined = models.IntegerField(blank=True, null=True)
+    price_sold = models.FloatField(blank=True, null=True)
+    price_sold_tax = models.FloatField(blank=True, null=True)
+    created_at = models.DateTimeField()
+    updated_at = models.DateTimeField()
+
+    class Meta:
+        db_table = 'list_price_values'
+
+
+class FileServices(models.Model):
+    id = models.BigAutoField(primary_key=True)
+    service = models.ForeignKey(Services, on_delete=models.CASCADE, blank=True, null=True)
+    file_attachment = models.CharField(max_length=255, blank=True, null=True)
+    created_at = models.DateTimeField()
+    updated_at = models.DateTimeField()
+
+    class Meta:
+        db_table = 'file_services'
+
+class ServiceBills(models.Model):
+    id = models.BigAutoField(primary_key=True)
+    bill = models.ForeignKey(Bills, on_delete=models.CASCADE, blank=True, null=True)
+    service = models.ForeignKey(Services, on_delete=models.CASCADE, blank=True, null=True)
+    code = models.CharField(max_length=255, blank=True, null=True)
+    name = models.CharField(max_length=255, blank=True, null=True)
+    description = models.TextField(blank=True, null=True)
+    tax = models.ForeignKey(Taxes, on_delete=models.CASCADE, blank=True, null=True)
+    tax_name = models.CharField(max_length=255, blank=True, null=True)
+    percentage = models.FloatField(blank=True, null=True)
+    discount = models.FloatField(blank=True, null=True)
+    count = models.FloatField(blank=True, null=True)
+    cost_price = models.FloatField(blank=True, null=True)
+    barcode = models.CharField(max_length=255, blank=True, null=True)
+    row_id = models.IntegerField(blank=True, null=True)
+    created_at = models.DateTimeField()
+    updated_at = models.DateTimeField()
+    cost_price_tax = models.FloatField(blank=True, null=True)
+    total = models.FloatField(blank=True, null=True)
+    sub_total = models.FloatField(blank=True, null=True)
+    cost_price_with_discount = models.FloatField(blank=True, null=True)
+    last_average_price = models.FloatField(blank=True, null=True)
+    last_stock = models.IntegerField(blank=True, null=True)
+    average_price = models.FloatField(blank=True, null=True)
+
+    class Meta:
+        db_table = 'service_bills'
+
+class Stocks(models.Model):
+    id = models.BigAutoField(primary_key=True)
+    service = models.ForeignKey(Services, on_delete=models.CASCADE, blank=True, null=True)
+    count = models.IntegerField(blank=True, null=True)
+    enterprise = models.ForeignKey(Enterprises, on_delete=models.CASCADE, blank=True, null=True)
+    created_at = models.DateTimeField()
+    updated_at = models.DateTimeField()
+
+    class Meta:
+        db_table = 'stocks'
+
+class stockMovements(models.Model):
+    id = models.BigAutoField(primary_key=True)
+    stock = models.ForeignKey(Stocks, on_delete=models.CASCADE, blank=True, null=True)
+    enter = models.IntegerField(blank=True, null=True)
+    comes_out = models.IntegerField(blank=True, null=True)
+    balance = models.IntegerField(blank=True, null=True)
+    bill = models.ForeignKey(Bills, on_delete=models.CASCADE, blank=True, null=True)
+    created_at = models.DateTimeField()
+    updated_at = models.DateTimeField()
+
+    class Meta:
+        db_table = 'stock_movements'
+
+class SubAccounts(models.Model):
+    id = models.BigAutoField(primary_key=True)
+    name = models.CharField(max_length=255, blank=True, null=True)
+    code = models.CharField(max_length=255, blank=True, null=True)
+    account = models.ForeignKey(Accounts, on_delete=models.CASCADE, blank=True, null=True)
+    full_code = models.CharField(max_length=255, blank=True, null=True)
+    enterprise = models.ForeignKey(Enterprises, on_delete=models.CASCADE, blank=True, null=True)
+    created_at = models.DateTimeField()
+    updated_at = models.DateTimeField()
+
+    class Meta:
+        db_table = 'sub_accounts'
+
+class TaxRelations(models.Model):
+    id = models.BigAutoField(primary_key=True)
+    tax = models.ForeignKey(Taxes, on_delete=models.CASCADE, blank=True, null=True)
+    tax_simple_id = models.IntegerField(blank=True, null=True)
+    created_at = models.DateTimeField()
+    updated_at = models.DateTimeField()
+
+    class Meta:
+        db_table = 'tax_relations'
+
+class TempServices(models.Model):
+    id = models.BigAutoField(primary_key=True)
+    code = models.CharField(max_length=255, blank=True, null=True)
+    name = models.CharField(max_length=255, blank=True, null=True)
+    barcode = models.CharField(max_length=255, blank=True, null=True)
+    reference = models.CharField(max_length=255, blank=True, null=True)
+    description = models.TextField(blank=True, null=True)
+    unit = models.CharField(max_length=255, blank=True, null=True)
+    is_service = models.IntegerField(blank=True, null=True)
+    section = models.CharField(max_length=255, blank=True, null=True)
+    family = models.CharField(max_length=255, blank=True, null=True)
+    cost_price = models.FloatField(blank=True, null=True)
+    serial = models.IntegerField(blank=True, null=True)
+    color = models.IntegerField(blank=True, null=True)
+    size = models.IntegerField(blank=True, null=True)
+    tax = models.CharField(max_length=255, blank=True, null=True)
+    warning = models.TextField(blank=True, null=True)
+    status = models.IntegerField(blank=True, null=True)
+    enterprise = models.ForeignKey(Enterprises, on_delete=models.CASCADE, blank=True, null=True)
+    created_at = models.DateTimeField()
+    updated_at = models.DateTimeField()
+
+    class Meta:
+        db_table = 'temp_services'
+
+class TypeMovements(models.Model):
+    id = models.BigAutoField(primary_key=True)
+    name = models.CharField(max_length=255, blank=True, null=True)
+    cod_type_movement = models.CharField(max_length=255, blank=True, null=True)
+    inventory_affect = models.IntegerField(blank=True, null=True)
+    created_at = models.DateTimeField()
+    updated_at = models.DateTimeField()
+
+    class Meta:
+        db_table = 'type_movements'
+
+class PrefixBill(models.Model):
+    id = models.BigAutoField(primary_key=True)
+    bill = models.ForeignKey(Bills, on_delete=models.CASCADE, blank=True, null=True)
+    type = models.CharField(max_length=255, blank=True, null=True)
+    prefix = models.CharField(max_length=100, blank=True, null=True)
+    created_at = models.DateTimeField()
+    updated_at = models.DateTimeField()
+
+    class Meta:
+        db_table = 'prefix_bill'
+
+class ThirdAccounts(models.Model):
+    id = models.BigAutoField(primary_key=True)
+    name = models.CharField(max_length=255, blank=True, null=True)
+    code = models.CharField(max_length=255, blank=True, null=True)
+    sub_account = models.ForeignKey(SubAccounts, on_delete=models.CASCADE, blank=True, null=True)
+    full_code = models.CharField(max_length=255, blank=True, null=True)
+    initial_balance = models.FloatField(null = False)
+    enterprise = models.ForeignKey(Enterprises, on_delete=models.CASCADE, blank=True, null=False)
+    created_at = models.DateTimeField()
+    updated_at = models.DateTimeField()
+
+    class Meta:
+        db_table = 'third_accounts'
+
+class AccountMovements(models.Model):
+    id = models.BigAutoField(primary_key=True)
+    puc_class = models.ForeignKey(PucClasses, on_delete=models.CASCADE, blank=True, null=True)
+    puc_group = models.ForeignKey(Groups, on_delete=models.CASCADE, blank=True, null=True)
+    puc_account = models.ForeignKey(Accounts, on_delete=models.CASCADE, blank=True, null=True)
+    puc_sub_account = models.ForeignKey(SubAccounts, on_delete=models.CASCADE, blank=True, null=True)
+    puc_third_account= models.ForeignKey(ThirdAccounts, on_delete=models.CASCADE, blank=True, null=True)
+    value_debit = models.FloatField(null = False)
+    value_credit = models.FloatField(null = False)
+    enterprise = models.ForeignKey(Enterprises, on_delete=models.CASCADE, blank=True, null=False)
+    bill = models.ForeignKey(Bills, blank=True, null=True, on_delete=models.CASCADE)
+    state = models.CharField(max_length = 50,null = True)
+    created_at = models.DateTimeField()
+    updated_at = models.DateTimeField()
+
+    class Meta:
+        db_table = 'account_movements'
+
+class Payments(models.Model):
+    id = models.BigAutoField(primary_key=True)
+    method_id = models.IntegerField(blank=True, null=True)
+    transaction_number = models.BigIntegerField(blank=True, null=True)
+    account = models.CharField(max_length = 50,null = True)
+    ammount = models.FloatField(null=True, blank=True)
+    bill = models.ForeignKey(Bills, on_delete=models.CASCADE, blank=True, null=False)
+    created_at = models.DateTimeField(null=True, blank=True)
+    updated_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        db_table = 'payments'
+

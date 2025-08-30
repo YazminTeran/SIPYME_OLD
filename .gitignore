@@ -1,0 +1,80 @@
+# Python/Django specific
+*.pyc
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtualenv
+venv/
+env/
+*.env
+
+# Django development settings
+*.sqlite3
+*.db
+*.sqlite
+*.pyc
+*.pyo
+
+# Django migrations 
+/migrations/
+migrations/
+
+# Django collectstatic
+static/
+
+# Secret key file
+*.secret_key
+
+# Media files
+media/
+
+# Environment variables file
+dockerconfig
+
+# IDE specific
+.idea/
+.vscode/
+
+# Compiled files
+*.pyc
+*.pyo
+*.pyd
+*.so
+*.o
+*.a
+*.out
+*.exe
+*.dll
+*.pdb
+*.bak
+
+# Log files
+*.log
+
+# Cache and temporary files
+__pycache__/
+.cache/
+*.tmp
+
+# Database files
+*.db
+*.sqlite3
+*.sqlite
+
+# Unit test / coverage reports
+.coverage
+htmlcov/
+
+# Dependency directories
+env/
+lib/
+lib64/
+parts/
+sdist/
+build/
+dist/
+local/
+.tox/
+
+docker-compose.yml

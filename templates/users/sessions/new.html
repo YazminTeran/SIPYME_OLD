@@ -1,0 +1,66 @@
+{% extends 'layouts/session.html' %}
+{% block content %}
+
+        <div id="notification" class="alert alert-danger" role="alert" {% if error %} style="display: true;" {% endif %} style="display: none;">
+          Email o contraseña inválidos.
+        </div>
+    	<!-- Este archivo controla el login a la aplicación esta será la primera pantalla que miraremos al entrar -->
+<!-- a la página donde nos pedirá que ingresemos nuestro usuario y contraseña y en caso de no tener nos -->
+<!-- redireccionará para crear una cuenta.-->
+<form class="new_user" id="new_user" action="/user/sign_in" accept-charset="UTF-8" method="post">
+  <input name="utf8" type="hidden" value="✓">
+  {% csrf_token %}
+  <!-- <div class="alert alert-danger display-hide">
+      <button class="close" data-close="alert"></button>
+      <span> Enter any username and password. </span>
+  </div> -->
+  <div class="form-group">
+    <!-- Aquí se controla la caja de texto para digitar el Usuario.-->
+    <label class="control-label visible-ie8 visible-ie9">Username</label>
+    <div class="input-icon">
+      <i class="fa fa-user"></i>
+      <input class="form-control placeholder-no-fix" autofocus="autofocus" autocomplete="off" placeholder="email" type="email" value="" name="user[email]" id="user_email" required>
+    </div>
+  </div>
+  <div class="form-group">
+    <!-- Aquí se controla la caja de texto para digitar la contraseña. -->
+    <label class="control-label visible-ie8 visible-ie9">Password</label>
+    <div class="input-icon">
+      <i class="fa fa-lock"></i>
+      <input class="form-control placeholder-no-fix" autocomplete="off" placeholder="Password" type="password" name="user[password]" id="user_password" required>
+    </div>
+    <div class="form-actions">
+      <!-- Aqui tenemos un Check que permite que la aplicacion mantenga la sesion iniciada. -->
+      <label class="rememberme mt-checkbox mt-checkbox-outline">
+        <input name="user[remember_me]" type="hidden" value="0"><input type="checkbox" value="1" name="user[remember_me]" id="user_remember_me" > Remember me
+        <span></span>
+      </label>
+      <!-- Este es el botón de Ingresar el cual al cumplirse el login nos redireccionará a la DashBoard -->
+      <input type="submit" name="commit" value="Ingresar" class="btn green pull-right" data-disable-with="Ingresar">
+    </div>
+    <!-- Este apartado nos redireccionará a crear nuevas cuentas. -->
+    <div class="create-account">
+      <p> No estas registrado?&nbsp;
+        <a href="{% url 'sign_up' %}">Crear Cuentas</a>
+      </p>
+    </div>
+  </div>
+</form>
+<script type="text/javascript">
+  //Este script nos permitirá realizar la transición de imágenes que se observa en el fondo del login.
+    jQuery(document).ready(function () {
+        $.backstretch([
+            "/background/1.jpg",
+            "/background/2.jpg",
+            "/background/3.jpg",
+            "/background/4.jpg"
+        ], {
+            fade: 1000,
+            duration: 8000
+        });
+    });
+</script>
+
+    
+{% endblock %}
+    

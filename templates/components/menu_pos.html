@@ -1,0 +1,48 @@
+<div class="page-sidebar-wrapper" style="z-index: 99; position: relative;">
+  <div class="page-sidebar navbar-collapse">
+    <ul class="page-sidebar-menu page-header-fixed page-sidebar-menu-closed" data-keep-expanded="true" data-auto-scroll="true" data-slide-speed="300" >
+      <li class="nav-item">
+        <a href="{% url 'pos' %}" class="nav-link">
+          <i class="fa fa-sun-o"></i>
+          <span class="title">Iniciar</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="{% url 'pos_cash_register' %}" class="nav-link">
+          <i class="fa fa-list"></i>
+          <span class="title">Caja Registradora</span>
+        </a>
+      </li>
+      <li class="nav-item ">
+        <a href="{% url 'pos_cash_register_bills' %}" class="nav-link">
+          <i class="fa fa-list"></i>
+          <span class="title">Factura</span>
+        </a>
+      </li>
+      <li class="nav-item ">
+        <a href="{% url 'pos_cash_register_incomes' %}" class="nav-link">
+          <i class="fa fa-list"></i>
+          <span class="title">Ingresos Caja</span>
+        </a>
+      </li>
+      <li class="nav-item ">
+        <a href="{% url 'pos_cash_register_closed' %}" class="nav-link">
+          <i class="fa fa-list"></i>
+          <span class="title">Cierres Caja</span>
+        </a>
+      </li>
+      <li class="nav-item ">
+        <a href="{% url 'pos_cash_register_reconciliation' %}" class="nav-link">
+          <i class="fa fa-list"></i>
+          <span class="title">Arqueos de caja</span>
+        </a>
+      </li>
+      <li class="nav-item ">
+        <a href="{% url 'pos_cash_register_movement' %}" class="nav-link">
+          <i class="fa fa-list"></i>
+          <span class="title">Movimientos de caja</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</div>

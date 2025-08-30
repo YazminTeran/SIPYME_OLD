@@ -1,0 +1,97 @@
+{% extends 'layouts/application.html' %}
+{% block content %}
+
+<div class="page-bar">
+	<ul class="page-breadcrumb">
+		<li>
+			<a href="/"> Inicio</a>
+			<i class="fa fa-circle"></i>
+		</li>
+		<li>
+			<span>Configuración Básica</span>
+		</li>
+	</ul>
+</div>
+<br>
+<div class="row">
+	<div class="col-md-12">
+		<div class="portlet light bordered">
+			<div class="portlet-title">
+				<div class="caption font-dark"><i class="fa fa-cog font-dark"></i><span
+						class="caption-subject bold uppercase">Configuración Básica</span></div>
+			</div>
+			<div class="portlet-body">
+				<div class="row">
+					<div class="col-md-9">
+						<div class="form-group"><label class="col-md-6"><input id="false_resolution"
+									name="required_resolutions" onclick="window.location='/config_resolutions'"
+									type="radio" value="false"> No requiero el manejo de resoluciones de
+								venta</label><label class="col-md-6"><input checked="" id="true_resolution"
+									name="required_resolutions" type="radio" value="true"> Requiero el manejo de
+								resoluciones de venta</label></div>
+						<hr>
+						<div class="col-md-12">
+							<form class="new_resolutions_code" id="new_resolutions_code" {% if resolutionCodes %} action="/configs/resolutions/{{resolution.id}}/resolutions_codes/{{resolutionCodes.id}}/edit" {% endif %}
+								action="/configs/resolutions/{{resolution.id}}/resolutions_codes/new" accept-charset="UTF-8" method="post"><input
+									name="utf8" type="hidden" value="✓"><input type="hidden" name="authenticity_token"
+									value="3ZuqOVHiZ2eitZnapTcliqobqVAHkENEmA27gYYxD6ZL8WqNKt6kV8flMRDg+FyxmrQUlB+ILPA+ClHm5lcuKg==">
+								<div class="form-horizontal">
+									<div class="form-body">
+										<div class="form-group"><label class="col-md-3 control-label"
+												for="resolutions_code_Prefijo">Prefijo <span
+													class="required">*</span></label>
+											<div class="col-md-6"><input class="form-control" type="text"
+													placeholder="Ingrese prefijo" name="resolutions_code[prefix]"
+													id="resolutions_code_prefix" value="{{resolutionCodes.prefix}}"></div>
+										</div>
+										<div class="form-group"><label class="col-md-3 control-label"
+												for="resolutions_code_Número inicial">Número inicial <span
+													class="required">*</span></label>
+											<div class="col-md-6"><input class="form-control spinner" type="text"
+													placeholder="Ingrese número inicial"
+													name="resolutions_code[number_start]"
+													id="resolutions_code_number_start" value="{{resolutionCodes.number_start}}"></div>
+										</div>
+										<div class="form-group"><label class="col-md-3 control-label"
+												for="resolutions_code_Número final">Número final <span
+													class="required">*</span></label>
+											<div class="col-md-6"><input class="form-control" type="text"
+													placeholder="Ingrese número final"
+													name="resolutions_code[number_end]"
+													id="resolutions_code_number_end" value="{{resolutionCodes.number_end}}"></div>
+										</div>
+										<div class="form-group"><label class="col-md-3 control-label"
+												for="resolutions_code_Número actual">Número actual <span
+													class="required">*</span></label>
+											<div class="col-md-6"><input class="form-control" type="text"
+													placeholder="Ingrese número actual"
+													name="resolutions_code[current_number]"
+                                                        id="resolutions_code_current_number" value="{{resolutionCodes.current_number}}"></div>
+										</div>
+									</div>
+								</div>
+								<div class="form-actions"><input type="submit" name="commit" value="Guardar"
+										class="btn btn-primary" data-style="zoom-in"
+										data-disable-with="Guardar">&nbsp;<a class="btn red"
+										href="/configs/resolutions/{{resolution.id}}/edit">Atrás</a></div>
+							</form>
+						</div>
+					</div>
+                    <div class="col-md-3">
+                        <ul class="nav pull-right">
+                            <li style="padding-left: 10px;"><a href="/configs/general">General</a></li>
+                            <li style="padding-left: 10px;"><a href="/configs/resolutions">Resoluciones</a></li>
+                            <li style="padding-left: 10px;"><a href="/configs/consecutives">Consecutivos</a></li>
+                            <span>Cuentas</span>
+                            <li style="padding-left: 10px;"><a href="/configs/accounts/banks">Bancos</a></li>
+                            <li style="padding-left: 10px;"><a href="/configs/accounts/boxes">Cajas</a></li>
+                        </ul>
+                    </div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+
+{% endblock %}

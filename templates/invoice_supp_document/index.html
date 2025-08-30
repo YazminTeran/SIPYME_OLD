@@ -1,0 +1,63 @@
+{% extends 'layouts/application.html' %}
+{% block content %}
+
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li><a href="/"> Inicio</a><i class="fa fa-circle"></i></li>
+        <li><span>Documento Soporte</span></li>
+    </ul>
+</div>
+<br>
+<div class="row">
+    <div class="col-md-12">
+        <div class="portlet light bordered">
+            <div class="portlet-title">
+                <div class="caption font-dark">
+                    <i class="fa fa-cog font-dark"></i>
+                    <span class="caption-subject bold uppercase">Documento Soporte</span>
+                </div>
+                <div class="actions">
+                    <div class="btn-group">
+                        <a class="btn red btn-outline btn-circle" data-toggle="dropdown" href="javascript:;">
+                            <i class="fa fa-share"></i>
+                            <span class="hidden-xs">Acciones</span>
+                            <i class="fa fa-angle-down"></i>
+                        </a>
+                        <ul class="dropdown-menu pull-right">
+                            <li>
+                                <a class="tool-action" data-action="1" href="invoice_supp_documents/new">
+                                    <i class="fa fa-check"></i>
+                                    Agregar
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="portlet-body">
+                <table class="table table-striped table-bordered table-hover" id="invoice_supp_documents_table">
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Proveedor</th>
+                            <th>Fecha</th>
+                            <th>Fecha de pago</th>
+                            <th style="min-width: 60px;">Total</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+            </div>
+            <script>
+                $(document).ready(function(){
+                    InvoiceSuppDocument.index();
+                });
+            </script>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

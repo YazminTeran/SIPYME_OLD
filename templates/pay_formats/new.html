@@ -1,0 +1,51 @@
+{% extends 'layouts/application.html' %}
+{% block content %}
+
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li><a href="/"> Inicio</a><i class="fa fa-circle"></i><a href="/"> Parametrizacion</a><i
+                class="fa fa-circle"></i></li>
+        <li><span>Formas de pago</span></li>
+    </ul>
+</div>
+<br>
+<div class="row">
+    <div class="col-md-12">
+        <div class="portlet light bordered">
+            <div class="portlet-title">
+                <div class="caption font-dark"><i class="fa fa-cog font-dark"></i><span
+                        class="caption-subject bold uppercase">Formas de pago</span></div>
+            </div>
+            <div class="portlet-body">
+                <form class="new_pay_format" id="new_pay_format" action="/parameters/pay_formats/new" accept-charset="UTF-8"
+                    method="post"><input name="utf8" type="hidden" value="✓">
+                    {% csrf_token %}
+                    <div class="form-horizontal">
+                        <div class="form-body">
+                            <div class="form-group"><label class="col-md-3 control-label" for="pay_format_Nombre">Nombre
+                                    <span class="required">*</span></label>
+                                <end></end>
+                                <div class="col-md-6"><input class="form-control" type="text"
+                                        placeholder="Ingrese nombre del formato de pago" name="pay_format[name]"
+                                        id="pay_format_name"></div>
+                            </div>
+                            <div class="form-group"><label class="col-md-3 control-label" for="pay_format_Días">Días
+                                    <span class="required">*</span></label>
+                                <end></end>
+                                <div class="col-md-6"><input class="form-control" type="text"
+                                        placeholder="Ingrese días del formato de pago" name="pay_format[number_day]"
+                                        id="pay_format_number_day"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-actions"><input type="submit" name="commit" value="Guardar" class="btn btn-primary"
+                            data-style="zoom-in" data-disable-with="Guardar">&nbsp;<a class="btn red"
+                            href="/parameters/pay_formats">Atrás</a></div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+{% endblock %}

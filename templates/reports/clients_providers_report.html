@@ -1,0 +1,168 @@
+{% extends 'layouts/application.html' %}
+{% block content %}
+
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li><a href="/"> Inicio</a><i class="fa fa-circle"></i><a href="/Reports">Informes</a><i
+                class="fa fa-circle"></i></li>
+        <li><span>{{reportName}}</span></li>
+    </ul>
+</div><br>
+<div class="row">
+    <div class="col-md-12">
+        <div class="portlet light bordered">
+            <div class="portlet-title">
+                <div class="caption font-dark">
+                    <i class="fa fa-cog font-dark"></i>
+                    <span class="caption-subject bold uppercase">{{reportName}}</span>
+                </div>
+                <div class="actions">
+                    <div class="btn-group">
+                        <a class="btn red btn-outline btn-circle" data-toggle="dropdown" href="javascript:;">
+                            <i class="fa fa-share"></i>
+                            <span class="hidden-xs">Acciones</span>
+                            <i class="fa fa-angle-down"></i>
+                        </a>
+                        <ul class="dropdown-menu pull-right">
+                            <li>
+                                <a class="tool-action" data-action="2" href="/reports/report/export?type=4&format=pdf&{{addedFilters}}">
+                                    <i class="fa fa-file"></i>
+                                    PDF
+                                </a>
+                            </li>
+                            <li>
+                                <a class="tool-action" data-action="3" href="/reports/report/export?type=4&format=excel&{{addedFilters}}">
+                                    <i class="fa fa-file-excel-o"></i>
+                                    Excel
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="portlet-body">
+                <form class="form-horizontal" id="form_filters" novalidate="novalidate">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="col-md-3 control-label" for="start_date">Desde: </label>
+                            <div class="col-md-9">
+                                <div class="input-group date date_picker">
+                                    <input class="form-control" type="text" name="start_date" id="start_date" value="{{filters.start_date}}">
+                                    <span class="input-group-addon">
+                                        <span class="fa fa-calendar">
+                                        </span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-md-3 control-label" for="end_date">Hasta: </label>
+                            <div class="col-md-9">
+                                <div class="input-group date date_picker">
+                                    <input class="form-control" type="text" name="end_date" id="end_date" value="{{filters.end_date}}">
+                                    <span class="input-group-addon">
+                                        <span class="fa fa-calendar">
+                                        </span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-md-3 control-label" for="start_date_due">Desde V: </label>
+                            <div class="col-md-9">
+                                <div class="input-group date date_picker">
+                                    <input class="form-control" type="text" name="start_date_due" id="start_date_due" value="{{filters.start_date_due}}">
+                                    <span class="input-group-addon">
+                                        <span class="fa fa-calendar">
+                                        </span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-md-3 control-label" for="end_date_due">Hasta V: </label>
+                            <div class="col-md-9">
+                                <div class="input-group date date_picker">
+                                    <input class="form-control" type="text" name="end_date_due" id="end_date_due" value="{{filters.end_date_due}}">
+                                    <span class="input-group-addon">
+                                        <span class="fa fa-calendar">
+                                        </span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-md-3 control-label" for="third">Tercero:</label>
+                            <div class="col-md-9">
+                                 <select class="form-control select2" data-live-search="true" name="third" id="third"> 
+                                     <option value="">Seleccione Tercero</option>
+                                    {% for third in thirds %}
+                                        <option value="{{third.id}}" {% if third.id|slugify == filters.third %} selected="selected" {% endif %} >{{third.number_doc}} || {{third.name}}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+                        <div class="pull-right">
+                            <button class="btn blue ladda-button" data-style="zoom-in" type="submit">
+                                <span class="ladda-label">Aplicar</span>
+                            </button>
+                            <br>
+                            <br>
+                        </div>
+                    </div>
+                </form>
+                <table class="table table-responsive-sm table-striped table-bordered table-hover">
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Fecha Vencimiento Factura</th>
+                            <th>No Documento</th>
+                            <th>Tercero</th>
+                            <th>Factura</th>
+                            <th>Total</th>
+                            <th>Saldo</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for bill in billsList %}
+                        <tr>
+                            <td>{{bill.date_bill}}</td>
+                            <td>{{bill.date_due}}</td>
+                            <td>{{bill.document}}</td>
+                            <td>{{bill.third}}</td>
+                            <td>{{bill.code}}</td>
+                            <td>$ {{bill.total}}</td>
+                            <td>$ {{bill.balance}}</td>
+                            <td>{{bill.status}}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                    <tfoot>
+                    </tfoot>
+                </table><br>
+            </div>
+            <script> 
+                $(document).ready(function () {
+                    $('.select2').select2({
+                        width: 'resolve'
+                    });
+                });
+                $("#form_filters").submit(function (e) {
+                    e.preventDefault();
+                    var start_date = $('#start_date').val();
+                    var end_date = $('#end_date').val();
+                    var start_date_due = $('#start_date_due').val();
+                    var end_date_due = $('#end_date_due').val();
+                    var third = $('#third').val();
+                    var filters = `start_date=${start_date}&end_date=${end_date}&start_date_due=${start_date_due}&end_date_due=${end_date_due}&third=${third}`;
+                    window.location.href = `/reports/report?type=4&${filters}`;
+                });
+            </script>
+        </div>
+    </div>
+</div>
+
+
+
+{% endblock %}

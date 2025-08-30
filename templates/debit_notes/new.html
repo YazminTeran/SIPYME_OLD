@@ -1,0 +1,333 @@
+{% extends 'layouts/application.html' %}
+{% block content %}
+
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li><a href="/"> Inicio</a><i class="fa fa-circle"></i></li>
+        <li><span>Notas Debito Cliente</span></li>
+    </ul>
+</div>
+<br>
+<div class="row">
+    <div class="col-md-12">
+        <div class="portlet light bordered">
+            <div class="portlet-title">
+                <div class="caption font-dark">
+                    <i class="fa fa-cog font-dark"></i>
+                    <span class="caption-subject bold uppercase">Nota Debito Cliente</span>
+                </div>
+            </div>
+            <div class="portlet-body">
+                <form class="new_debit_note" id="new_debit_note" enctype="multipart/form-data" action="new" accept-charset="UTF-8" method="post">
+                    <input name="utf8" type="hidden" value="✓">
+                    {% csrf_token %}
+                    <input type="hidden" data-note="{{debit_note_id}}" id="debit_note_id">
+                    <div class="form-horizontal">
+                        <div class="form-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="col-md-2 control-label" for="debit_note_prefix">Prefijo</label>
+                                        <div class="col-md-3">
+                                            <input class="form-control"  name="debit_note[prefix]" id="debit_note_prefix" value="" disabled>
+                                        </div>
+                                        <label class="col-md-2 control-label" for="debit_note_code">Nota<span class="required">*</span></label>
+                                        <div class="col-md-2">
+                                            <input class="form-control" type="text" readonly="readonly"  name="debit_note[code]" id="debit_note_code" value="">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="col-md-3 control-label" for="debit_note_third_id">Cliente<span class="required">*</span></label>
+                                        <div class="col-md-9">
+                                            <select class="form-control select_third select2" data-live-search="true" name="debit_note[third_id]" id="debit_note_third_id">
+                                                <option value="">Seleccione Cliente</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="col-md-3 control-label" for="debit_note_address">Dirección</label>
+                                        <div class="col-md-9">
+                                            <input class="form-control address_input" type="text" placeholder="Ingrese dirección" name="debit_note[address]" id="debit_note_address" value="">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="col-md-3 control-label" for="debit_note_email">Correo electrónico</label>
+                                        <div class="col-md-9">
+                                            <input class="form-control email_input" type="text" placeholder="Ingrese email" name="debit_note[email]" id="debit_note_email" value="">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="col-md-3 control-label" for="debit_note_date">Fecha <span class="required">*</span></label>
+                                        <div class="col-md-9">
+                                            <div class="input-group date date_picker">
+                                                <input class="form-control" value="" type="text" name="debit_note[date]" id="debit_note_date">
+                                                <span class="input-group-addon"><span class="fa fa-calendar"></span></span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="col-md-3 control-label" for="debit_note_bill_id">Factura<span class="required">*</span></label>
+                                        <div class="col-md-9">
+                                            <select class="form-control select_bill select2" data-live-search="true" name="debit_note[bill_id]" id="debit_note_bill_id">
+                                            </select>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="col-md-3 control-label" for="debit_note_seller_id">Vendedor</label>
+                                        <div class="col-md-9">
+                                            <select class="form-control select_seller select2" data-live-search="true" name="debit_note[seller_id]" id="debit_note_seller_id">
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="col-md-3 control-label" for="debit_note_warehouse_id">Bodega<span class="required">*</span></label>
+                                        <div class="col-md-9">
+                                            <select class="form-control select_warehouse select2" data-live-search="true" name="debit_note[warehouse_id]" id="debit_note_warehouse_id">
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <table class="table table-striped table-bordered table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th>Artículo/Servicio</th>
+                                                <th>Impuesto</th>
+                                                <th>Desc %</th>
+                                                <th>Cant.</th>
+                                                <th>Precio S/Imp</th>
+                                                <th>Precio C/Imp</th>
+                                                <th>Total</th>
+                                                <th></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="content_services">
+                                            <tr class="hidden tr_clone" data-index="0">
+                                                <td>
+                                                    <input class="hidden" type="text" name="debit_note[service_bill][name]" id="debit_note_service_bill_name">
+                                                    <select class="select_service form-control" data-live-search="true" name="debit_note[service_bill][service_id]" id="debit_note_service_bill_service_id"> 
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <input class="hidden" type="text" name="debit_note[service_bill][tax_name]" id="debit_note_service_bill_tax_name">
+                                                    <input step="any" class="hidden" type="number" name="debit_note[service_bill][percentage]" id="debit_note_service_bill_percentage">
+                                                    <select class="select_tax form-control" data-live-search="true" name="debit_note[service_bill][tax_id]" id="debit_note_service_bill_tax_id">
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <input step="any" class="form-control" type="number" name="debit_note[service_bill][discount]" id="debit_note_service_bill_discount">
+                                                </td>
+                                                <td>
+                                                    <input step="any" class="form-control" type="number" name="debit_note[service_bill][count]" id="debit_note_service_bill_count">
+                                                </td>
+                                                <td>
+                                                    <input step="any" class="form-control" type="number" name="debit_note[service_bill][cost_price_with_discount]" id="debit_note_service_bill_cost_price_with_discount"> 
+                                                </td>
+                                                <td>
+                                                    <input step="any" class="hidden" type="number" name="debit_note[service_bill][cost_price]" id="debit_note_service_bill_cost_price">
+                                                    <input step="any" class="form-control" type="number" name="debit_note[service_bill][cost_price_tax]" id="debit_note_service_bill_cost_price_tax">
+                                                </td>
+                                                <td>
+                                                    <input step="any" class="hidden" type="number" name="debit_note[service_bill][sub_total]" id="debit_note_service_bill_sub_total">
+                                                    <input step="any" class="form-control" type="number" name="debit_note[service_bill][total]" id="debit_note_service_bill_total">
+                                                </td>
+                                                <td>
+                                                    <button class="btn btn-xs btn-circle red btn-outline" onclick="DebitNote.remove_product(this)" type="button">
+                                                        <i class="fa fa-minus"></i>
+                                                    </button>
+                                                    <button class="btn btn-xs btn-circle blue btn-outline" onclick="DebitNote.open_choose_price(this)" type="button">
+                                                        <i class="fa fa-dollar"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                        <tfoot>
+                                            <tr>
+                                                <th colspan="7"></th>
+                                                <th>
+                                                    <button class="btn btn-xs btn-circle blue btn-outline" onclick="DebitNote.add_product();" type="button">
+                                                        <i class="fa fa-plus"></i>
+                                                    </button>
+                                                </th>
+                                            </tr>
+                                        </tfoot>
+                                    </table>
+                                </div><br>
+                                <div class="col-md-6">
+                                    <h4 id="count_units">Unidades: 0</h4>
+                                    <h4 id="count_products">Artículos: 0</h4>
+                                    <label> Observaciones:</label>
+                                    <textarea class="form-control" maxlength="225" name="debit_note[observation]" id="debit_note_observation"></textarea>
+                                    <br>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="util-btn-group-margin-bottom-5">
+                                        <div class="thumbnail">
+                                            <input step="any" class="hidden" type="number" name="debit_note[subtotal]" id="debit_note_subtotal">
+                                            <input step="any" class="hidden" type="number" name="debit_note[discount]" id="debit_note_discount">
+                                            <input step="any" class="hidden" type="number" name="debit_note[taxable_base]" id="debit_note_taxable_base">
+                                            <input step="any" class="hidden" type="number" name="debit_note[total]" id="debit_note_total">
+                                            <input step="any" class="hidden" type="number" name="debit_note[total_pay]" id="debit_note_total_pay">
+                                            <input step="any" class="hidden" type="number" name="debit_note[total_retentions]" id="debit_note_total_retentions">
+                                            <div class="total_label row">
+                                                <div class="col-md-4">
+                                                    <h5>Subtotal:</h5>
+                                                </div>
+                                                <div class="col-md-5">
+                                                    <h5 class="pull-right subtotal">$ 0.00</h5>
+                                                </div>
+                                            </div>
+                                            <div class="total_label row">
+                                                <div class="col-md-4">
+                                                    <h5>Descuentos:</h5>
+                                                </div>
+                                                <div class="col-md-5">
+                                                    <h5 class="pull-right discount_total" id="">$ 0.00</h5>
+                                                </div>
+                                            </div>
+                                            <div class="total_label row">
+                                                <div class="col-md-4">
+                                                    <h5>Subtotal:</h5>
+                                                </div>
+                                                <div class="col-md-5">
+                                                    <h5 class="subtotal_with_discount pull-right">$ 0.00</h5>
+                                                </div>
+                                            </div>
+                                            <div class="total_label row">
+                                                <div class="col-md-4">
+                                                    <h5>Base gravable:</h5>
+                                                </div>
+                                                <div class="col-md-5">
+                                                    <h5 class="taxable_base pull-right">$ 0.00</h5>
+                                                </div>
+                                            </div>
+                                            <div class="total_label row">
+                                                <div class="col-md-4">
+                                                    <h5>Base exenta:</h5>
+                                                </div>
+                                                <div class="col-md-5">
+                                                    <h5 class="exempt_base pull-right">$ 0.00</h5>
+                                                </div>
+                                            </div>
+                                            <div class="total_label row">
+                                                <div class="col-md-4">
+                                                    <h5>Impuestos:</h5>
+                                                </div>
+                                                <br>
+                                            </div>
+                                            <div class="content_tax"> </div>
+                                            <div class="total_label row">
+                                                <div class="col-md-4">
+                                                    <h5>Total Impuestos:</h5>
+                                                </div>
+                                                <div class="col-md-5">
+                                                    <h5 class="total_tax pull-right">$ 0.00</h5>
+                                                </div>
+                                            </div>
+                                            <div class="total_label row">
+                                                <div class="col-md-4">
+                                                    <h5>Total:</h5>
+                                                </div>
+                                                <div class="col-md-5">
+                                                    <h5 class="total pull-right">$ 0.00</h5>
+                                                </div>
+                                            </div>
+                                            <div class="content_retentions"> </div>
+                                            <div class="total_label row">
+                                                <div class="col-md-4">
+                                                    <h5>Total Retenciones:</h5>
+                                                </div>
+                                                <div class="col-md-5">
+                                                    <h5 class="total_retentions_bill pull-right">$ 0.00</h5>
+                                                </div>
+                                            </div>
+                                            <div class="total_label row">
+                                                <div class="col-md-4">
+                                                    <h4>Valor a Cobrar:</h4>
+                                                </div>
+                                                <div class="col-md-5">
+                                                    <h4 class="total_pay pull-right">$ 0.00</h4>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-actions">
+                                        <input type="submit" name="commit" value="Guardar" class="btn btn-primary" data-style="zoom-in" data-disable-with="Guardar">&nbsp;
+                                        <input type="submit" name="commit" value="Guardar e imprimir" class="btn btn-primary" data-style="zoom-in" data-disable-with="Guardar e imprimir">&nbsp;<a class="btn red" href="javascript:history.back()">Atrás</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+                <div aria-hidden="true" aria-labelledby="choose_price" class="modal" id="choose_price" role="dialog" tabindex="-1">
+                    <div class="modal-dialog" role="document">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title">Precios</h5>
+                                <button aria-label="Close" class="close" data-dismiss="modal" type="button">
+                                    <span aria-hidden="true">×</span>
+                                </button>
+                            </div>
+                            <div class="modal-body">
+                                <table class="table table-sm">
+                                    <thead>
+                                        <tr>
+                                            <th>Nom. Tarifa</th>
+                                            <th>Precio Venta</th>
+                                            <th>Precio Venta con Imp</th>
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="body_prices">
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="modal-footer">
+                                <button class="btn btn-secondary" data-dismiss="modal" type="button">Cerrar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <br>
+                <br>
+                <div class="account_movements hidden">
+                    <div class="portlet-title">
+                        <div class="caption font-dark"><i class="fa fa-cog font-dark"></i><span
+                            class="caption-subject bold uppercase">Movimiento de cuentas contables</span></div>
+                    </div>
+                    <br>
+                    <table class="table table-striped table-bordered table-hover">
+                        <thead>
+                            <tr>
+                                <th class="text-center">Tercero</th>
+                                <th class="text-center">Código</th>
+                                <th class="text-center">Cuenta Conatble</th>
+                                <th class="text-center">Débito</th>
+                                <th class="text-center">Crédito</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                        <tfoot>
+                        </tfoot>
+                    </table>
+                </div>
+                <script>
+                    $(document).ready(function () {
+                        $('.select2').select2({theme:'default'})
+                        DebitNote.init();
+                    });
+                </script>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

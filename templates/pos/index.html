@@ -1,0 +1,122 @@
+{% extends 'layouts/pos.html' %}
+{% block content %}
+
+{% if cash_register_status != 'opened' %}
+
+	{% include 'pos_components/status_data.html' %}
+
+	<div class="col-md-6 menu_cash_register">
+		<ul class="pull-right">
+			<li>
+	        <button class="btn btn-primary" onclick="initCashRegister()">
+	        	Iniciar 
+			</button>
+			</li>
+			<li>
+				<a href="/pos/" class="btn btn-danger">
+	          Salir
+				</a>
+			</li>
+		</ul>
+	</div>
+
+	<div aria-hidden="true" class="modal" id="init_cash_register" role="basic"> 
+		<div class="modal-dialog modal-lg"> 
+			<div class="modal-content"> 
+				<div class="modal-header">
+					<h4 class="modal-title">Iniciar Caja</h4> 
+				</div> 
+				<div class="modal-body"> 
+					<form class="form-horizontal" id="init_cash_register_form" novalidate="novalidate" action="/pos/cash_register/init" method="post"> 
+	                    {% csrf_token %}
+						<div class="form-body"> 
+							<div class="row"> 
+								<div class="col-md-8">
+									<label class="col-md-4" for="select_cash_register">Caja Registradora</label>
+									<div class="col-md-8">
+										<select class="form-control select2" name="cash_register" id="select_cash_register" >
+											<option value="">Seleccione Caja Registradora</option>
+										</select>
+									</div>
+								</div>
+								<br>
+								<br>
+								<div class="col-md-8">
+									<label class="col-md-4" for="select_casher">Cajero</label>
+									<div class="col-md-8">
+										<select class="form-control select2" name="casher" id="select_casher" >
+											<option value="">Seleccione Cajero</option>
+										</select>
+									</div>
+								</div>
+							</div>
+							<br><br>
+	                    </div>
+						<div class="modal-footer">
+							<button class="btn btn-primary ladda-button" data-style="zoom-in" onclick="" type="submit">
+								<span class="ladda-label">Iniciar</span>
+							</button>
+							<button class="btn red" data-dismiss="modal" onclick="dismisInitModal()" type="button">Cerrar</button>
+						</div>
+	                </form>
+	            </div>
+	        </div>
+	    </div>
+	</div>
+
+	<script>
+		$(document).ready(function(){
+			$('.select2').select2({theme:'default',width:'100%', dropdownParent: $('#init_cash_register .modal-body')})
+			Pos.index();
+		});
+		initCashRegister = function(){
+			$('#init_cash_register').show()
+		};
+		dismisInitModal = function(){
+			$('#init_cash_register').hide()
+		};
+	</script>
+
+{% endif %}
+
+{% if cash_register_status == 'opened' %}
+
+{% include 'pos_components/print_strip.html' %}
+
+{% include 'pos/new_bill_pos.html' %}
+
+{% include 'pos_components/status_data.html' %}
+
+<div class="col-md-6 menu_cash_register" style="margin-top: 10px;">
+	<ul class="pull-right">
+		<li>
+        	<button class="btn btn-primary submit_button" onclick="Pos.submitNewBill()">Guardar e Imprimir(F10)</button>
+		</li>
+		<li>
+        	<a href="/pos/" class="btn btn-danger cancel_button">Cancelar (F11)</a>
+		</li>
+		<li class="pause_button">
+        	<button class="btn btn-success" onclick="Pos.cashRegisterPause()">Pausar Caja</button>
+		</li>
+		<li class="active_button hidden">
+        	<button class="btn btn-success" onclick="Pos.cashRegisterActive()">Activar Caja</button>
+		</li>
+		<li>
+        	<button class="btn purple close_button" onclick="Pos.cashRegisterClose()">Cerrar Caja</button>
+		</li>
+		<li>
+			<a href="/dashboard/" class="btn btn-danger">Salir</a>
+		</li>
+	</ul>
+</div>
+
+<script>
+	$(document).ready(function(){
+		Pos.newBill();
+	});
+</script>
+
+
+{% endif %}
+
+{% endblock %}

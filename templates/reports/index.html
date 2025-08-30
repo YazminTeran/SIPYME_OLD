@@ -1,0 +1,117 @@
+{% extends 'layouts/application.html' %}
+{% block content %}
+
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li><a href="/"> Inicio</a><i class="fa fa-circle"></i><a href="/Reports">Reportes</a><i
+                class="fa fa-circle"></i></li>
+        <li><span>{{reportName}}</span></li>
+    </ul>
+</div><br>
+<div class="row">
+    <div class="col-md-12">
+        <div class="portlet light bordered">
+            <div class="portlet-title">
+                <div class="caption font-dark">
+                    <i class="fa fa-cog font-dark"></i>
+                    <span class="caption-subject bold uppercase">Reportes</span>
+                </div>
+            </div>
+            <div class="portlet-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="panel">
+                            <div class="panel-heading">
+                                <a class="panel-title" href="report?type=1">
+                                    Infrome de libro diario 
+                                    <div class="pull-right">
+                                        <a href="report?type=1">
+                                            <i class="fa fa-eye"></i>
+                                        </a>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="panel">
+                            <div class="panel-heading">
+                                <a class="panel-title" href="report?type=2">
+                                    Estado de resultados 
+                                    <div class="pull-right">
+                                        <a href="report?type=2">
+                                            <i class="fa fa-eye"></i>
+                                        </a>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="panel">
+                            <div class="panel-heading">
+                                <a class="panel-title" href="report?type=3">
+                                    Balance General
+                                    <div class="pull-right">
+                                        <a href="report?type=3">
+                                            <i class="fa fa-eye"></i>
+                                        </a>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="panel">
+                            <div class="panel-heading">
+                                <a class="panel-title" href="report?type=4">
+                                    Clientes / Proveedores
+                                    <div class="pull-right">
+                                        <a href="report?type=4">
+                                            <i class="fa fa-eye"></i>
+                                        </a>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                        <span class="caption-subject bold uppercase">Ventas</span>
+                        <br>
+                        <br>
+                        <div class="panel">
+                            <div class="panel-heading">
+                                <a class="panel-title" href="sales/accounts_receivable/index">
+                                    Reporte de cartera - Cuentas por cobrar
+                                    <div class="pull-right">
+                                        <a href="sales/accounts_receivable/index">
+                                            <i class="fa fa-eye"></i>
+                                        </a>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                        <span class="caption-subject bold uppercase">Compras</span>
+                        <br>
+                        <br>
+                        <div class="panel">
+                            <div class="panel-heading">
+                                <a class="panel-title" href="purchases/accounts_payable/index">
+                                    Reporte de cartera - Cuentas por pagar 
+                                    <div class="pull-right">
+                                        <a href="purchases/accounts_payable/index">
+                                            <i class="fa fa-eye"></i>
+                                        </a>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <script> 
+                $(document).ready(function () {
+                    $('.select2').select2({
+                        width: 'resolve'
+                    });
+                });
+            </script>
+        </div>
+    </div>
+</div>
+
+
+
+{% endblock %}

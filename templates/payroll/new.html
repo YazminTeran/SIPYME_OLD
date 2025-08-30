@@ -1,0 +1,296 @@
+{% extends 'layouts/application.html' %}
+{% block content %}
+
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li><a href="/"> Inicio</a><i class="fa fa-circle"></i></li>
+        <li><span>Clientes</span></li>
+    </ul>
+</div>
+<br>
+<div class="row">
+    <div class="col-md-12">
+        <div class="portlet light bordered">
+            <div class="portlet-title tabbable-line">
+                <div class="caption font-dark"><i class="fa fa-cog font-dark"></i><span
+                        class="caption-subject bold uppercase">Cliente</span></div>
+                <ul class="nav nav-tabs">
+                    <li class="active"><a aria-expanded="false" data-toggle="tab" href="#basic_information_tab"
+                            id="tab_basic_info"> Informacion Basica</a></li>
+                </ul>
+            </div>
+            <div class="portlet-body">
+                <form class="new_client" id="new_client" {% if client %}action="/clients/{{client.id}}/update" {% else %} action="/clients/save" {% endif %} accept-charset="UTF-8" method="post">
+                    <input name="utf8" type="hidden" value="✓"><input type="hidden" name="authenticity_token"
+                        value="06HyCDli1jJKJLqZUYINukHlE18Y77O5XXKvPwPpKTmdM8UbvYGOh2vBf6u2e685z2eRr90z5gjOmgTKcWu6fg==">
+                    <div class="form-horizontal">
+                        <div class="form-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group"><label class="col-md-3 control-label"
+                                            for="client_Nombre">Nombre <span class="required">*</span></label>
+                                        <div class="col-md-6"><input class="form-control" type="text"
+                                                placeholder="Ingrese nombre" name="client[first_name]"
+                                                id="client_first_name" value="{{client.first_name}}"></div>
+                                    </div>
+                                    <div class="form-group"><label class="col-md-3 control-label"
+                                            for="client_Apellido">Apellido</label>
+                                        <div class="col-md-6"><input class="form-control" type="text"
+                                                placeholder="Ingrese apellido" name="client[last_name]"
+                                                id="client_last_name" value="{{client.last_name}}"></div>
+                                    </div>
+                                    <div class="form-group"><label class="col-md-3 control-label"
+                                            for="client_Tipo documento">Tipo documento</label>
+                                        <div class="col-md-6">
+                                            <select class="form-control select2"
+                                                name="client[type_doc]" id="client_type_doc" tabindex="-98">
+                                                {% for documentType in documentTypes%}
+                                                <option value="{{documentType.id}}" tabindex="0" {% if documentType.id == client.type_doc %} selected {% endif %}>
+                                                    {{documentType.name}}</option>
+                                                {% endfor %}
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group"><label class="col-md-3 control-label"
+                                            for="client_Número documento">Número Documento <span
+                                                class="required">*</span></label>
+                                        <div class="col-md-6"><input class="form-control" type="text"
+                                                name="client[number_doc]" id="client_number_doc" value="{{client.number_doc}}"></div>
+                                    </div>
+                                    <div class="form-group"><label class="col-md-3 control-label"
+                                            for="client_Teléfono">Teléfono</label>
+                                        <div class="col-md-6">
+                                            <div class="col-md-6"><input class="form-control" type="text"
+                                                    placeholder="Tel #1" name="client[phone_1]" id="client_phone_1" value="{{client.phone_1}}">
+                                            </div>
+                                            <div class="col-md-6"><input class="form-control" type="text"
+                                                    placeholder="Tel #2" name="client[phone_2]" id="client_phone_2"value="{{client.phone_2}}">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group"><label class="col-md-3 control-label"
+                                            for="client_Celular">Celular</label>
+                                        <div class="col-md-6"><input class="form-control" type="text"
+                                                placeholder="Ingrese celular" name="client[cellphone]"
+                                                id="client_cellphone" value="{{client.cellphone}}"></div>
+                                    </div>
+                                    <div class="form-group"><label class="col-md-3 control-label"
+                                            for="client_Dirección">Dirección</label>
+                                        <div class="col-md-6"><input class="form-control" type="text"
+                                                placeholder="Ingrese dirección" name="client[address]"
+                                                id="client_address" value="{{client.address}}"></div>
+                                    </div>
+                                    <div class="form-group"><label class="col-md-3 control-label"
+                                            for="client_department">Departamento</label>
+                                        <div class="col-md-6">
+                                             <select class="form-control select2" data-live-search="true" name="client[department]" id="client_department" tabindex="-98"> 
+                                                <option value="0">Seleccione Departamento</option>
+                                                {% for department in departments %}
+                                                <option value="{{department.id}}" data-capital="{{department.capital}}" {% if department.id == depSelected %} selected {% endif %}>{{department.name}}</option>
+                                                {% endfor %}
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group"><label class="col-md-3 control-label"
+                                            for="client_Ciudad">Ciudad</label>
+                                        <div class="col-md-6">
+                                            <select class="form-control select_cities select2" data-live-search="true"
+                                                name="client[city_id]" id="client_city_id" tabindex="-98">
+                                                {% for city in cities %}
+                                                    <option value="{{city.id}}" {% if city.id == citSelected %} selected {% endif %}>{{city.name}}</option>
+                                                {% endfor %}
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group"><label class="col-md-3 control-label"
+                                            for="client_Email">Email <span class="required">*</span></label>
+                                        <div class="col-md-6"><input class="form-control" type="text"
+                                                placeholder="Correo electrónico" name="client[email]" id="client_email" value="{{client.email}}">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group"><label class="col-md-3 control-label"
+                                            for="client_Razón social">Razón social</label>
+                                        <div class="col-md-6"><input class="form-control" type="text"
+                                                placeholder="Ingrese razón social" name="client[business_name]"
+                                                id="client_business_name" value="{{client.business_name}}"></div>
+                                    </div>
+                                    <div class="form-group"><label class="col-md-3 control-label"
+                                            for="client_Régimen">Régimen</label>
+                                        <div class="col-md-6">
+                                            <select class="form-control select2" data-live-search="true"
+                                                name="client[regimen_id]" id="client_regimen_id" tabindex="-98">
+                                                {% for regimen in regimenList%}
+                                                <option value="{{regimen.id}}" tabindex="0" {% if regimen.id == client.regimen %} selected {% endif %}>
+                                                    {{regimen.name}}</option>
+                                                {% endfor %}
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group"><label class="col-md-3 control-label"
+                                            for="client_Agente de retención">Agente de retención</label>
+                                        <div class="col-md-6">
+                                            <select class="form-control select2" data-live-search="true"
+                                                name="client[retention_agent_id]" id="client_retention_agent_id"
+                                                tabindex="-98">
+                                                {% for agent in retentionAgent%}
+                                                <option value="{{agent.id}}" tabindex="0" {% if agent.id == client.retention_agent_id %} selected {% endif %}>
+                                                    {{agent.name}}</option>
+                                                {% endfor %}
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group"><label class="col-md-3 control-label"
+                                            for="client_Lista de precios">Lista de precios</label>
+                                        <div class="col-md-6">
+                                            <select class="form-control select2" data-live-search="true"
+                                                name="client[list_price_id]" id="client_list_price_id"
+                                                tabindex="-98">
+                                                {% for price in listPrices%}
+                                                <option value="{{price.id}}" tabindex="0" {% if price.id == client.list_price %} selected {% endif %}>
+                                                    {{price.name}}</option>
+                                                {% endfor %}
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group"><label class="col-md-3 control-label"
+                                            for="client_Formas de pago">Formas de pago</label>
+                                        <div class="col-md-6">
+                                            <select class="form-control select2" data-live-search="true"
+                                                name="client[pay_format_id]" id="client_pay_format_id"
+                                                tabindex="-98">
+                                                {% for format in payFormats%}
+                                                <option value="{{format.id}}" tabindex="0" {% if format.id == client.pay_format %} selected {% endif %}>
+                                                    {{format.name}}</option>
+                                                {% endfor %}
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group"><label class="col-md-3 control-label"
+                                            for="client_Cupo crédito">Cupo crédito</label>
+                                        <div class="col-md-6"><input class="form-control" type="text"
+                                                placeholder="Ingrese cupo crédito" name="client[credit_coupe]"
+                                                id="client_credit_coupe" {% if client %} value="{{client.credit_coupe}}" {% endif %} value="0" required></div>
+                                    </div>
+                                    <div class="form-group"><label class="col-md-3 control-label"
+                                            for="client_Vendedor">Vendedor</label>
+                                        <div class="col-md-6">
+                                            <div class="input-group">
+                                                <select class="form-control select2 " name="client[seller_id]" id="client_seller_id" tabindex="-98">
+                                                    {% for seller in sellers %}
+                                                    <option value="{{seller.id}}" tabindex="0" {% if seller.id == client.seller %} selected {% endif %}>
+                                                        {{seller.name}}</option>
+                                                    {% endfor %}
+                                                </select>
+                                                <span class="input-group-btn"><button class="btn btn-default" href="#modal_user" id="add_user" onclick="User.new_user()" type="button"><span class="fa fa-plus"></span></button></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group"><label class="col-md-3 control-label"
+                                            for="client_Página web">Página web</label>
+                                        <div class="col-md-6"><input class="form-control" type="text"
+                                                placeholder="Ingrese Página web" name="client[webpage]"
+                                                id="client_webpage" value="{{client.webpage}}"></div>
+                                    </div>
+                                    <div class="form-group"><label class="col-md-3 control-label"
+                                            for="client_Twitter">Twitter</label>
+                                        <div class="col-md-6"><input class="form-control" type="text"
+                                                placeholder="Ingrese twitter" name="client[twitter]"
+                                                id="client_twitter" value="{{client.twitter}}"></div>
+                                    </div>
+                                    <div class="form-group"><label class="col-md-3 control-label"
+                                            for="client_Facebook">Facebook</label>
+                                        <div class="col-md-6"><input class="form-control" type="text"
+                                                placeholder="Ingrese facebook" name="client[facebook]"
+                                                id="client_facebook" value="{{client.facebook}}"></div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="col-md-4 control-label" for="is_provider">Es proveedor?</label>
+                                        <div class="col-md-5">
+                                            <div class="bootstrap-switch">
+                                                <input class="make-switch" data-size="small" data-on-text="si" data-off-text="no" type="checkbox" name="client[is_provider]" data-type="{{client.type}}" id="client_is_provider" {% if client.type == 'Client/Provider' %} data-switch="true" {% endif %}>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="form-group"><label class="col-md-3 control-label"
+                                            for="client_Observaciones">Observaciones</label>
+                                        <div class="col-md-6"><textarea rows="7" class="form-control" type="text"
+                                                placeholder="Ingrese observaciones" name="client[observation]"
+                                                id="client_observation" value = "{{client.observation}}">{{client.observation}}</textarea></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div><br>
+                    <div class="form-actions"><input type="submit" name="commit" value="Guardar" class="btn btn-primary"
+                            data-style="zoom-in" data-disable-with="Guardar">&nbsp;<a class="btn red"
+                            href="/clients">Atrás</a></div>
+                </form>
+                <div aria-hidden="true" class="modal" id="modal_user" role="basic" tabindex="-1">
+                    <div class="modal-dialog modal-lg">
+                        <div class="modal-content">
+                            <div class="modal-header"><button aria-hidden="true" class="close" data-dismiss="modal"
+                                    type="button"></button>
+                                <h4 class="modal-title">Nuevo usuario</h4>
+                            </div>
+                            <div class="modal-body">
+                                <form class="form-horizontal" id="form_user" novalidate="novalidate">
+                                    <div class="form-group"><label class="control-label col-md-3">Nombre<span
+                                                class="required">*</span></label>
+                                        <div class="col-md-6"><input class="form-control spinner" id="name" name="name"
+                                                type="text"></div>
+                                    </div>
+                                    <div class="form-group"><label class="control-label col-md-3">Apellido<span
+                                                class="required">*</span></label>
+                                        <div class="col-md-6"><input class="form-control spinner" id="last_name"
+                                                name="last_name" type="text"></div>
+                                    </div>
+                                    <div class="form-group"><label class="control-label col-md-3">email<span
+                                                class="required">*</span></label>
+                                        <div class="col-md-6"><input class="form-control spinner" id="email"
+                                                name="email" type="email"></div>
+                                    </div>
+                                    <div class="form-group"><label class="control-label col-md-3">Contraseña<span
+                                                class="required">*</span></label>
+                                        <div class="col-md-6"><input class="form-control spinner" id="password"
+                                                name="password" type="password"></div>
+                                    </div>
+                                    <div class="form-group"><label class="control-label col-md-3">Rol<span
+                                                class="required">*</span></label>
+                                        <div class="col-md-6">
+                                            <select class="select2 form-control" name="rol[id]" id="rol_id"
+                                                tabindex="-98">
+                                                {% for rol in userRols %}
+                                                <option value="{{rol.id}}" tabindex="0">
+                                                    {{rol.name}}</option>
+                                                {% endfor %}
+                                            </select>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                            <div class="modal-footer"><button class="btn dark btn-outline" data-dismiss="modal"
+                                    type="button"> Cerrar</button><button class="btn blue ladda-button"
+                                    data-style="zoom-in" onclick="User.create_user()" type="submit"><span
+                                        class="ladda-label">Guardar</span></button></div>
+                        </div>
+                    </div>
+                </div>
+                <script>
+                    $(document).ready(function () {
+                        $('.select2').select2({
+                            width: 'resolve'
+                        });
+                        User.init();
+                        Client.init();
+                    }); 
+                </script>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

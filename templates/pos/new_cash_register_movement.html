@@ -1,0 +1,76 @@
+{% extends 'layouts/pos.html' %}
+{% block content %}
+
+{% include 'pos_components/status_data.html' %}
+
+<!-- include 'pos_components/menu_cash_register.html' -->
+
+<div class="row" style="margin-left:50px;">
+    <div class="col-md-12">
+        <div class="portlet light bordered">
+            <div class="portlet-title tabbable-line">
+                <div class="caption font-dark">
+                    <i class="fa fa-cog font-dark"></i>
+                    <span class="caption-subject bold uppercase">Movimiento de Caja</span>
+                </div>
+            </div>
+            <div class="portlet-body">
+                <form class="new_cr_movement" id="new_cr_movement" action="/pos/cash_register_movement/new" accept-charset="UTF-8" method="post">
+                    <input name="utf8" type="hidden" value="✓">
+                    {% csrf_token %}
+                    <div class="form-horizontal">
+                        <div class="form-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="col-md-3 control-label" for="cr_movement_source">Caja de Origen:</label>
+                                        <div class="col-md-6">
+                                            <select class="form-control select2 select_crmovement_source" name="cr_movement[source]" id="cr_movement_source">
+                                                <option value="0">Seleccione caja de origen</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="col-md-3 control-label" for="cr_movement_destination">Caja de Destino:</label>
+                                        <div class="col-md-6">
+                                            <select class="form-control select2 select_crmovement_destination" name="cr_movement[destination]" id="cr_movement_destination">
+                                                <option value="0">Seleccione caja de destino</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="col-md-3 control-label" for="cr_movement_amount">Monto</label>
+                                        <div class="col-md-6">
+                                            <input class="form-control" type="number" name="cr_movement[amount]" id="cr_movement_amount">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="col-md-3 control-label" for="cr_movement_approval_code">Aceptación</label>
+                                        <div class="col-md-6">
+                                            <input class="form-control" type="text" name="cr_movement[approval_code]" id="cr_movement_approval_code">
+                                        </div>
+                                    </div>
+                                    <br>
+                                    <div class="form-actions pull-right">
+                                        <input type="button" name="commit" value="Guardar" class="btn btn-primary" data-style="zoom-in" data-disable-with="Guardar" onclick="CashRegisterMovement.submit_cr_movement()">&nbsp;
+                                        <a class="btn red" href="#" onclick="history.go(-1); return false;">Atrás</a></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <br>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function(){
+        $('.select2').select2({theme:'default'});
+        CashRegisterMovement.new();
+    });
+</script>
+
+{% endblock %}

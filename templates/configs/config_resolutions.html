@@ -1,0 +1,74 @@
+{% extends 'layouts/application.html' %}
+{% block content %}
+
+<div id="notification"></div>
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li><a href="/"> Inicio</a><i class="fa fa-circle"></i></li>
+        <li><span>Configuración Básica</span></li>
+    </ul>
+</div><br>
+<div class="row">
+    <div class="col-md-12">
+        <div class="portlet light bordered">
+            <div class="portlet-title">
+                <div class="caption font-dark"><i class="fa fa-cog font-dark"></i><span
+                        class="caption-subject bold uppercase">Configuración Básica</span></div>
+            </div>
+            <div class="portlet-body">
+                <div class="row">
+                    <div class="col-md-9">
+                        <div class="form-group"><label class="col-md-6"><input checked="" id="false_resolution"
+                                    name="required_resolutions" type="radio" value="false"> No requiero el manejo de
+                                resoluciones de venta</label><label class="col-md-6"><input id="true_resolution"
+                                    name="required_resolutions" onclick="window.location='/configs/resolutions'" type="radio"
+                                    value="true"> Requiero el manejo de resoluciones de venta</label>
+                        </div>
+                        <hr>
+                        <div class="col-md-12" id="content_simple_resolution">
+                            <form role="form" action="config_resolutions/{{consecutive.id}}" accept-charset="UTF-8"
+                                method="post"><input name="utf8" type="hidden" value="✓"><input type="hidden"
+                                    name="authenticity_token"
+                                    value="qltmQu04WNd8jSQf0K68IjAsWWWorYMkMfWT1b1xGqFscxoZlX+pGlIiue9/CRP6hYP5fOgAwxV9CsLfQO/1AQ==">
+                                <div class="form-horizontal">
+                                    <div class="form-group"><label class="control-label col-md-3">Número
+                                            factura<span class="required">*</span></label>
+                                        <div class="col-md-9"><input class="form-control spinner" id="current_number"
+                                                name="consecutive[current_number]" type="number" value="{{consecutive.current_number}}"></div>
+                                    </div>
+                                    <div class="form-group"><label class="control-label col-md-3">Prefijo</label>
+                                        <div class="col-md-9"><input
+                                                class="form-control spinner input-inline input-small"
+                                                id="prefix_number_bill" name="consecutive[prefix]" type="text"
+                                                value="{{consecutive.prefix}}" ><input
+                                                id="required_prefix_simple_resolution"
+                                                name="consecutive[required_prefix]" type="checkbox" {% if consecutive.required_prefix == 0 %} checked {% endif %}><label
+                                                class="control-label">No requiere prefijo</label></div>
+                                    </div>
+                                </div>
+                                <div class="form-actions"><button class="btn btn-primary" type="submit">
+                                        Actualizar</button></div>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <ul class="nav pull-right">
+                            <li style="padding-left: 10px;"><a href="/configs/general">General</a></li>
+                            <li style="padding-left: 10px;"><a href="/configs/resolutions">Resoluciones</a></li>
+                            <li style="padding-left: 10px;"><a href="/configs/consecutives">Consecutivos</a></li>
+                            <span>Cuentas</span>
+                            <li style="padding-left: 10px;"><a href="/configs/accounts/banks">Bancos</a></li>
+                            <li style="padding-left: 10px;"><a href="/configs/accounts/boxes">Cajas</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>javascript:
+    $(document).ready(function () {
+        ConfigResolution.init();
+    });</script>
+
+{% endblock %}

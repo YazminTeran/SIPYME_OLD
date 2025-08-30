@@ -1,0 +1,30 @@
+from django.urls import path, include
+from configs import views
+
+urlpatterns = [
+    path('general',views.generalConfig, name = 'configsModule'),
+    path('consecutives',views.consecutiveConfig),
+    path('get',views.getConfigs),
+    path('consecutives/<consec_id>/delete',views.deleteConsecutiveConfig),
+    path('consecutives/<consec_id>/edit',views.editConsecutiveConfig),
+    path('consecutives/new',views.newConsecutiveConfig),
+    path('resolutions',views.resolutionsConfig),
+    path('resolutions/isrequired',views.resolutionIsRequired),
+    path('resolutions/<resolutionId>/activate',views.resolutionStatus),
+    path('resolutions/new',views.newResolutionsConfig),
+    path('resolutions/<resolution_id>/edit',views.editResolutionsConfig),
+    path('resolutions/<resolutionId>/predefined',views.resolutionPredefined),
+    path('resolutions/<resolution_id>/delete',views.deleteResolutionsConfig),
+    path('resolutions/<resolution_id>/resolutions_codes/new',views.newResolutionCodes),
+    path('resolutions/<resolution_id>/resolutions_codes/<resc_id>/edit',views.editResolutionCodes),
+    path('resolutions/<resolution_id>/resolutions_codes/<resc_id>/delete',views.deleteResolutionCodes),
+    path('config_resolutions',views.billSaleConsecutive),
+    path('config_resolutions/<consec_id>',views.billSalleSimpleResolutionCode),
+    path('test',views.test),
+    path('get_cities', views.getCities),
+    path('get_count_decimals', views.getCountDecimals),
+    path('accounts/banks', views.indexBanks),
+    path('accounts/boxes', views.indexBoxes),
+    path('accounts/delete/<thirdAccountId>', views.deleteThirdAccount),
+    path('retentions/list', views.retentionsList),
+]

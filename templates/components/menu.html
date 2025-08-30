@@ -1,0 +1,367 @@
+<div class="page-sidebar-wrapper">
+  <div class="page-sidebar navbar-collapse collapse">
+    <ul class="page-sidebar-menu  page-header-fixed " data-keep-expanded="true" data-auto-scroll="true" data-slide-speed="300" style="padding-top: 20px">
+      <li class="sidebar-toggler-wrapper hide">
+        <div class="sidebar-toggler">
+          <span></span>
+        </div>
+      </li>
+      <li class="sidebar-search-wrapper {{dashboard_ctrl}}">
+        <form class="sidebar-search" action="/dashboard/search" accept-charset="UTF-8" method="post">
+          {% csrf_token %}
+          <a href="javascript:;" class="remove">
+            <i class="icon-close"></i>
+          </a>
+          <div class="input-group">
+            <input type="text" class="form-control" placeholder="Search..." name='data'>
+            <span class="input-group-btn">
+              <a href="javascript:;" class="btn submit">
+                <i class="fa fa-magnifier"></i>
+              </a>
+            </span>
+          </div>
+        </form>
+      </li>
+      <li class="nav-item start {{dashboard_ctrl}}">
+        <a href="{% url 'dashboard' %}" class="nav-link ">
+          <i class="fa fa-list"></i>
+          <span class="title">Dashboard</span>
+          <span class="selected"></span>
+        </a>
+      </li>
+      <li class="nav-item start {{pos_ctrl}}">
+        <a href="{% url 'pos' %}" target="_blank" class="nav-link ">
+          <i class="fa fa-list"></i>
+          <span class="title">POS</span>
+          <span class="selected"></span>
+        </a>
+      </li>
+      <li class="nav-item start {{clients_ctrl}} "> 
+        <a href="javascript:;" class="nav-link nav-toggle">
+          <i class="fa fa-user"></i>
+          <span class="title">Clientes</span>
+          <span class="arrow"></span>
+        </a>
+        <ul class="sub-menu">
+          <li class="nav-item start {{clients_clients_ctrl}}"> 
+            <a href="/clients" class="nav-link ">
+              <i class="fa fa-user"></i>
+              <span class="title">Clientes</span>
+            </a>
+          </li>
+          <li class="nav-item start {{clients_credit_notes_ctrl}}">
+            <a href="/clients/credit_notes" class="nav-link ">
+              <i class="fa fa-files-o"></i>
+              <span class="title">Notas Crédito</span>
+            </a>
+          </li>
+          <li class="nav-item start {{clients_debit_notes_ctrl}}">
+            <a href="/clients/debit_notes" class="nav-link ">
+              <i class="fa fa-files-o"></i>
+              <span class="title">Notas Débito</span>
+            </a>
+          </li>
+        </ul>
+      </li>
+      <li class="nav-item start {{providers_ctrl}} "> 
+        <a href="javascript:;" class="nav-link nav-toggle">
+          <i class="fa fa-user"></i>
+          <span class="title">Proveedores</span>
+          <span class="arrow"></span>
+        </a>
+        <ul class="sub-menu">
+          <li class="nav-item start {{providers_providers_ctrl}}"> 
+            <a href="/providers" class="nav-link ">
+              <i class="fa fa-user"></i>
+              <span class="title">Proveedores</span>
+            </a>
+          </li>
+          <li class="nav-item start {{providers_credit_notes_ctrl}}">
+            <a href="/providers/credit_notes" class="nav-link ">
+              <i class="fa fa-files-o"></i>
+              <span class="title">Notas Crédito</span>
+            </a>
+          </li>
+          <li class="nav-item start {{providers_debit_notes_ctrl}}">
+            <a href="/providers/debit_notes" class="nav-link ">
+              <i class="fa fa-files-o"></i>
+              <span class="title">Notas Débito</span>
+            </a>
+          </li>
+        </ul>
+      </li>
+      <li class="nav-item start {{bill_ctrl}} "> 
+        <a href="javascript:;" class="nav-link nav-toggle">
+          <i class="fa fa-file-text-o"></i>
+          <span class="title">Facturación</span>
+          <span class="arrow"></span>
+        </a>
+        <ul class="sub-menu">
+          <li class="nav-item start {{billq_ctrl}}"> 
+            <a href="/billing/bill_quotations" class="nav-link ">
+              <i class="fa fa-lightbulb-o"></i>
+              <span class="title">Cotización</span>
+            </a>
+          </li>
+          <li class="nav-item start {{bills_ctrl}}">
+            <a href="/billing/bill_sales" class="nav-link ">
+              <i class="fa fa-bar-chart"></i>
+              <span class="title">Factura de Venta</span>
+            </a>
+          </li>
+          <li class="nav-item start {{billi_ctrl}}">
+            <a href="/billing/bill_invoices" class="nav-link ">
+              <i class="fa fa-sticky-note"></i>
+              <span class="title">Factura de compra</span>
+            </a>
+          </li>
+          <li class="nav-item start {{isuppd_ctrl}}">
+            <a href="/billing/invoice_supp_documents" class="nav-link ">
+              <i class="fa fa-sticky-note"></i>
+              <span class="title">Documento Soporte</span>
+            </a>
+          </li>
+          <li class="nav-item start {{billo_ctrl}}">
+            <a href="/billing/bill_orders" class="nav-link ">
+              <i class="fa fa-shopping-cart"></i>
+              <span class="title">Pedido</span>
+            </a>
+          </li>
+          <li class="nav-item start">
+            <a href="#" class="nav-link ">
+              <i class="fa fa-balance-scale"></i>
+              <span class="title">Devolución de compra</span>
+            </a>
+          </li>
+          <li class="nav-item start {{sreferral_ctrl}}">
+            <a href="/billing/sales_referral" class="nav-link ">
+              <i class="fa fa-balance-scale"></i>
+              <span class="title">Remisión de Venta</span>
+            </a>
+          </li>
+          <li class="nav-item start {{received_doc_ctrl}}">
+            <a href="/billing/received_documents" class="nav-link ">
+              <i class="fa fa-balance-scale"></i>
+              <span class="title">Documentos Recibidos</span>
+            </a>
+          </li>
+        </ul>
+      </li>
+      <li class="nav-item start {{incomes_expenses_ctrl}} "> 
+        <a href="javascript:;" class="nav-link nav-toggle">
+          <i class="fa fa-file-o"></i>
+          <span class="title">Ingresos/Egresos</span>
+          <span class="arrow"></span>
+        </a>
+        <ul class="sub-menu">
+          <li class="nav-item start {{clients_incomes_ctrl}}">
+            <a href="/clients/incomes" class="nav-link ">
+              <i class="fa fa-indent"></i>
+              <span class="title">Ingresos</span>
+            </a>
+          </li>
+          <li class="nav-item start {{providers_exoenses_ctrl}}">
+            <a href="/providers/expenses" class="nav-link ">
+              <i class="fa fa-outdent"></i>
+              <span class="title">Egresos</span>
+            </a>
+          </li>
+        </ul>
+      </li>
+      <li class="nav-item start {{stock_ctrl}} "> 
+        <a href="javascript:;" class="nav-link nav-toggle">
+          <i class="fa fa-dropbox"></i>
+          <span class="title">Inventario</span>
+          <span class="arrow"></span>
+        </a>
+        <ul class="sub-menu">
+          <li class="nav-item start {{services_ctrl}}">
+            <a href="{% url 'services' %}" class="nav-link ">
+              <i class="fa fa-shopping-cart"></i>
+              <span class="title">Articulos/Servicios</span>
+              <span class="selected"></span>
+            </a>
+          </li>
+          <li class="nav-item start {{stock_stock_ctrl}}"> 
+            <a href="/stock" class="nav-link ">
+              <i class="fa fa-lightbulb-o"></i>
+              <span class="title">Stock</span>
+            </a>
+          </li>
+          <li class="nav-item start {{stock_kardex_ctrl}}">
+            <a href="/stock/kardex" class="nav-link ">
+              <i class="fa fa-bar-chart"></i>
+              <span class="title">Kardex</span>
+            </a>
+          </li>
+          <li class="nav-item start {{stock_adjustment_ctrl}}">
+            <a href="/stock/adjustment" class="nav-link ">
+              <i class="fa fa-bar-chart"></i>
+              <span class="title">Ajustes de Inventarios</span>
+            </a>
+          </li>
+        </ul>
+      </li>
+      <li class="nav-item start {{stock_ctrl}} "> 
+        <a href="javascript:;" class="nav-link nav-toggle">
+          <i class="fa fa-inbox"></i>
+          <span class="title">Contabilidad</span>
+          <span class="arrow"></span>
+        </a>
+        <ul class="sub-menu">
+          <li class="nav-item start {{accounts_ctrl}}">
+            <a href="/accounts/" class="nav-link ">
+              <i class="fa fa-cog"></i>
+              <span class="title">Cuentas</span>
+              <span class="selected"></span>
+            </a>
+          </li>
+          <li class="nav-item start {{tax_ctrl}} ">
+            <a href="/taxes" class="nav-link ">
+              <i class="fa fa-bar-chart"></i>
+              <span class="title">Impuestos</span>
+              <span class="selected"></span>
+            </a>
+          </li>
+          <li class="nav-item start {{rete_ctrl}}  ">
+            <a href="/retentions" class="nav-link ">
+              <i class="fa fa-bar-chart"></i>
+              <span class="title">Retenciones</span>
+              <span class="selected"></span>
+            </a>
+          </li>
+        </ul>
+      </li>
+      <li class="nav-item start {{parameters_ctrl}} ">
+        <a href="javascript:;" class="nav-link nav-toggle">
+          <i class="fa fa-cog"></i>
+          <span class="title">Configuración</span>
+          <span class="arrow"></span>
+        </a>
+        <ul class="sub-menu">
+          <li class="nav-item start {{configs_ctrl}} ">
+            <a href="/configs/general" class="nav-link ">
+              <i class="fa fa-cog"></i>
+              <span class="title">Configuración Basica</span>
+              <span class="selected"></span>
+            </a>
+          </li>
+          <li class="nav-item start {{rols_ctrl}} ">
+            <a href="/rols" class="nav-link ">
+              <i class="fa fa-list"></i>
+              <span class="title">Roles</span>
+              <span class="selected"></span>
+            </a>
+          </li>
+          <li class="nav-item start {{users_ctrl}} ">
+            <a href="/users" class="nav-link ">
+              <i class="fa fa-users"></i>
+              <span class="title">Usuarios</span>
+              <span class="selected"></span>
+            </a>
+          </li>
+          <li class="nav-item start {{enterprise_ctrl}} ">
+            <a href="/enterprises/edit" class="nav-link ">
+              <i class="fa fa-cog"></i>
+              <span class="title">Empresa</span>
+              <span class="selected"></span>
+            </a>
+          </li>
+          <li class="nav-item start  ">
+            <a href="#" class="nav-link ">
+              <i class="fa fa-users"></i>
+              <span class="title">Permisos</span>
+              <span class="selected"></span>
+            </a>
+          </li>
+          <li class="nav-item start {{list_price_ctrl}} ">
+            <a href="/list_prices" class="nav-link ">
+              <i class="fa fa-list"></i>
+              <span class="title">Lista de Precios</span>
+              <span class="selected"></span>
+            </a>
+          </li>
+          <li class="nav-item start {{parameters_ctrl}} ">
+            <a href="javascript:;" class="nav-link nav-toggle">
+              <i class="fa fa-cog"></i>
+              <span class="title">Parametrización</span>
+              <span class="arrow"></span>
+            </a>
+            <ul class="sub-menu">
+              <li class="nav-item start {{unit_ctrl}}">
+                <a href="/parameters/units" class="nav-link ">
+                  <i class="fa fa-bar-chart"></i>
+                  <span class="title">Unidad</span>
+                </a>
+              </li>
+              <li class="nav-item start {{section_ctrl}}">
+                <a href="/parameters/sections" class="nav-link ">
+                  <i class="fa fa-lightbulb-o"></i>
+                  <span class="title">Sección</span>
+                </a>
+              </li>
+              <li class="nav-item start {{family_ctrl}}">
+                <a href="/parameters/families" class="nav-link ">
+                  <i class="fa fa-users"></i>
+                  <span class="title">Familia</span>
+                </a>
+              </li>
+              <li class="nav-item start {{warehouse_ctrl}}">
+                <a href="/parameters/warehouses" class="nav-link ">
+                  <i class="fa fa-users"></i>
+                  <span class="title">Bodegas</span>
+                </a>
+              </li>
+              <li class="nav-item start {{regimen_ctrl}}">
+                <a href="/parameters/regimen" class="nav-link ">
+                  <i class="fa fa-sticky-note"></i>
+                  <span class="title">Regimen</span>
+                </a>
+              </li>
+              <li class="nav-item start {{pay_formats_ctrl}} ">
+                <a href="/parameters/pay_formats" class="nav-link ">
+                  <i class="fa fa-mobile-phone"></i>
+                  <span class="title">Formato de Pago</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+      <li class="nav-item start {{payroll_ctrl}} ">
+        <a href="javascript:;" class="nav-link nav-toggle">
+          <i class="fa fa-group"></i>
+          <span class="title">Nómina Electrónica</span>
+          <span class="arrow"></span>
+        </a>
+        <ul class="sub-menu">
+          <li class="nav-item start {{empleoyee_ctrl}}">
+            <a href="/empleoyee" class="nav-link ">
+              <i class="fa fa-bar-chart"></i>
+              <span class="title">Empleados</span>
+            </a>
+          </li>
+          <li class="nav-item start {{payroll_payroll_ctrl}}">
+            <a href="/payroll" class="nav-link ">
+              <i class="fa fa-bar-chart"></i>
+              <span class="title">Nómina Electronica</span>
+            </a>
+          </li>
+        </ul>
+      </li>
+      <li class="nav-item start {{import_ctrl}}">
+        <a href="/imports" class="nav-link ">
+          <i class="fa fa-cloud-upload"></i>
+          <span class="title">Importar Datos</span>
+          <span class="selected"></span>
+        </a>
+      </li>
+      <li class="nav-item start {{reports_ctrl}}">
+        <a href="/reports" class="nav-link nav-toggle">
+          <i class="fa fa-cog"></i>
+          <span class="title">Reportes</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</div>

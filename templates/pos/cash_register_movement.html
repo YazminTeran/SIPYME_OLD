@@ -1,0 +1,54 @@
+{% extends 'layouts/pos.html' %}
+{% block content %}
+
+{% include 'pos_components/status_data.html' %}
+
+<div class="col-md-12" style="padding-left: 60px;">
+    <div class="row">
+        <div class="portlet light">
+            <div class="col-md-12 portlet-title tabbable-line">
+                <div class="caption font-dark">
+                    <i class="fa fa-cog font-dark"></i>
+                    <span class="caption-subject bold uppercase">Movimientos de Caja</span>
+                </div>
+                <div class="pull-right">
+                    <a class="btn btn-primary" type="button" href="/pos/cash_register_movement/new"> Nuevo Movimiento</a>
+                </div>
+            </div>
+            <div class="col-md-4" style="display:flex; justify-content:center; align-items: center; margin-bottom: 20px;">
+                <label class="text-nowrap" style="margin:0 20px 0 0" for="cash_register">Caja Registradora:</label>
+                <select class="form-control select2" id="cash_register">
+                    <option value="0">Seleccione Caja Registradora</option>
+                </select>
+            </div>
+            <div class="col-md-12">
+                <table id="cash_register_movements_table" class="table table-striped table-bordered table-hover">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Caja Origen</th>
+                            <th>Caja Destino</th>
+                            <th>Fecha</th>
+                            <th>Monto</th>
+                            <th>Detalle</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+	$(document).ready(function () {
+      $('.select2').select2({
+          theme: 'default',
+          width: '100%'
+      });
+      CashRegisterMovement.init();
+	});
+</script>
+
+{% endblock %}

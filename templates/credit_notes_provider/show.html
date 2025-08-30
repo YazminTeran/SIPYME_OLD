@@ -1,0 +1,185 @@
+{% extends 'layouts/application.html' %}
+{% block content %}
+
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li><a href="/"> Inicio</a><i class="fa fa-circle"></i></li>
+        <li><a href="/providers"> Proveedores</a><i class="fa fa-circle"></i></li>
+        <li><a href="/providers/credit_notes"> Notas Crédito</a><i class="fa fa-circle"></i></li>
+    </ul>
+</div>
+<br>
+<div class="row">
+    <div class="col-md-12">
+        <div class="portlet light bordered">
+            <div class="portlet-title tabbable-line text-center">
+                <div class="caption">
+                    <div class="btn-group"><a class="btn red btn-outline btn-circle" data-toggle="dropdown"
+                            href="javascript:;"><i class="fa fa-share"></i><span class="hidden-xs">Informes</span><i
+                                class="fa fa-angle-down"></i></a>
+                        <ul class="dropdown-menu pull-right">
+                            <li><a class="tool-action" data-action="1" href="javascript:;" onclick=""><i
+                                        class="fa fa-files-o"></i>Notas Crédito</a></li>
+                            <li><a class="tool-action" data-action="2" href="javascript:;" onclick=""><i
+                                        class="fa fa-file"></i>Trazabilidad</a></li>
+                        </ul>
+                    </div>
+                </div><a class="btn blue" href="/export_credit_note?note_id={{note.id}}" target="_blank"> Imprimir</a>&nbsp;<a
+                    class="btn blue" href="/export_credit_note?note_id={{note.id}}" target="_blank"> Descargar</a>&nbsp;<a
+                    class="btn blue" onclick="alert('¿A dónde se debe de enviar?')"> Enviar</a>&nbsp;<a class="btn red"
+                    href="javascript:history.back()"> Atras</a>
+                <div class="actions">
+                    <div class="btn-group"><a class="btn red btn-outline btn-circle" data-toggle="dropdown"
+                            href="javascript:;"><i class="fa fa-share"></i><span class="hidden-xs">Acciones</span><i
+                                class="fa fa-angle-down"></i></a>
+                        <ul class="dropdown-menu pull-right">
+                            <li><a class="tool-action" href="/providers/credit_notes/new"><i class="fa fa-check"></i>Nueva
+                                    Nota de Crédito</a></li>
+                            <li><a class="tool-action" href="/providers/credit_note/{{note.id}}/edit"><i
+                                        class="fa fa-pencil"></i>Editar</a></li>
+                            <li><a class="tool-action" href="/providers/credit_notes/new?credit_note={{note.id}}"><i
+                                        class="fa fa-clone"></i>Duplicar</a></li>
+                            <li><a class="tool-action" data-confirm="Seguro desea eliminar la nota actual?"
+                                    data-method="delete" href="/providers/credit_notes/{{note.id}}/delete"><i class="fa fa-trash"></i>Borrar</a>
+                            </li>
+                            <li><a class="tool-action" data-action="2" href="javascript:;" onclick=""><i
+                                        class="fa fa-envelope"></i>Enviar Correo</a></li>
+                            <li><a class="tool-action" data-action="2" href="javascript:;" onclick=""><i
+                                        class="fa fa-file-excel-o"></i>Exportar Excel</a></li>
+                            <li><a class="tool-action" data-action="2" href="/export_bill_invoice?bill_id={{bill.id}}"
+                                    target="_blank"><i class="fa fa-file-pdf-o"></i>Descargar PDF</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="portlet-body form">
+                <input type="hidden" value="{{note.id}}" name="current_bill">
+                <div class="row">
+                    <div class="col-md-12 text-center">
+                        <h4>Nota de Crédito #<b> {{note.code}}</b>&nbsp;
+                    </div>
+                    <div class="col-md-6">
+                        <form class="form-horizontal" role="form">
+                            <div class="form-group"><label class="col-md-4 control-label"><b>Proveedores:</b></label>
+                                <div class="col-md-8 label-result">{{note.provider}}</div>
+                            </div>
+                            <div class="form-group"><label class="col-md-4 control-label"><b>Fecha:</b></label>
+                                <div class="col-md-8 label-result">{{note.date}} UTC</div>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="col-md-6">
+                        <form class="form-horizontal" role="form">
+                            <div class="form-group"><label class="col-md-4 control-label"><b>Concepto:</b></label>
+                                <div class="col-md-8 label-result">{{note.concept}}</div>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="col-md-12 text-center">
+                        <h4>Documentos asociados</h4>
+                    </div>
+                    <table class="table table-striped table-bordered table-hover">
+                        <thead>
+                            <tr>
+                                <th class="text-center">Tipo Documento</th>
+                                <th class="text-center">Nro. Doc</th>
+                                <th class="text-center">Fecha</th>
+                                <th class="text-center">Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="text-center">Factura de compra</td>
+                                <td class="text-center">{{bill.code}}</td>
+                                <td class="text-center">{{bill.date}}</td>
+                                <td class="text-center"> ${{bill.total}}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="col-md-12 text-center">
+                        <h4>Detalles Nota Crédito</h4>
+                    </div>
+                    <table class="table table-striped table-bordered table-hover">
+                        <thead>
+                            <tr>
+                                <th class="text-center">Código de Barras</th>
+                                <th class="text-center">Articulo/Servicio</th>
+                                <th class="text-center">Cantidad Devuelta</th>
+                                <th class="text-center">Precio</th>
+                                <th class="text-center">Precio C/imp</th>
+                                <th class="text-center">Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for service in servicesBill %}
+                            <tr>
+                                <td class="text-center">{{service.barcode}}</td>
+                                <td class="text-center">{{service.name}}</td>
+                                <td class="text-center">{{service.bill_count}}</td>
+                                <td class="text-center">$ {{service.price}}</td>
+                                <td class="text-center">$ {{service.price_tax}}</td>
+                                <td class="text-center">$ {{service.total}}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table><br>
+                    <hr>
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="col-md-12">
+                                <div class="col-md-6">
+                                    <label>Observaciones:</label>
+                                    <div class="thumbnail">
+                                        <p>{{note.observation}}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div id="content_images_bill"></div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="thumbnail">
+                                <h4 class="hidden"><b>Subtotal:</b> $ {{note.subtotal}}</h4>
+                                <h4 class="hidden"><b>Impuestos:</b>$ {{note.tax_price}}</h4>
+                                <h4 class="hidden"><b>Retenciones:</b>$ {{note.retention_price}}</h4>
+                                <h3><b>Total:</b> $ {{note.total}}</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="account_movements hidden">
+                <div class="portlet-title">
+                    <div class="caption font-dark"><i class="fa fa-cog font-dark"></i><span
+                        class="caption-subject bold uppercase">Movimiento de cuentas contables</span></div>
+                </div>
+                <br>
+                <table class="table table-striped table-bordered table-hover">
+                    <thead>
+                        <tr>
+                            <th class="text-center">Tercero</th>
+                            <th class="text-center">Código</th>
+                            <th class="text-center">Cuenta Conatble</th>
+                            <th class="text-center">Débito</th>
+                            <th class="text-center">Crédito</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                    <tfoot>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+    $(document).ready(function () {
+        CreditNotes.show();
+    });
+</script>
+
+{% endblock %}

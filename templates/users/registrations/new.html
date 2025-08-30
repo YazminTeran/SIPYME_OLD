@@ -1,0 +1,220 @@
+{% extends 'layouts/session.html' %}
+{% block content %}
+
+    	<!--- Este archivo controla la creacion de cuentas de usuario el cual es redireccionado
+    al darle al boton Crear Cuenta que se encuentra en el index.--->
+
+    <div id="notification" class="alert alert-danger alert-dismissible" role="alert" {% if error %} style="display: true;" {% endif %} style="display: none;">
+          {{error}}
+        </div>
+
+  <!--- Inicia el panel de Registro --->.
+
+  <form class="new_user" id="new_user" action="/user?step=2" accept-charset="UTF-8" method="post">
+    <input name="utf8" type="hidden" value="✓">
+    {% csrf_token %}
+
+    <div class="form-group" id="user">
+      <h3 class="text-center m-0" style="color: #333333">Registra tu usuario</h3>
+      <br>
+
+      <!--- Caja de texto donde se digita el email.--->
+      <label class="control-label visible-ie8 visible-ie9" for="user_email">Email</label>
+
+      <div class="input-icon">
+        <i class="fa fa-user"></i>
+        <input autofocus="autofocus" class="form-control placeholder-no-fix rounded-3 border-0" autocomplete="off" placeholder="email" type="email" value="" name="user[email]" id="user_email" required>
+      </div>
+
+      <!--- Caja de texto donde se digitan los nombres del usuario  --->.
+      <label class="control-label visible-ie8 visible-ie9" for="name">Nombres</label>
+
+      <div class="input-icon ">
+        <i class="fa fa-cogs"></i>
+        <input autofocus="autofocus" class="form-control placeholder-no-fix rounded-3 border-0" autocomplete="off" placeholder="Nombres" type="text" value="" name="user[name]" id="user_name" required>
+      </div>
+      
+      <!--- Caja de texto donde se digitan los apellidos del usuario  --->.
+      <label class="control-label visible-ie8 visible-ie9" for="last_name">Apellidos</label>
+
+      <div class="input-icon ">
+        <i class="fa fa-cogs"></i>
+        <input autofocus="autofocus" class="form-control placeholder-no-fix rounded-3 border-0" autocomplete="off" placeholder="Apellidos" type="text" value="" name="user[last_name]" id="user_last_name" required>
+      </div>
+
+      <!--- Caja de texto donde se digita el teléfono del usuario  --->.
+      <label class="control-label visible-ie8 visible-ie9" for="phone">Celular</label>
+
+      <div class="input-icon ">
+        <i class="fa fa-cogs"></i>
+        <input autofocus="autofocus" class="form-control placeholder-no-fix rounded-3 border-0" autocomplete="off" placeholder="Celular" type="text" value="" name="user[phone]" id="user_phone" required>
+      </div>
+
+      <br>
+      <hr>
+      <br>
+
+      <!--- Caja de texto donde se digita el password.--->
+      <label class="control-label visible-ie8 visible-ie9" for="user_password">Password</label>
+
+      <div class="input-icon">
+        <i class="fa fa-lock"></i>
+        <input class="form-control placeholder-no-fix rounded-3 border-0" autofocus="autofocus" autocomplete="off" placeholder="Contraseña" type="password" name="user[password]" id="user_password" required>
+      </div>
+      <br>
+
+      <!--- Caja de texto donde se digita la comprobación del password.--->
+      <label class="control-label visible-ie8 visible-ie9" for="user_password_confirmation" >Password confirmation</label>
+
+      <div class="input-icon">
+        <i class="fa fa-lock"></i>
+        <input class="form-control placeholder-no-fix rounded-3 border-0" autofocus="autofocus" autocomplete="off" placeholder="Confirmar contraseña" type="password" name="user[password_confirmation]" id="user_password_confirmation" required>
+      </div>
+      <br>
+
+      <input type="button" value="Continuar" class="btn green pull-right" onclick="first_step_validation()">
+      <br>
+
+    </div>
+
+    <div class="form-group hidden" id="enterprise">
+      <h3 class="text-center m-0" style="color: #333333">Registra tu empresa</h3>
+      <br>
+      
+      <!--- Radio buttons donde se selecciona el tipo de empresa --->.
+      <div class="input-icon" style="justify-content: space-between; display:flex;">
+        <div>
+          <input type="radio" name="enterprise[type]" value="natural_person" checked>
+          <label for="enterprise_type" style="color: #333333">Persona Natural</label>
+        </div>
+        
+        <div>
+          <input type="radio" name="enterprise[type]" value="legal_person">
+          <label for="enterprise_type" style="color: #333333">Persona Jurídica</label>
+        </div>
+      </div>
+
+      <!--- Caja de texto donde se digita el número de identificación de la empresa --->.
+      <label class="control-label visible-ie8 visible-ie9" for="enterprise_identification">Número identificación</label>
+
+      <div class="input-icon ">
+        <i class="fa fa-cogs"></i>
+        <input autofocus="autofocus" class="form-control placeholder-no-fix rounded-3 border-0" autocomplete="off" placeholder="Número de identificación" type="text" value="" name="enterprise[number_id]" id="enterprice_number_id" required>
+      </div>
+
+      <!--- Caja de texto donde se digita el nombre de la empresa --->.
+      <label class="control-label visible-ie8 visible-ie9 legal_data hidden" for="bussines_name">Nombre empresa</label>
+
+      <div class="input-icon legal_data hidden">
+        <i class="fa fa-cogs"></i>
+        <input autofocus="autofocus" class="form-control placeholder-no-fix rounded-3 border-0 " autocomplete="off" placeholder="Nombre de la empresa" type="text" value="" name="enterprise[name]" id="enterprice_name" required>
+      </div>
+      <br>
+      
+      <!--- Boton Ingresar.--->
+      <div class="form-actions">
+        <input type="button" value="Finalizar" class="btn green pull-right" onclick="second_step_validation()">
+      </div>
+    </div>
+
+    <div class="form-group hidden" id="validation">
+      <h3 class="text-center m-0" style="color: #333333">Verifíca tu correo</h3>
+      <br>
+      
+      <!--- Caja de texto donde se digita el número de identificación de la empresa --->.
+      <label class="control-label visible-ie8 visible-ie9" for="validation_code">Código de verificación</label>
+
+      <div class="input-icon ">
+        <i class="fa fa-cogs"></i>
+        <input autofocus="autofocus" class="form-control placeholder-no-fix rounded-3 border-0" autocomplete="off" placeholder="Código de verificación" type="text" value="" name="validation[code]" id="code" required>
+      </div>
+      <br>
+      
+      <!--- Boton Ingresar.--->
+      <div class="form-actions text-center">
+        <input type="button" value="Enviar de nuevo" class="btn btn-link" onclick="second_step_validation()">
+        <input type="button" value="Verificar" class="btn green" onclick="validation_code()">
+      </div>
+    </div>
+
+
+</form><!-- Fin Del panel de Registro.-->
+
+<script>
+  var code = '';
+  first_step_validation = function(){
+    $.ajax({
+        url: `/user?step=1`,
+        type: 'POST',
+        data: $('#new_user').serialize(),
+    }).done(function (res) {
+        console.log(res);
+        if (res.status == 'error') {
+            var message = `<span>&emsp;${res.message}</span><ul>`;
+            App.notificationError(message);
+        }
+        if (res.status == 'success') {
+            var message = `<span>&emsp;${res.message}</span><ul>`;
+            //App.notificationSuccess(message);
+            $('#user').addClass('hidden');
+            $('#enterprise').removeClass('hidden');
+            //window.location.href = res.redirect_to;
+        }
+    });
+  };
+  second_step_validation = function(){
+    $.ajax({
+        url: `/user?step=2`,
+        type: 'POST',
+        data: $('#new_user').serialize(),
+    }).done(function (res) {
+        console.log(res);
+        if (res.status == 'error') {
+            var message = `<span>&emsp;${res.message}</span><ul>`;
+            App.notificationError(message);
+        }
+        if (res.status == 'success') {
+            var message = `<span>&emsp;${res.message}</span><ul>`;
+            App.notificationSuccess(message);
+            code = res.data.code;
+            $('#enterprise').addClass('hidden');
+            $('#validation').removeClass('hidden');
+            //window.location.href = res.redirect_to;
+        }
+    });
+  };
+  $(document).on("change", "input[name='enterprise[type]']", function(){
+    if($(this).val() == 'legal_person')
+      $('.legal_data').removeClass("hidden")
+    else
+      $('.legal_data').addClass("hidden")
+  });
+  validation_code = function(){
+    var validationCode = $('#code').val();
+    if (code == validationCode)
+      third_step_validation();
+    else
+      var message = `<span>&emsp;:<li>El código ingresado es incorrecto.</li></span><ul>`;
+      App.notificationError(message);
+  };
+  third_step_validation = function(){
+    $.ajax({
+        url: `/user?step=3`,
+        type: 'POST',
+        data: $('#new_user').serialize(),
+    }).done(function (res) {
+        console.log(res);
+        if (res.status == 'error') {
+            var message = `<span>&emsp;${res.message}</span><ul>`;
+            App.notificationError(message);
+        }
+        if (res.status == 'success') {
+            var message = `<span>&emsp;${res.message}</span><ul>`;
+            App.notificationSuccess(message);
+            window.location.href = res.redirect_to;
+        }
+    });
+  };
+</script>
+
+{% endblock %}

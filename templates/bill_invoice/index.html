@@ -1,0 +1,287 @@
+{% extends 'layouts/application.html' %}
+{% block content %}
+
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li><a href="/"> Inicio</a><i class="fa fa-circle"></i></li>
+        <li><span>Facturas de compra</span></li>
+    </ul>
+</div>
+<br>
+<div class="row">
+    <div class="col-md-12">
+        <div class="portlet light bordered">
+            <div class="portlet-title">
+                <div class="caption font-dark"><i class="fa fa-cog font-dark"></i><span
+                        class="caption-subject bold uppercase">Facturas de compra</span></div>
+                <div class="actions">
+                    <div class="btn-group"><a class="btn red btn-outline btn-circle" data-toggle="dropdown"
+                            href="javascript:;"><i class="fa fa-share"></i><span class="hidden-xs">Acciones</span><i
+                                class="fa fa-angle-down"></i></a>
+                        <ul class="dropdown-menu pull-right">
+                            <li><a class="tool-action" data-action="1"
+                                    href="bill_invoices/new"><i
+                                        class="fa fa-check"></i>Agregar</a></li>
+                            <li><a class="tool-action" data-action="2" href="javascript:;"><i
+                                        class="fa fa-file"></i>PDF</a></li>
+                            <li><a class="tool-action" data-action="3" href="/billing/bill_invoices/export/csv?page=1{{addedFilters}}"><i
+                                        class="fa fa-file-excel-o"></i>Excel</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="portlet-body">
+                <div class="text-right">
+                    <div class="form-group">
+                        <label class="control-label col-md-1">Por Página</label>
+                        <div class="col-md-1">
+                            <select class="form-control select_per_page" name="per_page" id="per_page">
+                                <option value="10" {% if filters.per_page == 10 %} selected {% endif %}>10</option>
+                                <option value="25" {% if filters.per_page == 25 %} selected {% endif %}>25</option>
+                                <option value="50" {% if filters.per_page == 50 %} selected {% endif %}>50</option>
+                                <option value="100" {% if  filters.per_page == 100 %} selected {% endif %}>100</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn blue btn-circle" data-style="zoom-in" onclick="filter()" type="submit">
+                        <span class="ladda-label">Filtrar <i class="fa fa-filter"></i></span>
+                    </button>
+                </div></br>
+                <table class="table table-striped table-bordered table-hover">
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Proveedor</th>
+                            <th>Fecha</th>
+                            <th>Fecha de pago</th>
+                            <th>Total</th>
+                            <th>Estado</th>
+                            <th colspan="2">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for bill in billsData %}
+                        <tr>
+                            <td>{{bill.code}}</td>
+                            <td>{{bill.third_party}}</td>
+                            <td>{{bill.date_bill}}</td>
+                            <td>{{bill.date_due}}</td>
+                            <td>$ {{bill.total}}</td>
+                            <td class="{% if bill.status == 'Pendiente de pago' %} text-warning {% endif %} {% if bill.status == 'Anulada' %} text-primary {% endif %}{% if bill.status == 'Pagada' %} text-success {% endif %}{% if bill.status == 'Pago parcial' %} text-primary {% endif %}" ><b>{{bill.status}}</b></td>
+                            <td>
+                                <a class="btn btn-xs btn-circle btn-primary" href="/billing/bill_invoices/{{bill.id}}/edit"> <i class="fa fa-pencil"> </i> </a>
+                                <a class="btn btn-circle btn-xs btn-primary" data-placement="top" data-toggle="tooltip" href="/billing/bill_invoices/{{bill.id}}" title="Ver factura"> <i class="fa fa-eye"></i> </a>
+                                <a class="btn btn-circle btn-xs btn-primary" data-placement="top" data-toggle="tooltip" href="/providers/expenses/bybill/{{bill.id}}" title="Ver Pagos realizados"> <i class="fa fa-credit-card"></i> </a>
+                                <a class="btn btn-circle btn-xs btn-primary" data-placement="top" data-toggle="tooltip" href="#" onclick="openTraceability({{bill.id}})" title="Trazabilidad"><i class="fa fa-eye"></i></a>
+                                <a class="btn btn-circle btn-xs btn-primary" data-placement="top" data-toggle="tooltip" href="/export_bill_invoice?bill_id={{bill.id}}" target="_blank" title="Imprimir factura"> <i class="fa fa-print"></i> </a>
+                                <a class="btn btn-circle btn-xs btn-primary" data-placement="top" data-toggle="tooltip" href="/billing/bill_invoices/new?bill_id_to_clone={{bill.id}}" title="Duplicar factura"> <i class="fa fa-clone"></i> </a>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                <div class="digg_pagination">
+                    {% if currentPage > 1 %}
+                        <a class="previous_page" href="/billing/bill_invoices?page={{currentPage|add:'-1'}}{{addedFilters}}">← Anterior</a>
+                    {% else %}
+                        <span class="previous_page disabled">← Anterior</span> 
+                    {% endif %}
+
+                    {% for page in rangePages %}
+                        {% if page > 0 %}
+                            {% if page == currentPage %}
+                                <em class="current">{{currentPage}}</em> 
+                            {% else %}
+                                <a href="/billing/bill_invoices?page={{page}}{{addedFilters}}">{{page}}</a> 
+                            {% endif %}
+                        {% endif %}
+                    {% endfor %}
+
+                    {% if currentPage < totalPages %}
+                        <a class="next_page" rel="next" href="/billing/bill_invoices?page={{currentPage|add:'1'}}{{addedFilters}}">Siguiente →</a>
+                    {% else %}
+                        <span class="next_page disabled">Siguiente →</span> 
+                    {% endif %}
+                </div>
+            </div>
+            <div aria-hidden="true" class="modal" id="filtrar" role="basic" tabindex="-1">
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-header"><button aria-hidden="true" class="close" data-dismiss="modal"
+                                type="button"></button>
+                            <h4 class="modal-title">Filtros</h4>
+                        </div>
+                        <div class="modal-body">
+                            <form class="form-horizontal" id="form_family" novalidate="novalidate">
+                                <div class="form-group">
+                                    <label class="col-md-3 control-label" for="start_date">Fecha Inicial : </label>
+                                    <div class="col-md-3">
+                                        <div class="input-group date date_picker">
+                                            <input class="form-control" type="text" name="start_date" id="start_date" value="{{filters.start_date}}">
+                                            <span class="input-group-addon">
+                                                <span class="fa fa-calendar">
+                                                </span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-md-3 control-label" for="end_date">Fecha Final: </label>
+                                    <div class="col-md-3">
+                                        <div class="input-group date date_picker">
+                                            <input class="form-control" type="text" name="end_date" id="end_date" value="{{filters.end_date}}">
+                                            <span class="input-group-addon">
+                                                <span class="fa fa-calendar">
+                                                </span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-md-3 control-label" for="start_date_due">Fecha de pago inicial : </label>
+                                    <div class="col-md-3">
+                                        <div class="input-group date date_picker">
+                                            <input class="form-control" type="text" name="start_date_due" id="start_date_due" value="{{filters.start_date_due}}">
+                                            <span class="input-group-addon">
+                                                <span class="fa fa-calendar">
+                                                </span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-md-3 control-label" for="end_date_due">Fecha de pago final: </label>
+                                    <div class="col-md-3">
+                                        <div class="input-group date date_picker">
+                                            <input class="form-control" type="text" name="end_date_due" id="end_date_due" value="{{filters.end_date_due}}">
+                                            <span class="input-group-addon">
+                                                <span class="fa fa-calendar">
+                                                </span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">Proveedor</label>
+                                    <div class="col-md-6">
+                                        <div class="btn-group bootstrap-select input-group-btn form-control">
+                                            <select class="form-control selectpicker select_providers" data-live-search="true"
+                                                name="provider_id" id="provider_id"
+                                                tabindex="-98">
+                                                    <option value="0">Seleccione proveedor</option>
+                                                    {% for provider in providers %}
+                                                    <option value="{{provider.id}}" data-filter="{{filters.provider_id}}" {% if provider.id == filters.provider_id %} selected {% endif %}>{{provider.trade_name}}</option>
+                                                    {% endfor %}
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">Estado</label>
+                                    <div class="col-md-6"><input class="form-control spinner" id="status" name="status" placeholder="Estado de la factura" type="text" value="{{filters.status}}"></div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">Código Factura</label>
+                                    <div class="col-md-6"><input class="form-control spinner" id="bill_code" name="bill_code" placeholder="Código de la Factura" type="text" value="{{filters.bill_code}}"></div>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="modal-footer"><button class="btn dark btn-outline" data-dismiss="modal"
+                                type="button">Cerrar</button><button class="btn blue ladda-button"
+                                data-style="zoom-in" onclick="setFilter()" type="submit"><span
+                                    class="ladda-label">Aceptar</span></button></div>
+                    </div>
+                </div>
+            </div>
+            <div aria-hidden="true" class="modal " id="modal_bill_traceability" role="basic" tabindex="-1">
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-header"><button aria-hidden="true" class="close" data-dismiss="modal"
+                                type="button"></button>
+                            <h4 class="modal-title" id="title_modal_third">Movimientos que afectan a la factura</h4>
+                        </div>
+                        <div class="modal-body">
+                            <table class="table table-striped table-bordered table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Fecha</th>
+                                        <th>Típo Documento</th>
+                                        <th>Código</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="table_bill_traceability">
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="modal-footer">
+                            <button class="btn red" data-dismiss="modal_bill_traceability" type="button" onclick="closeTraceability()">  
+                                Cerrar
+                            </button>
+                    </div>
+                </div>
+            </div>
+            <script>
+                $(document).on("change",'select[name$="per_page"]' , function() {
+                    setFilter();
+                });
+                filter = function () {
+                    $("#filtrar").modal("show");
+                };
+                setFilter = function(){
+                    var filters = ''
+                    if($('#start_date').val() != ''){
+                        filters += `&start_date=${$('#start_date').val()}`;
+                    }
+                    if($('#end_date').val() != ''){
+                        filters += `&end_date=${$('#end_date').val()}`;
+                    }
+                    if($('#start_date_due').val() != ''){
+                        filters += `&start_date_due=${$('#start_date_due').val()}`;
+                    }
+                    if($('#end_date_due').val() != ''){
+                        filters += `&end_date_due=${$('#end_date_due').val()}`;
+                    }
+                    if($('#provider_id').val() > 0){
+                        filters += `&provider_id=${$('#provider_id').val()}`;
+                    }
+                    if($('#status').val() != ''){
+                        filters += `&status=${$('#status').val()}`;
+                    }
+                    if($('#bill_code').val() != ''){
+                        filters += `&bill_code=${$('#bill_code').val()}`;
+                    }
+                    filters += `&per_page=${$('#per_page').val()}`;
+                    window.location.href = "/billing/bill_invoices?page=1"+filters; 
+                };
+                openTraceability = function(billId){
+                    $('#modal_bill_traceability').show();
+                    $.ajax({
+                        type: "get",
+                        url: `/billing/get_bill_history?bill_id=${billId}`,
+                        dataType: "json",
+                        beforeSend: function (xhr) {
+                            xhr.setRequestHeader('X-CSRF-Token', $('meta[name="csrf-token"]').attr('content'))
+                        },
+                    }).done( function (data) {
+                        console.log(data);
+                        if (data.status == 'success'){
+                            $('#table_bill_traceability').html('')
+                            html = ''
+                            data.data.forEach(element => {
+                                html += `<tr> <td>${element.date}</td> <td>${element.type}</td> <td>${element.document}</td> <td><a href="${element.url}">ver</a></td> </tr>`;
+                            });
+                            $('#table_bill_traceability').html(html)
+                        }
+                        else 
+                            App.notificationError(data.message);
+                    });
+                };
+                closeTraceability = function(billId){
+                    $('#modal_bill_traceability').hide();
+                };
+            </script>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

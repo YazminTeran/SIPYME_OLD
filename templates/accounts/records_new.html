@@ -1,0 +1,373 @@
+{% extends 'layouts/application.html' %}
+{% block content %}
+
+<div id="notification"></div>
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li><a href="/"> Inicio</a><i class="fa fa-circle"></i></li>
+        <li><span>Nota Contable</span></li>
+    </ul>
+</div>
+<br>
+<div class="row">
+    <div class="col-md-12">
+        <div class="portlet light bordered">
+            <div class="portlet-title">
+                <div class="caption font-dark"><i class="fa fa-cog font-dark"></i><span
+                        class="caption-subject bold uppercase">Nota Contable</span></div>
+            </div>
+            <div class="portlet-body">
+                <form class="new_accounting_record" id="new_accounting_record" {% if edit %} action="/accounts/records/{{accountRecord}}/edit" {% endif %} action="/accounts/records/new" accept-charset="UTF-8" method="post">
+                    <input name="utf8" type="hidden" value="✓">
+                    {% csrf_token %}
+                    <input class="hidden" name="edit" data-edit="{{edit}}">
+                    <input class="hidden" name="accounts_data" data-accounts="{{accountsData}}">
+                    <input class="hidden" name="third" data-third="{{third}}">
+                    <div class="form-horizontal">
+                        <div class="form-body">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <table class="table table-striped table-bordered table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th colspan="2">Cuenta</th>
+                                                <th colspan="2">Cuenta Auxiliar</th>
+                                                <th colspan="2">Tercero (Opcional)</th>
+                                                <th>Debe</th>
+                                                <th>Haber</th>
+                                                <th style="width: 105px;">Acciones</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="content_accounting_records">
+                                            <tr class="hidden tr_clone" data-row="0">
+                                                <td colspan="2">
+                                                    <select class="select_account form-control" data-live-search="true" name="record[account]">
+                                                        <option value="">Seleccione cuenta</option>
+                                                    </select>
+                                                </td>
+                                                <td colspan="2">
+                                                    <select class="select_aux_account form-control" data-live-search="true" name="record[aux_account]" disabled>
+                                                        <option value="">Seleccione cuenta auxiliar</option>
+                                                    </select>
+                                                </td>
+                                                <td colspan="2">
+                                                    <select class="form-control select_third" data-live-search="true" name="record[third_id]">
+                                                        <option value="">Seleccione Tercero</option>
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <input class="form-control debe" name="record[debe]" type="text">
+                                                </td>
+                                                <td>
+                                                    <input class="form-control haber" name="record[haber]" type="text">
+                                                </td>
+                                                <td class="text-center">
+                                                    <button class="btn btn-xs btn-circle red btn-outline" type="button" name="remove">
+                                                        <i class="fa fa-minus"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                        <tfoot>
+                                            <tr>
+                                                <td colspan="8"></td>
+                                                <td class="text-center">
+                                                    <button class="btn btn-xs btn-circle btn-primary" type="button" onclick="add_row()">
+                                                        <i class="fa fa-plus"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        </tfoot>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <br>
+                    <div class="form-actions pull-right">
+                        <input type="submit" name="commit" value="Guardar" class="btn btn-primary" data-style="zoom-in" data-disable-with="Guardar">&nbsp;
+                        <a class="btn red" href="/accounts/records">Atrás</a></div>
+                </form>
+                <br>
+                <br>
+                <script>
+                    $(document).ready(async function () {
+                        $('.select2').select2({theme:'default',width:'100%'})
+                        await get_thirds();
+                        await get_accounts();
+                        select_account();
+                        on_change_debe();
+                        on_change_haber();
+                        on_remove_row();
+                        on_submit_form();
+
+                        if($('input[name="edit"]').data('edit') == true){
+                            add_account_row($('input[name="accounts_data"]').data('accounts'));
+                            //third = $('input[name="third"]').attr('data-third');
+                            //if(third != ''){
+                            //    $('#record_third_id').val(third);
+                            //    $('#record_third_id').trigger('change');
+                            //}
+                        }
+                    });
+                    add_row = function(){
+                        new_tr = $('.tr_clone').clone();
+                        last_row = 0
+
+                        $('#content_accounting_records').find('tr').each(function(item,row){
+                            last_row = $(row).data('row');
+                        });
+
+                        row = parseInt(last_row) + 1;
+                        
+                        new_tr.removeClass('hidden');
+                        new_tr.removeClass('tr_clone');
+                        new_tr.attr('data-row',String(row));
+
+                        elementsList = [
+                            'account',
+                            'aux_account',
+                            'third_id',
+                            'debe',
+                            'haber'
+                        ]
+
+                        elementsList.forEach(element => {
+                            new_tr.find(`[name="record[${element}]"]`).attr('name',`record_${row}[${element}]`);
+                        })
+
+                        new_tr.find('select').select2({
+                            width: '100%',
+                            theme: 'default'
+                        });
+
+                        $('#content_accounting_records').append(new_tr);
+                    };
+                    on_remove_row = function(){
+                        $(document).on('click','button[name="remove"]', function(){
+                            tr = $(this).parent().parent()
+                            tr.remove()
+                        
+                            elementsList = [
+                                'account',
+                                'aux_account',
+                                'third_id',
+                                'debe',
+                                'haber'
+                            ]
+
+                            $('#content_accounting_records').find('tr').each(function(item,tr){
+                                if(item > 0){
+                                    $(tr).attr('data-row',String(item));
+                                    elementsList.forEach(element => {
+                                        $(tr).find(`[name$="[${element}]"]`).attr('name',`record_${item}[${element}]`);
+                                    })
+                                }
+                            })
+                        })
+                    };
+                    get_accounts = function(){
+                        tr = $('#content_accounting_records').find('tr')
+                        $(tr).find('.select_account').attr('disabled', true);
+                        return new Promise(resolve => {
+                            $.ajax({
+                                type: "get",
+                                url: "/accounts/getallsubaccounts",
+                                dataType: "json",
+                                beforeSend: function (xhr) {
+                                    xhr.setRequestHeader('X-CSRF-Token', $('meta[name="csrf-token"]').attr('content'))
+                                },
+                            }).done(function (data) {
+                                subAccountsList = data.subaccountsList
+                                tr = $('#content_accounting_records').find('tr')
+                                $(tr).find('.select_account').html('');
+                                $(tr).find('.select_account').attr('disabled', false);
+                                html = '<option value="">Seleccione cuenta</option>'
+
+                                subAccountsList.forEach(element => {
+                                    html += `<option value="${element.id}">${element.full_code} | ${element.name}</option>`
+                                })
+
+                                $(tr).find('.select_account').html(html);
+
+                                resolve(true);
+                            });
+                        });
+                    };
+                    get_thirds = function(){
+                        return new Promise(resolve => {
+                            $.ajax({
+                                type: "get",
+                                url: "/enterprises/get_thirds",
+                                dataType: "json",
+                                beforeSend: function (xhr) {
+                                    xhr.setRequestHeader('X-CSRF-Token', $('meta[name="csrf-token"]').attr('content'))
+                                },
+                            }).done(function (data) {
+                                console.log(data)
+                                var thirds = data.data.thirds;
+                                selectThird = $('.select_third');
+                                selectThird.html('');
+                                var html = '';
+                                html += `<option value="">Seleccione Tercero</option>`
+                                thirds.forEach(function(element,index){
+                                    console.log(element)
+                                    html += `<option value="${element.id}">${element.number_doc} || ${element.name}</option>`
+                                });
+
+                                selectThird.html(html);
+
+                                resolve(true);
+                            });
+                        });
+                    };
+                    select_account = function(){
+                        $(document).on('change', '.select_account', async function(){
+                            tr = $(this).parent().parent();
+                            if($(this).val() != ''){
+                                var auxAccountsList = await get_aux_accounts($(this).val());
+                                if(auxAccountsList.length > 0){
+                                    $(tr).find('.select_aux_account').html('');
+                                    html = '<option value="">Seleccione cuenta auxiliar</option>'
+                                    auxAccountsList.forEach(element => {
+                                        html += `<option value="${element.id}">${element.full_code} | ${element.name}</option>`
+                                    })
+                                    $(tr).find('.select_aux_account').html(html);
+                                    $(tr).find('.select_aux_account').prop('disabled',false);
+                                }else{
+                                    $(tr).find('.select_aux_account').html('<option value="">Seleccione cuenta auxiliar</option>');
+                                    $(tr).find('.select_aux_account').prop('disabled',true);
+                                }
+                            }else {
+                                $(tr).find('.select_aux_account').html('<option value="">Seleccione cuenta auxiliar</option>');
+                                $(tr).find('.select_aux_account').prop('disabled',true);
+                            };
+                        })
+                    };
+                    get_aux_accounts = function(account){
+                        return new Promise(resolve => {
+                            $.ajax({
+                                type: "get",
+                                url: `/accounts/thirdaccounts/${account}`,
+                                dataType: "json",
+                                beforeSend: function (xhr) {
+                                    xhr.setRequestHeader('X-CSRF-Token', $('meta[name="csrf-token"]').attr('content'))
+                                },
+                            }).done(function (data) {
+                                auxAccountsList = data.puc_third_accounts;
+                                resolve(auxAccountsList);
+                            });
+                        })
+                    };
+                    on_change_debe = function(){
+                        $(document).on('change','.debe', function(){
+                            tr = $(this).parent().parent();
+                            if($(this).val() != '' && $(this).val() > 0){
+                                $(tr).find('.haber').prop('disabled',true);
+                            }else{
+                                $(tr).find('.haber').prop('disabled',false);
+                            }
+                        });
+                    };
+                    on_change_haber = function(){
+                        $(document).on('change','.haber', function(){
+                            tr = $(this).parent().parent();
+                            if($(this).val() != '' && $(this).val() > 0){
+                                $(tr).find('.debe').prop('disabled',true);
+                            }else{
+                                $(tr).find('.debe').prop('disabled',false);
+                            }
+                        });
+                    };
+                    on_submit_form = function(){
+                        $("#new_accounting_record").submit(function (e) {
+                            submit_form(e);
+                        });
+                    };
+                    submit_form = function (e) {
+                        e.preventDefault();
+                        $.ajax({
+                            url: $('#new_accounting_record').attr('action'),
+                            type: 'POST',
+                            data: $('#new_accounting_record').serialize(),
+                        }).done(function (res){
+                            if(res.status == 'error'){
+                                var message = res.message;
+                                App.notificationError(message);
+                            }
+                            if(res.status == 'success'){
+                                var message = res.message;
+                                App.notificationSuccess(message);
+                                window.location.href = res.redirect_to;
+                            }
+                        });
+                    };
+                    add_account_row = function(accountsData){
+                        accountsData.forEach(function(accountData,item){
+                            setTimeout(function(){
+                                new_tr = $('.tr_clone').clone();
+                                last_row = 0
+                            
+                                $('#content_accounting_records').find('tr').each(function(item,row){
+                                    last_row = $(row).data('row');
+                                });
+
+                                row = parseInt(last_row) + 1;
+                        
+                                new_tr.removeClass('hidden');
+                                new_tr.removeClass('tr_clone');
+                                new_tr.attr('data-row',String(row));
+
+                                elementsList = [
+                                    'account',
+                                    'aux_account',
+                                    'third_id',
+                                    'debe',
+                                    'haber'
+                                ]
+
+                                elementsList.forEach(element => {
+                                    new_tr.find(`[name="record[${element}]"]`).attr('name',`record_${row}[${element}]`);
+                                })
+
+                                new_tr.find('button[name="remove"]').attr('onclick',`remove_row(${row})`);
+
+                                $('#content_accounting_records').append(new_tr);
+
+                                new_tr.find('.select_account').select2({
+                                    width: '100%',
+                                    theme: 'default'
+                                });
+
+                                new_tr.find('.select_account').val(accountData.account);
+                                new_tr.find('.select_account').trigger('change');
+
+                                setTimeout(function(){
+                                    new_tr.find('.select_aux_account').select2({
+                                        width: '100%',
+                                        theme: 'default'
+                                    });
+
+                                    new_tr.find('.select_aux_account').val(accountData.aux_account);
+                                    new_tr.find('.select_aux_account').trigger('change');
+                                    new_tr.find('.select_third').val(accountData.third);
+                                    new_tr.find('.select_third').trigger('change');
+                                }, 300)
+
+                                if(accountData.debe > 0){
+                                    new_tr.find('.debe').val(accountData.debe);
+                                    new_tr.find('.debe').trigger('change');
+                                }else {
+                                    new_tr.find('.haber').val(accountData.haber);
+                                    new_tr.find('.haber').trigger('change');
+                                }
+                            },item * 500);
+                        });
+                    };
+                </script>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

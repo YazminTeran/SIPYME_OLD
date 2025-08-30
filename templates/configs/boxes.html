@@ -1,0 +1,86 @@
+{% extends 'layouts/application.html' %}
+{% block content %}
+
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li><a href="/"> Inicio</a><i class="fa fa-circle"></i></li>
+        <li><a href="/configs"> Configuración Básica</a><i class="fa fa-circle"></i></li>
+        <li><span>Cuentas</span></li>
+    </ul>
+</div>
+<br>
+<div class="row">
+    <div class="col-md-12">
+        <div class="portlet light bordered">
+            <div class="portlet-title">
+                <div class="caption font-dark"><i class="fa fa-cog font-dark"></i><span
+                        class="caption-subject bold uppercase">Cuentas Cajas</span></div>
+            </div>
+            <div class="portlet-body">
+                <div class="row">
+                    <div class="col-md-9">
+                        <div class="portlet-body form">
+                            <form id="create" role="form" action="/configs/accounts/boxes" accept-charset="UTF-8" method="post">
+                                <input name="utf8" type="hidden" value="✓">
+                                {% csrf_token %}
+                                <div class="form-body">
+                                    <label>Nombre</label>
+                                    <input class="form-control" name="box_name" placeholder="Ingrese el nombre de la caja" type="text" value="">
+                                    <br>
+                                    <label>Saldo Inicial</label>
+                                    <input class="form-control" name="box_balance" placeholder="Ingrese el saldo inicial" type="number" value="0">
+                                </div>
+                                <div class="form-actions pull-right">
+                                    <button class="btn btn-primary" type="submit">Guardar</button>
+                                    <button class="btn btn-danger" >Cancelar</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <ul class="nav pull-right">
+                            <li style="padding-left: 10px;"><a href="/configs/general">General</a></li>
+                            <li style="padding-left: 10px;"><a href="/configs/resolutions">Resoluciones</a></li>
+                            <li style="padding-left: 10px;"><a href="/configs/consecutives">Consecutivos</a></li>
+                            <span>Cuentas</span>
+                            <li style="padding-left: 10px;"><a href="/configs/accounts/banks">Bancos</a></li>
+                            <li style="padding-left: 10px;"><a href="/configs/accounts/boxes">Cajas</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <br>
+                <table class="table table-striped table-bordered table-hover" id="bills_table">
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Nombre</th>
+                            <th>Saldo</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for account in accounts %}
+                            <tr>
+                                <td>{{account.full_code}}</td>
+                                <td>{{account.name}}</td>
+                                <td>{{account.ballance}}</td>
+                                <td>
+                                    <button class="btn btn-circle btn-xs btn-danger" onclick="Accounts.delete_account({{account.id}})"><i class="fa fa-close"></i></button>
+                                    <a href="{{account.url_movements}}" class="btn btn-circle btn-xs btn-primary"><i class="fa fa-eye"></i></a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                </br>
+            </div>
+        </div>
+    </div>
+    <script>
+        $(document).ready(function () {
+            Accounts.boxes()
+        }); 
+    </script>
+</div>
+
+{% endblock %}

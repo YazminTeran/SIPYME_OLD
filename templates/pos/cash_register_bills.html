@@ -1,0 +1,46 @@
+{% extends 'layouts/pos.html' %}
+{% block content %}
+
+{% include 'pos_components/status_data.html' %}
+
+<div class="col-md-12" style="padding-left:60px">
+    <input type="hidden" id="params" value="{{params}}">
+    <div class="row">
+        <div class="portlet light">
+            <div class="col-md-12 portlet-title tabbable-line">
+                <div class="caption font-dark">
+                    <i class="fa fa-cog font-dark"></i>
+                    <span class="caption-subject bold uppercase">Facturas</span>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <table id="cash_register_bills_data" class="table table-striped table-bordered table-hover">
+                    <thead>
+                        <tr>
+                        <th>Código</th>
+                        <th>Registradora</th>
+                        <th>Estado</th>
+                        <th>Cliente</th>
+                        <th>Fecha</th>
+                        <th>Hora</th>
+                        <th>Total</th>
+                        <th>Saldo</th>
+                        <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+	$(document).ready(function () {
+		$('#cash_register_bills_data').DataTable();
+    CashRegisterBill.index();
+	});
+</script>
+
+{% endblock %}

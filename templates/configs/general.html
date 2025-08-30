@@ -1,0 +1,51 @@
+{% extends 'layouts/application.html' %}
+{% block content %}
+
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li><a href="/"> Inicio</a><i class="fa fa-circle"></i></li>
+        <li><span>Configuración Básica</span></li>
+    </ul>
+</div>
+<br>
+<div class="row">
+    <div class="col-md-12">
+        <div class="portlet light bordered">
+            <div class="portlet-title">
+                <div class="caption font-dark"><i class="fa fa-cog font-dark"></i><span
+                        class="caption-subject bold uppercase">Configuración Básica</span></div>
+            </div>
+            <div class="portlet-body">
+                <div class="row">
+                    <div class="col-md-9">
+                        <div class="portlet-body form">
+                            <form role="form" action="/configs/general" accept-charset="UTF-8" method="post"><input
+                                    name="utf8" type="hidden" value="✓">
+                                {% csrf_token %}
+                                {% for config in configs %}
+                                <div class="form-body"><label>{{config.name_config}}</label><input class="form-control"
+                                        name="{{config.id}}" placeholder="{{config.name_config}}" type="text" value="{{config.value}}">
+                                </div>
+                                {% endfor %}
+                                <div class="form-actions"><button class="btn btn-primary" type="submit">
+                                        Actualizar</button></div>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <ul class="nav pull-right">
+                            <li style="padding-left: 10px;"><a href="/configs/general">General</a></li>
+                            <li style="padding-left: 10px;"><a href="/configs/resolutions">Resoluciones</a></li>
+                            <li style="padding-left: 10px;"><a href="/configs/consecutives">Consecutivos</a></li>
+                            <span>Cuentas</span>
+                            <li style="padding-left: 10px;"><a href="/configs/accounts/banks">Bancos</a></li>
+                            <li style="padding-left: 10px;"><a href="/configs/accounts/boxes">Cajas</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,102 @@
+{% extends 'layouts/application.html' %}
+{% block content %}
+
+<div class="portlet-body">
+    <div class="row">
+        <div class="col-md-9 text-right">
+            <label>Filtrar cuentas con movimientos</label>
+            <input type="checkbox" id="show_check">
+        </div>
+        <div class="btn-group pull-right">
+            <a class="btn red btn-outline btn-circle" data-toggle="dropdown" href="javascript:;">
+                <i class="fa fa-share"></i><span class="hidden-xs">Acciones</span>
+                <i class="fa fa-angle-down"></i>
+            </a>
+            <ul class="dropdown-menu">
+                <li>
+                    <a class="tool-action" data-action="1" href="/accounts/new">
+                        <i class="fa fa-check"></i>
+                        Agregar Cuenta
+                    </a>
+                </li>
+                <li>
+                    <a class="tool-action" data-action="1" href="/accounts/edit">
+                        <i class="fa fa-pencil"></i>
+                        Editar Cuenta 
+                    </a>
+                </li>
+                <li>
+                    <a class="tool-action" data-action="1" href="/accounts/delete">
+                        <i class="fa fa-close"></i>
+                        Eliminar Cuenta 
+                    </a>
+                </li>
+                <li>
+                    <a class="tool-action" data-action="1" href="/accounts/records">
+                        Ir a Notas Contables
+                    </a>
+                </li>
+                <li>
+                    <a class="tool-action" data-action="1" href="/accounts/records/new">
+                        Crear Nota Contable 
+                    </a>
+                </li>
+                <li>
+                    <a class="tool-action" data-action="1" href="/accounts/pred_accounts">
+                        Cuentas Predeterminadas
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <br>
+    <br>
+
+    <!-- PANEL TO CLONE -->
+    <div class="panel panel-default hidden" id="clone_panel">
+        <input type="text" class="hidden">
+        <div class="panel-heading">
+            <h4 class="panel-title"><a class="accordion-toggle accordion-toggle-styled collapsed"
+                    data-parent="Parent" data-toggle="collapse" href=""
+                    aria-expanded="false"></a></h4>
+        </div>
+        <div class="panel-collapse collapse" id="" style="height: 0px;">
+            <div class="panel-body">
+            </div>
+        </div>
+    </div>
+
+
+    <panel-group class="accordion" id="accordion3">
+        {% for pucClass in pucClasses %}
+        <!-- >>>>>>>>>> PUC CLASS PANEL <<<<<<<<<<< -->
+        <div class="panel panel-default">
+            <input type="text" class="hidden puc_class" value="{{pucClass.id}}">
+            <div class="panel-heading">
+                <h4 class="panel-title">
+                    <a class="accordion-toggle accordion-toggle-styled collapsed puc_class_panel" data-parent="#accordion3" data-toggle="collapse" href="#pucClass_{{pucClass.id}}" aria-expanded="false">
+                        {{pucClass.code}} {{pucClass.name}}
+                        <div class="pull-right">
+                            <i class="fa fa-eye" onclick="showMovements({{pucClass.id}},'class')"></i>
+                        </div>
+                    </a>
+                </h4>
+            </div>
+            <div class="panel-collapse collapse" id="pucClass_{{pucClass.id}}" style="height: 0px;">
+                <div class="panel-body">
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </panel-group>
+    <script>
+        $(document).ready(function () {
+            Accounts.init();
+        });
+        showMovements = function(id,type){
+            window.location.href = `/accounts/${id}/stats?type=${type}`; 
+        };
+        </script>
+</div>
+
+{% endblock %}

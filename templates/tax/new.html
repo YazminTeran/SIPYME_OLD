@@ -1,0 +1,69 @@
+{% extends 'layouts/application.html' %}
+{% block content %}
+
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li><a href="/"> Inicio</a><i class="fa fa-circle"></i></li>
+        <li><span>Impuestos</span></li>
+    </ul>
+</div>
+<br>
+<div class="row">
+    <div class="col-md-12">
+        <div class="portlet light bordered">
+            <div class="portlet-title">
+                <div class="caption font-dark"><i class="fa fa-cog font-dark"></i><span
+                        class="caption-subject bold uppercase">Impuestos</span></div>
+                <div class="actions">
+                    <div class="btn-group btn-group-devided" data-toggle="buttons"><label
+                            class="btn btn-transparent red btn-outline btn-circle btn-sm active"><input
+                                checked="checked" class="toggle" data-type-id="1" data-type-tax="tax_simple" id="simple"
+                                name="options_tax" type="radio">Impuesto simple</label><label
+                            class="btn btn-transparent red btn-outline btn-circle btn-sm"><input class="toggle"
+                                data-type-id="2" data-type-tax="tax_compound" id="compound" name="options_tax"
+                                type="radio">Impuesto Combinado</label></div>
+                </div>
+            </div>
+            <div class="portlet-body">
+                <form class="new_tax" id="new_tax" action="/taxes/new" accept-charset="UTF-8" method="post"><input
+                        name="utf8" type="hidden" value="✓">
+                    {% csrf_token %}
+                    <div class="form-horizontal">
+                        <div class="form-body">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="form-group col-md-12"><label for="tax_Nombre impuesto">Nombre
+                                            impuesto</label><span class="required">*</span><input class="form-control"
+                                            type="text" placeholder="Ingrese nombre del impuesto" name="tax[name]"
+                                            id="tax_name"></div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group col-md-12"><label
+                                            for="tax_Descripción">Descripción</label><input class="form-control"
+                                            placeholder="Descripción del impuesto" type="text" name="tax[description]"
+                                            id="tax_description"></div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group col-md-12"><label for="tax_Porcentaje %">Porcentaje
+                                            %</label><span class="required">*</span><input class="form-control spinner"
+                                            type="number" placeholder="0.0" step=".1" name="tax[percentage]"
+                                            id="tax_percentage"></div>
+                                    <div class="form-group col-md-12 hidden"><input value="1" type="hidden"
+                                            name="tax[type_tax]" id="tax_type_tax"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-actions"><input type="submit" name="commit" value="Guardar" class="btn btn-primary"
+                            data-style="zoom-in" data-disable-with="Guardar">&nbsp;<a class="btn red"
+                            href="/taxes">Atrás</a></div>
+                </form>
+                <script>$(document).ready(function () {
+                        Tax.init();
+                    });</script>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

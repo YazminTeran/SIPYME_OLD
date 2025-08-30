@@ -1,0 +1,209 @@
+{% extends 'layouts/application.html' %}
+{% block content %}
+
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li><a href="/"> Inicio</a><i class="fa fa-circle"></i></li>
+        <li><span>Crear Empleado</span></li>
+    </ul>
+</div>
+<br>
+<div class="row">
+    <div class="col-md-12">
+        <div class="portlet light bordered">
+            <div class="portlet-title tabbable-line">
+                <div class="caption font-dark"><i class="fa fa-cog font-dark"></i><span
+                        class="caption-subject bold uppercase">Crear Empleado</span>
+                </div>
+            </div>
+            <div class="portlet-body">
+                <div class="portlet-body">
+                    <form class="new_empleoyee" id="new_employee" {% if empleoyee %}action="/empleoyee/{{empleoyee.eid}}/update" {% else %} action="/empleoyee/save" {% endif %} accept-charset="UTF-8" method="post">
+                        <input name="utf8" type="hidden" value="✓">
+                        {% csrf_token %}
+                    <div class="form-horizontal">
+                        <div class="form-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group"><label class="col-md-6 control-label"
+                                        class="caption font-dark"><span
+                                            class="caption-subject bold uppercase">Información Básica:</span></label>
+                                    </div>
+                                    <div class="form-group"><label class="col-md-5 control-label"
+                                        for="empleoyee_type_eid">Tipo documento</label>
+                                        <div class="col-md-6">
+                                            <select class="form-control select2"
+                                                name="empleoyee[type_eid]" id="employee_type_eid" tabindex="-98">
+                                                {% for documentType in documentTypes%}
+                                                <option value="{{documentType.id}}" tabindex="0" {% if documentType.id == employee.type_eid %} selected {% endif %}>
+                                                    {{documentType.name}}</option>
+                                                {% endfor %}
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group"><label class="col-md-5 control-label"
+                                        for="employee_eid">Número de Documento <span
+                                            class="required">*</span></label>
+                                        <div class="col-md-6"><input class="form-control" type="text"
+                                            placeholder="Ingrese Número de Documento"name="empleoyee[eid]" id="employee_eid" value="{{employee.eid}}"></div>
+                                    </div>
+                                    <div class="form-group"><label class="col-md-5 control-label"
+                                        for="empleoyee_name1">Primer Nombre <span class="required">*</span></label>
+                                            <div class="col-md-6"><input class="form-control" type="text"
+                                                placeholder="Ingrese Primer Nombre" name="empleoyee[name1]"
+                                                id="empleoyee_name1" value="{{empleoyee.name1}}"></div>
+                                    </div>
+                                    <div class="form-group"><label class="col-md-5 control-label"
+                                        for="empleoyee_name2">Segundo Nombre </label>
+                                    <div class="col-md-6"><input class="form-control" type="text"
+                                        placeholder="Ingrese Segundo Nombre" name="empleoyee[name2]"
+                                        id="empleoyee_name2" value="{{empleoyee.name2}}"></div>
+                                    </div>
+                                    <div class="form-group"><label class="col-md-5 control-label"
+                                        for="empleoyee_last_name_1">Primer Apellido <span class="required">*</span></label>
+                                        <div class="col-md-6"><input class="form-control" type="text"
+                                            placeholder="Ingrese Primer apellido" name="empleoyee[last_name_1]"
+                                            id="empleoyee_last_name_1" value="{{empleoyee.last_name_1}}"></div>
+                                    </div>
+                                    <div class="form-group"><label class="col-md-5 control-label"
+                                        for="empleoyee_last_name_2">Segundo Apellido</label>
+                                        <div class="col-md-6"><input class="form-control" type="text"
+                                            placeholder="Ingrese Segundo apellido" name="empleoyee[last_name_2]"
+                                            id="empleoyee_last_name_2" value="{{empleoyee.last_name_2}}"></div>
+                                    </div>
+                                    <div class="form-group"><label class="col-md-5 control-label"
+                                        for="empleoyee_email">Correo</label>
+                                    <div class="col-md-6"><input class="form-control" type="text"
+                                        placeholder="Ingrese Correo" name="empleoyee[email]"
+                                        id="empleoyee_email" value="{{empleoyee.email}}"></div>
+                                    </div>
+                                    <div class="form-group"><label class="col-md-6 control-label"
+                                        class="caption font-dark"><span
+                                            class="caption-subject bold uppercase">Información de Contrato:</span></label>
+                                    </div>
+                                    <div class="form-group"><label class="col-md-5 control-label"
+                                        for="empleoyee_type_contract">Tipo de Contrato <span class="required">*</span></label>
+                                        <div class="col-md-6">
+                                            <select class="form-control select2"
+                                                name="empleoyee[type_contract]" id="employee_type_contract" tabindex="-98">
+                                                {% for contractType in contractTypes%}
+                                                <option value="{{contractType.id}}" tabindex="0" {% if contractType.id == employee.type_contract %} selected {% endif %}>
+                                                    {{contractType.name}}</option>
+                                                {% endfor %}
+                                            </select></div>
+                                    </div>
+                                    <div class="form-group"><label class="col-md-5 control-label"
+                                        for="empleoyee_contract_term">Termino de Contrato <span class="required">*</span></label>
+                                        <div class="col-md-6">
+                                            <select class="form-control select2"
+                                                name="empleoyee[contract_term]" id="employee_contract_term" tabindex="-98">
+                                                {% for contractTermType in contractTermTypes%}
+                                                <option value="{{contractTermType.id}}" tabindex="0" {% if contractTermType.id == employee.contract_term %} selected {% endif %}>
+                                                    {{contractTermType.name}}</option>
+                                                {% endfor %}
+                                            </select></div>
+                                    </div>
+                                    <div class="form-group"><label class="col-md-5 control-label"
+                                        for="empleoyee_contract_date">Inicio de Contrato <span class="required">*</span></label>
+                                        <div class="col-md-6">
+                                            <div class="input-group date date_picker"><input class="form-control"
+                                                value="{{date}}" type="text" name="empleoyee[contract_date]"
+                                                id="empleoyee_contract_date"><span class="input-group-addon"><span
+                                                class="fa fa-calendar"></span></span></div>
+                                        </div>    
+                                    </div>
+                                    <div class="form-group"><label class="col-md-5 control-label"
+                                        for="empleoyee_base_salary_type">Base Salarial <span class="required">*</span></label>
+                                        <div class="col-md-6">
+                                            <select class="form-control select2"
+                                                name="empleoyee[base_salary_type]" id="employee_base_salary_type" tabindex="-98">
+                                                {% for salaryBaseType in salaryBaseTypes%}
+                                                <option value="{{salaryBaseType.id}}" tabindex="0" {% if salaryBaseType.id == employee.base_salary_type %} selected {% endif %}>
+                                                    {{salaryBaseType.name}}</option>
+                                                {% endfor %}
+                                            </select></div>
+                                    </div>    
+                                    <div class="form-group"><label class="col-md-5 control-label"
+                                        for="empleoyee_salary">Monto Salarial <span class="required">*</span></label>
+                                    <div class="col-md-6"><input class="form-control" type="text"
+                                            placeholder="Ingrese Salario" name="empleoyee[salary]"
+                                            id="salary" value="{{empleoyee.salary}}"></div>
+                                    </div>    
+                                    <div class="form-group"><label class="col-md-6 control-label"
+                                        class="caption font-dark"><span
+                                            class="caption-subject bold uppercase">Información Laboral:</span></label>
+                                    </div>    
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div><br>
+                <div class="form-actions"><input type="submit" name="commit" value="Guardar" class="btn btn-primary"
+                    data-style="zoom-in" data-disable-with="Guardar">&nbsp;<a class="btn red"
+                    href="/empleoyee">Atrás</a></div>    
+                </form>
+                <div aria-hidden="true" class="modal" id="modal_user" role="basic" tabindex="-1">
+                    <div class="modal-dialog modal-lg">
+                        <div class="modal-content">
+                            <div class="modal-header"><button aria-hidden="true" class="close" data-dismiss="modal"
+                                    type="button"></button>
+                                <h4 class="modal-title">Nuevo usuario</h4>
+                            </div>
+                            <div class="modal-body">
+                                <form class="form-horizontal" id="form_user" novalidate="novalidate">
+                                    <div class="form-group"><label class="control-label col-md-3">Nombre<span
+                                                class="required">*</span></label>
+                                        <div class="col-md-6"><input class="form-control spinner" id="name" name="name"
+                                                type="text"></div>
+                                    </div>
+                                    <div class="form-group"><label class="control-label col-md-3">Apellido<span
+                                                class="required">*</span></label>
+                                        <div class="col-md-6"><input class="form-control spinner" id="last_name"
+                                                name="last_name" type="text"></div>
+                                    </div>
+                                    <div class="form-group"><label class="control-label col-md-3">email<span
+                                                class="required">*</span></label>
+                                        <div class="col-md-6"><input class="form-control spinner" id="email"
+                                                name="email" type="email"></div>
+                                    </div>
+                                    <div class="form-group"><label class="control-label col-md-3">Contraseña<span
+                                                class="required">*</span></label>
+                                        <div class="col-md-6"><input class="form-control spinner" id="password"
+                                                name="password" type="password"></div>
+                                    </div>
+                                    <div class="form-group"><label class="control-label col-md-3">Rol<span
+                                                class="required">*</span></label>
+                                        <div class="col-md-6">
+                                            <select class="select2 form-control" name="rol[id]" id="rol_id"
+                                                tabindex="-98">
+                                                {% for rol in userRols %}
+                                                <option value="{{rol.id}}" tabindex="0">
+                                                    {{rol.name}}</option>
+                                                {% endfor %}
+                                            </select>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                            <div class="modal-footer"><button class="btn dark btn-outline" data-dismiss="modal"
+                                    type="button"> Cerrar</button><button class="btn blue ladda-button"
+                                    data-style="zoom-in" onclick="User.create_user()" type="submit"><span
+                                        class="ladda-label">Guardar</span></button></div>
+                        </div>
+                    </div>
+                </div>
+                <script>
+                    $(document).ready(function () {
+                        $('.select2').select2({
+                            width: 'resolve'
+                        });
+                        User.init();
+                        Client.init();
+                    }); 
+                </script>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

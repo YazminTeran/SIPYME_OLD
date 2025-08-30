@@ -1,0 +1,362 @@
+{% extends 'layouts/application.html' %}
+{% block content %}
+
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li><a href="/"> Inicio</a><i class="fa fa-circle"></i></li>
+        <li><a href="/providers"> Proveedores</a><i class="fa fa-circle"></i></li>
+        <li><span>Nuevo Proveedor</span></li>
+    </ul>
+</div>
+<br>
+<div class="row">
+    <div class="col-md-12">
+        <div class="portlet light bordered">
+            <div class="portlet-title tabbable-line">
+                <div class="caption font-dark"><i class="fa fa-cog font-dark"></i><span
+                        class="caption-subject bold uppercase">Proveedor</span></div>
+                <ul class="nav nav-tabs">
+                    <li class="active"><a aria-expanded="false" data-toggle="tab" href="#basic_information_tab"
+                            id="tab_basic_info"> Informacion Basica</a></li>
+                </ul>
+            </div>
+            <div class="portlet-body">
+                <form class="new_provider" id="new_provider" {% if provider %}action="/providers/{{provider.id}}/update" {% else %} action="/providers/save" {% endif %} accept-charset="UTF-8" method="post">
+                    <input name="utf8" type="hidden" value="✓">
+                    {% csrf_token %}
+                    <div class="form-horizontal">
+                        <div class="form-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group"><label class="col-md-3 control-label"
+                                            for="provider_legal_status">Personeria</label>
+                                        <div class="col-md-6">
+                                            <select class="form-control select2" name="provider[legal_status]" id="provider_legal_status" tabindex="-98">
+                                              <option value="1" {% if provider.legal_status == 1 %} selected {% endif %}>Persona Natural</option>
+                                              <option value="2" {% if provider.legal_status == 2 %} selected {% endif %}>Persona Jurídica</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group"><label class="col-md-3 control-label"
+                                            for="provider_Tipo documento">Tipo documento</label>
+                                        <div class="col-md-6">
+                                            <select class="form-control select2" name="provider[type_doc]" id="provider_type_doc" tabindex="-98">
+                                                {% for documentType in documentTypes%}
+                                                <option value="{{documentType.id}}" tabindex="0" {% if documentType.id == provider.type_doc %} selected {% endif %}>
+                                                    {{documentType.name}}</option>
+                                                {% endfor %}
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group"><label class="col-md-3 control-label"
+                                            for="provider_Número documento">Número Documento <span
+                                                class="required">*</span></label>
+                                        <div class="col-md-6"><input class="form-control" type="number"
+                                                name="provider[number_doc]" id="provider_number_doc" value="{{provider.number_doc}}"></div>
+                                    </div>
+                                    <div class="form-group legal-person hidden">
+                                        <label class="col-md-3 control-label" for="provider_verification_digit">
+                                            Dígito de Verificación
+                                            <span class="required">*</span>
+                                        </label>
+                                        <div class="col-md-2">
+                                            <input class="form-control" type="text" name="provider[verification_digit]" id="provider_verification_digit" value="{{provider.verification_digit}}">
+                                        </div>
+                                    </div>
+                                    <div class="form-group natural-person"><label class="col-md-3 control-label"
+                                            for="provider_Nombre">Primer Nombre <span class="required">*</span></label>
+                                        <div class="col-md-6"><input class="form-control" type="text"
+                                                placeholder="Ingrese nombre" name="provider[first_name]"
+                                                id="provider_first_name" value="{{provider.first_name}}"></div>
+                                    </div>
+                                    <div class="form-group natural-person"><label class="col-md-3 control-label"
+                                            for="provider_name_2">Segundo Nombre </label>
+                                        <div class="col-md-6"><input class="form-control" type="text"
+                                                placeholder="Ingrese nombre" name="provider[name_2]"
+                                                id="provider_name_2" value="{{provider.name_2}}"></div>
+                                    </div>
+                                    <div class="form-group natural-person"><label class="col-md-3 control-label"
+                                            for="provider_Apellido">Primer Apellido <span class="required">*</span></label>
+                                        <div class="col-md-6"><input class="form-control" type="text"
+                                                placeholder="Ingrese apellido" name="provider[last_name]"
+                                                id="provider_last_name" value="{{provider.last_name}}"></div>
+                                    </div>
+                                    <div class="form-group natural-person"><label class="col-md-3 control-label"
+                                            for="provider_last_2">Segundo Apellido</label>
+                                        <div class="col-md-6"><input class="form-control" type="text"
+                                                placeholder="Ingrese apellido" name="provider[last_2]"
+                                                id="provider_last_name" value="{{provider.last_2}}"></div>
+                                    </div>
+                                    <div class="form-group legal-person hidden"><label class="col-md-3 control-label"
+                                            for="provider_Razón social">Razón social <span class="required">*</span></label>
+                                        <div class="col-md-6"><input class="form-control" type="text"
+                                                placeholder="Ingrese razón social" name="provider[business_name]"
+                                                id="provider_business_name" value="{{provider.business_name}}"></div>
+                                    </div>
+                                    <div class="form-group"><label class="col-md-3 control-label"
+                                            for="provider_trade_name">Nombre Comercial</label>
+                                        <div class="col-md-6"><input class="form-control" type="text"
+                                                placeholder="Ingrese nombre" name="provider[trade_name]"
+                                                id="provider_trade_name" value="{{provider.trade_name}}"></div>
+                                    </div>
+                                    <div class="form-group"><label class="col-md-3 control-label"
+                                            for="provider_department">Departamento</label>
+                                        <div class="col-md-6">
+                                             <select class="form-control select2" data-live-search="true" name="provider[department]" id="provider_department" tabindex="-98"> 
+                                                <option value="0">Seleccione Departamento</option>
+                                                {% for department in departments %}
+                                                <option value="{{department.id}}" data-capital="{{department.capital}}" {% if department.id == depSelected %} selected {% endif %}>{{department.name}}</option>
+                                                {% endfor %}
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group"><label class="col-md-3 control-label"
+                                            for="provider_Ciudad">Ciudad</label>
+                                        <div class="col-md-6">
+                                            <select class="form-control select_cities select2" data-live-search="true"
+                                                name="provider[city_id]" id="provider_city_id" tabindex="-98">
+                                                {% for city in cities %}
+                                                    <option value="{{city.id}}" {% if city.id == citSelected %} selected {% endif %}>{{city.name}}</option>
+                                                {% endfor %}
+                                            </select>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-group hidden"><label class="col-md-3 control-label"
+                                            for="provider_Celular">Celular</label>
+                                        <div class="col-md-6"><input class="form-control" type="text"
+                                                placeholder="Ingrese celular" name="provider[cellphone]"
+                                                id="provider_cellphone" value="{{provider.cellphone}}"></div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group"><label class="col-md-3 control-label"
+                                            for="provider_Dirección">Dirección</label>
+                                        <div class="col-md-6"><input class="form-control" type="text"
+                                                placeholder="Ingrese dirección" name="provider[address]"
+                                                id="provider_address" value="{{provider.address}}"></div>
+                                    </div>
+                                    <div class="form-group"><label class="col-md-3 control-label"
+                                            for="provider_Teléfono">Teléfono</label>
+                                        <div class="col-md-6">
+                                            <div class="col-md-6"><input class="form-control" type="text"
+                                                    placeholder="Tel #1" name="provider[phone_1]" id="provider_phone_1" value="{{provider.phone_1}}">
+                                            </div>
+                                            <div class="col-md-6"><input class="form-control" type="text"
+                                                    placeholder="Tel #2" name="provider[phone_2]" id="provider_phone_2"value="{{provider.phone_2}}">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group"><label class="col-md-3 control-label"
+                                            for="provider_Email">Email <span class="required">*</span></label>
+                                        <div class="col-md-6"><input class="form-control" type="text"
+                                                placeholder="Correo electrónico" name="provider[email]" id="provider_email" value="{{provider.email}}">
+                                        </div>
+                                    </div>
+                                    <div class="form-group"><label class="col-md-3 control-label"
+                                            for="provider_tax_liability">Respnsabilidad Tributaria</label>
+                                        <div class="col-md-6">
+                                            <select class="form-control select2" name="provider[tax_liability]" id="provider_tax_liability" tabindex="-98">
+                                              {% for tax_liability in tax_liabilities %}
+                                              <option value="{{tax_liability.id}}" {% if provider.tax_liability == tax_liability.id %} selected {% endif %}>{{tax_liability.name}}</option>
+                                              {% endfor %}
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group"><label class="col-md-3 control-label"
+                                            for="provider_tax_obligations">Obligaciones Tributarias</label>
+                                        <div class="col-md-6">
+                                            <select class="form-control select2" name="provider[tax_obligations]" id="provider_tax_obligations" tabindex="-98" multiple>
+                                              {% for tax_obligation in tax_obligations %}
+                                              <option value="{{tax_obligation.id}}" {% if tax_obligation.id in provider.tax_obligations %} selected {% endif %}>{{tax_obligation.name}}</option>
+                                              {% endfor %}
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group hidden"><label class="col-md-3 control-label"
+                                            for="provider_Régimen">Régimen</label>
+                                        <div class="col-md-6">
+                                            <select class="form-control select2" data-live-search="true"
+                                                name="provider[regimen_id]" id="provider_regimen_id" tabindex="-98">
+                                                {% for regimen in regimenList%}
+                                                <option value="{{regimen.id}}" tabindex="0" {% if regimen.id == provider.regimen %} selected {% endif %}>
+                                                    {{regimen.name}}</option>
+                                                {% endfor %}
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group hidden"><label class="col-md-3 control-label"
+                                            for="provider_Agente de retención">Agente de retención</label>
+                                        <div class="col-md-6">
+                                            <select class="form-control select2" data-live-search="true"
+                                                name="provider[retention_agent_id]" id="provider_retention_agent_id"
+                                                tabindex="-98">
+                                                {% for agent in retentionAgent%}
+                                                <option value="{{agent.id}}" tabindex="0" {% if agent.id == provider.retention_agent_id %} selected {% endif %}>
+                                                    {{agent.name}}</option>
+                                                {% endfor %}
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group"><label class="col-md-3 control-label"
+                                            for="provider_Lista de precios">Lista de precios</label>
+                                        <div class="col-md-6">
+                                            <select class="form-control select2" data-live-search="true"
+                                                name="provider[list_price_id]" id="provider_list_price_id"
+                                                tabindex="-98">
+                                                {% for price in listPrices%}
+                                                <option value="{{price.id}}" tabindex="0" {% if price.id == provider.list_price %} selected {% endif %}>
+                                                    {{price.name}}</option>
+                                                {% endfor %}
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group"><label class="col-md-3 control-label"
+                                            for="provider_Formas de pago">Formas de pago</label>
+                                        <div class="col-md-6">
+                                            <select class="form-control select2" data-live-search="true"
+                                                name="provider[pay_format_id]" id="provider_pay_format_id"
+                                                tabindex="-98">
+                                                {% for format in payFormats%}
+                                                <option value="{{format.id}}" tabindex="0" {% if format.id == provider.pay_format %} selected {% endif %}>
+                                                    {{format.name}}</option>
+                                                {% endfor %}
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group"><label class="col-md-3 control-label"
+                                            for="provider_Cupo crédito">Cupo crédito</label>
+                                        <div class="col-md-6"><input class="form-control" type="text"
+                                                placeholder="Ingrese cupo crédito" name="provider[credit_coupe]"
+                                                id="provider_credit_coupe" {% if provider %} value="{{provider.credit_coupe}}" {% endif %} value="0" required></div>
+                                    </div>
+                                    <div class="form-group hidden"><label class="col-md-3 control-label"
+                                            for="provider_Vendedor">Vendedor</label>
+                                        <div class="col-md-6">
+                                            <div class="input-group">
+                                                <select class="form-control select2 " name="provider[seller_id]" id="provider_seller_id" tabindex="-98">
+                                                    {% for seller in sellers %}
+                                                    <option value="{{seller.id}}" tabindex="0" {% if seller.id == provider.seller %} selected {% endif %}>
+                                                        {{seller.name}}</option>
+                                                    {% endfor %}
+                                                </select>
+                                                <span class="input-group-btn"><button class="btn btn-default" href="#modal_user" id="add_user" onclick="User.new_user()" type="button"><span class="fa fa-plus"></span></button></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group"><label class="col-md-3 control-label"
+                                            for="provider_Página web">Página web</label>
+                                        <div class="col-md-6"><input class="form-control" type="text"
+                                                placeholder="Ingrese Página web" name="provider[webpage]"
+                                                id="provider_webpage" value="{{provider.webpage}}"></div>
+                                    </div>
+                                    <div class="form-group hidden"><label class="col-md-3 control-label"
+                                            for="provider_Twitter">Twitter</label>
+                                        <div class="col-md-6"><input class="form-control" type="text"
+                                                placeholder="Ingrese twitter" name="provider[twitter]"
+                                                id="provider_twitter" value="{{provider.twitter}}"></div>
+                                    </div>
+                                    <div class="form-group hidden"><label class="col-md-3 control-label"
+                                            for="provider_Facebook">Facebook</label>
+                                        <div class="col-md-6"><input class="form-control" type="text"
+                                                placeholder="Ingrese facebook" name="provider[facebook]"
+                                                id="provider_facebook" value="{{provider.facebook}}"></div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="col-md-4 control-label" for="is_client">Es cliente?</label>
+                                        <div class="col-md-5">
+                                            <div class="bootstrap-switch">
+                                                <input class="make-switch" data-size="small" data-on-text="si" data-off-text="no" type="checkbox" name="provider[is_client]" data-type="{{provider.type}}" id="provider_is_client" {% if provider.type == 'Client/Provider' %} data-switch="true" {% endif %}>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="col-md-4 control-label" for="is_available">Activo</label>
+                                        <div class="col-md-5">
+                                            <div class="bootstrap-switch">
+                                                <input class="make-switch" data-size="small" data-on-text="si" data-off-text="no" type="checkbox" name="provider[is_available]" data-type="{{provider.is_available}}" id="provider_is_available" {% if provider.is_available == False %} data-switch="false" {% endif %} data-switch="true">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="form-group hidden"><label class="col-md-3 control-label"
+                                            for="provider_Observaciones">Observaciones</label>
+                                        <div class="col-md-6"><textarea rows="7" class="form-control" type="text"
+                                                placeholder="Ingrese observaciones" name="provider[observation]"
+                                                id="provider_observation" value = "{{provider.observation}}">{{provider.observation}}</textarea></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div><br>
+                    <div class="form-actions pull-right"><input type="submit" name="commit" value="Guardar" class="btn btn-primary"
+                            data-style="zoom-in" data-disable-with="Guardar">&nbsp;<a class="btn red"
+                            href="/providers">Atrás</a></div>
+                </form>
+                <div aria-hidden="true" class="modal" id="modal_user" role="basic" tabindex="-1">
+                    <div class="modal-dialog modal-lg">
+                        <div class="modal-content">
+                            <div class="modal-header"><button aria-hidden="true" class="close" data-dismiss="modal"
+                                    type="button"></button>
+                                <h4 class="modal-title">Nuevo usuario</h4>
+                            </div>
+                            <div class="modal-body">
+                                <form class="form-horizontal" id="form_user" novalidate="novalidate">
+                                    <div class="form-group"><label class="control-label col-md-3">Nombre<span
+                                                class="required">*</span></label>
+                                        <div class="col-md-6"><input class="form-control spinner" id="name" name="name"
+                                                type="text"></div>
+                                    </div>
+                                    <div class="form-group"><label class="control-label col-md-3">Apellido<span
+                                                class="required">*</span></label>
+                                        <div class="col-md-6"><input class="form-control spinner" id="last_name"
+                                                name="last_name" type="text"></div>
+                                    </div>
+                                    <div class="form-group"><label class="control-label col-md-3">email<span
+                                                class="required">*</span></label>
+                                        <div class="col-md-6"><input class="form-control spinner" id="email"
+                                                name="email" type="email"></div>
+                                    </div>
+                                    <div class="form-group"><label class="control-label col-md-3">Contraseña<span
+                                                class="required">*</span></label>
+                                        <div class="col-md-6"><input class="form-control spinner" id="password"
+                                                name="password" type="password"></div>
+                                    </div>
+                                    <div class="form-group"><label class="control-label col-md-3">Rol<span
+                                                class="required">*</span></label>
+                                        <div class="col-md-6">
+                                            <select class="select2 form-control" name="rol[id]" id="rol_id" tabindex="-98">
+                                                {% for rol in userRols %}
+                                                <option value="{{rol.id}}" tabindex="0">
+                                                    {{rol.name}}</option>
+                                                {% endfor %}
+                                            </select>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                            <div class="modal-footer"><button class="btn dark btn-outline" data-dismiss="modal"
+                                    type="button"> Cerrar</button><button class="btn blue ladda-button"
+                                    data-style="zoom-in" onclick="User.create_user()" type="submit"><span
+                                        class="ladda-label">Guardar</span></button></div>
+                            <br>
+                            <br>
+                        </div>
+                    </div>
+                </div>
+                <script>
+                    $(document).ready(function () {
+                        $('.select2').select2({
+                            width: 'resolve'
+                        });
+                        User.init();
+                        Provider.init();
+                    });
+                </script>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

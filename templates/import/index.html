@@ -1,0 +1,179 @@
+{% extends 'layouts/application.html' %}
+{% block content %}
+
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li><a href="/"> Inicio</a><i class="fa fa-circle"></i>
+        <li><span>Importación</span></li>
+    </ul>
+</div><br>
+<div class="row">
+    <div class="col-md-12">
+        <div class="portlet light bordered">
+            <div class="portlet-title">
+                <div class="caption font-dark">
+                    <i class="fa fa-cog font-dark"></i>
+                    <span class="caption-subject bold uppercase">Asistente de Importación</span>
+                </div>
+            </div>
+            <div class="portlet-body">
+                <form class="first_step" id="first_step" name='first_step' action="/imports/" method="post" enctype="multipart/form-data">
+                    <input name="utf8" type="hidden" value="✓">
+                    <input name="step" type="hidden" value="1">
+                    {% csrf_token %}
+                    <div class="form-horizontal">
+                        <div class="form-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label class="col-md-3 control-label" for="type_data_select">Tipo de datos</label>
+                                    <div class="col-md-6">
+                                        <select class="form-control type_data_select select2" id="import_type_data"   data-live-search="true" name="import[type_data]">
+                                            <option value="0">Artículos/Servicios</option>
+                                            <option value="1">Clientes</option>
+                                            <option value="2">Proveedores</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <h4>Documentos</h4>
+                                    <div class="m-heading-1 border-blue m-bordered clearfix">
+                                        <input class="form-control" type="file" name="import[file]" id="import_file" accept=".xlsx, .xls, .csv">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <h4>Descargue archivo de ejemplo</h4>
+                                    <div class="col-md-3 text-center">
+                                        <ul class="list-group list-group-flush">
+                                            <li class="list-group-item"><a href="/imports/getformat?document_type=0">Artículos / Servicios</a></li>
+                                            <li class="list-group-item"><a href="/imports/getformat?document_type=1">Clientes</a></li>
+                                            <li class="list-group-item"><a href="/imports/getformat?document_type=2">Proveedores</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-actions pull-right">
+                            <a class="btn red" href="javascript:history.back()">Cancelar</a>
+                            <input type="submit" name="commit" value="Continuar" class="btn btn-primary" data-style="zoom-in" data-disable-with="Guardar">&nbsp;
+                        </div>
+                        <br>
+                        <br>
+                    </div>
+                </form>
+                <form class="second_step hidden" id="second_step" name='second_step' action="/imports/" method="post" enctype="multipart/form-data">
+                    <input name="utf8" type="hidden" value="✓">
+                    <input name="step" type="hidden" value="2">
+                    <input name="importData" type="hidden" value="">
+                    {% csrf_token %}
+                    <div class="form-horizontal">
+                        <div class="form-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <input name="check" type="checkbox"  checked>
+                                    <input  class="form-control" name="check_value" type="hidden" value="1" >
+                                    <label>Primera fila contiene encabezado</label>
+                                </div>
+                                <br>
+                                <br>
+                                <div class="col-md-8 table-responsive">
+                                    <table class="table table-striped table-bordered table-hover" >
+                                        <thead>
+                                            <tr>
+                                                <th class="text-center">Campos Sipyme</th>
+                                                <th class="text-center">Sus Campos (archivo Excel)</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="titles_table">
+                                            <tr class="hidden" data-row="0" id="clone-row">
+                                                <td>
+                                                    <label class="form_control" name="name"></label>
+                                                </td>
+                                                <td>
+                                                    <select class="form-control select_column" name="column"></select>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-actions pull-right">
+                            <a class="btn red" href="/imports/">Cancelar</a>
+                            <input type="submit" name="commit" value="Continuar" class="btn btn-primary" data-style="zoom-in" data-disable-with="Guardar">&nbsp;
+                        </div>
+                        <br>
+                        <br>
+                    </div>
+                </form>
+                <form class="third_step hidden" id="third_step" name='third_step' action="/imports/" method="post" enctype="multipart/form-data">
+                    <input name="utf8" type="hidden" value="✓">
+                    <input name="step" type="hidden" value="3">
+                    <input name="importData" type="hidden" value="">
+                    {% csrf_token %}
+                    <div class="form-horizontal">
+                        <div class="form-body">
+                            <div class="row">
+                                <div class="col-md-12 table-responsive">
+                                    <table class="table table-striped table-bordered table-hover" >
+                                        <thead id="header_rows_table">
+                                            <tr></tr>
+                                        </thead>
+                                        <tbody id="body_rows_table">
+                                        </tbody>
+                                    </table>
+                                    <div class="digg_pagination">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-actions pull-right">
+                            <a class="btn red" href="/imports/">Cancelar</a>
+                            <input type="submit" name="commit" value="Continuar" class="btn btn-primary" data-style="zoom-in" data-disable-with="Guardar">&nbsp;
+                        </div>
+                        <br>
+                        <br>
+                    </div>
+                </form>
+                <form class="resoult_form hidden" id="resoult_form" name='resoult_form' action="/imports/" method="post" enctype="multipart/form-data">
+                    <input name="utf8" type="hidden" value="✓">
+                    <input name="step" type="hidden" value="4">
+                    <input name="importData" type="hidden" value="">
+                    {% csrf_token %}
+                    <div class="form-horizontal">
+                        <div class="form-body">
+                            <div class="row">
+                                <div class="col-md-12 table-responsive">
+                                    <table class="table table-striped table-bordered table-hover" >
+                                        <thead id="header_resoult_table">
+                                            <tr></tr>
+                                        </thead>
+                                        <tbody id="body_resoult_table">
+                                        </tbody>
+                                    </table>
+                                    <div class="digg_pagination">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-actions pull-right">
+                            <input type="submit" name="commit" value="Continuar" class="btn btn-primary" data-style="zoom-in" data-disable-with="Guardar">&nbsp;
+                        </div>
+                        <br>
+                        <br>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $('document').ready(function (){
+        Imports.init();
+        $('.select2').select2({width: '80%'})
+    });
+</script>
+
+{% endblock %}

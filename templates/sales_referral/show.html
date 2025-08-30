@@ -1,0 +1,175 @@
+{% extends 'layouts/application.html' %}
+{% block content %}
+
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li><a href="/"> Inicio</a><i class="fa fa-circle"></i></li>
+        <li><span>Remisión de venta</span></li>
+    </ul>
+</div>
+<br>
+<div class="row">
+    <div class="col-md-12">
+        <div class="portlet light bordered">
+            <div class="portlet-title tabbable-line text-center">
+                <div class="caption">
+                    <div class="btn-group">
+                        <a class="btn red btn-outline btn-circle" data-toggle="dropdown" href="javascript:;">
+                            <i class="fa fa-share"></i>
+                            <span class="hidden-xs">Informes</span>
+                            <i class="fa fa-angle-down"></i>
+                        </a>
+                        <ul class="dropdown-menu pull-right">
+                            <li>
+                                <a class="tool-action" data-action="1" href="javascript:;" onclick="">
+                                    <i class="fa fa-files-o"></i>Remisiones de Venta Cliente
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <a class="btn blue" href="/billing/export_bill?bill_id={{bill.id}}" target="_blank"> Imprimir</a>&nbsp;
+                <a class="btn blue" href="/billing/export_bill?bill_id={{bill.id}}" target="_blank"> Descargar</a>&nbsp;
+                <a class="btn blue" onclick="alert('¿A dónde se debe de enviar?')"> Enviar</a>&nbsp;
+                <a class="btn red" href="javascript:history.back()"> Atras</a>
+                <div class="actions">
+                    <div class="btn-group">
+                        <a class="btn red btn-outline btn-circle" data-toggle="dropdown" href="javascript:;">
+                            <i class="fa fa-share"></i>
+                            <span class="hidden-xs">Acciones</span>
+                            <i class="fa fa-angle-down"></i>
+                        </a>
+                        <ul class="dropdown-menu pull-right">
+                            <li>
+                                <a class="tool-action" href="/billing/sales_referral/new">
+                                    <i class="fa fa-check"></i>
+                                    Nueva Remisión
+                                </a>
+                            </li>
+                            <li>
+                                <a class="tool-action" href="/billing/sales_referral/{{bill.id}}/edit">
+                                    <i class="fa fa-pencil"></i>
+                                    Editar
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="portlet-body form">
+                <div class="row">
+                    <div class="col-md-12 text-center">
+                        <h4>Remisión de Venta # <b>{{bill.prefix}} - {{bill.code}}</b>&nbsp;
+                    </div>
+                    <div class="col-md-4">
+                        <form class="form-horizontal" role="form">
+                            <div class="form-group">
+                                <label class="col-md-3 control-label">
+                                    <b>Cliente:</b>
+                                </label>
+                                <div class="col-md-9 label-result">{{bill.third}}</div>
+                            </div>
+                            <div class="form-group">
+                                <label class="col-md-3 control-label">
+                                    <b>Fecha:</b>
+                                </label>
+                                <div class="col-md-9 label-result">{{bill.date_bill}}</div>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="col-md-4">
+                        <form class="form-horizontal" role="form">
+                            <div class="form-group">
+                                <label class="col-md-3 control-label pull-left">
+                                    <b>Dirección:</b>
+                                </label>
+                                <div class="col-md-9 label-result">{{bill.address}}</div>
+                            </div>
+                            <div class="form-group">
+                                <label class="col-md-3 control-label pull-left">
+                                    <b>Vencimiento:</b>
+                                </label>
+                                <div class="col-md-9 label-result">{{bill.date_due}}</div>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="col-md-4">
+                        <form class="form-horizontal" role="form">
+                            <div class="form-group">
+                                <label class="col-md-3 control-label"> 
+                                    <b>Email:</b>
+                                </label>
+                                <div class="col-md-9 label-result">{{bill.email}}</div>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="col-md-12 text-center">
+                        <h4>Detalle Remisión</h4>
+                    </div>
+                    <table class="table table-striped table-bordered table-hover">
+                        <thead>
+                            <tr>
+                                <th class="text-center">Articulo/Servicio</th>
+                                <th class="text-center">Impuesto</th>
+                                <th class="text-center">Descuento</th>
+                                <th class="text-center">Cant.</th>
+                                <th class="text-center">Precio</th>
+                                <th class="text-center">Precio C/imp</th>
+                                <th class="text-center">Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for service in serviceBills %}
+                            <tr>
+                                <td class="text-center">{{service.name}}</td>
+                                <td class="text-center">{{service.tax_name}}</td>
+                                <td class="text-center">{{service.discount}}</td>
+                                <td class="text-center">{{service.count}}</td>
+                                <td class="text-center">$ {{service.cost_price}}</td>
+                                <td class="text-center">$ {{service.cost_price_tax}}</td>
+                                <td class="text-center">$ {{service.total}}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                    <br>
+                    <br>
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="col-md-12">
+                                <div class="col-md-6">
+                                    <h4><b>Unidades:</b> {{bill.units}}</h4>
+                                    <label>Observaciones (No se muestra):</label>
+                                    <div class="thumbnail">
+                                        <p>{{bill.observation}}</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <h4><b>Articulos:</b> {{bill.count_services}}</h4>
+                                    <label>Mensaje que se muestra en la factura</label>
+                                    <div class="thumbnail">
+                                        <p>{{bill.message}}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div id="content_images_bill"></div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="thumbnail">
+                                <h4><b>Subtotal:</b> $ {{bill.subtotal}}</h4>
+                                <h4><b>Impuestos:</b>$ {{bill.taxes}}</h4>
+                                <h4><b>Descuento:</b>$ {{bill.discount}}</h4>
+                                <h3><b>Total:</b> $ {{bill.total}}</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <br>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

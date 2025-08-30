@@ -1,0 +1,93 @@
+{% extends 'layouts/application.html' %}
+{% block content %}
+
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li><a href="/"> Inicio</a><i class="fa fa-circle"></i></li>
+        <li><span>Configuración Básica</span></li>
+    </ul>
+</div>
+<br>
+<div class="row">
+    <div class="col-md-12">
+        <div class="portlet light bordered">
+            <div class="portlet-title">
+                <div class="caption font-dark"><i class="fa fa-cog font-dark"></i><span
+                        class="caption-subject bold uppercase">Configuración Básica</span></div>
+            </div>
+            <div class="portlet-body">
+                <div class="row">
+                    <div class="col-md-9">
+                        <div class="portlet-body form">
+                            <form class="edit_consecutive" id="edit_consecutive_{{consecutive.id}}" {% if consecutive %} action="/configs/consecutives/{{consecutive.id}}/edit" {% endif %} action="/configs/consecutives/new"
+                                accept-charset="UTF-8" method="post"><input name="utf8" type="hidden" value="✓"><input
+                                    type="hidden" name="_method" value="patch">
+                                {% csrf_token %}
+                                <div class="form-horizontal">
+                                    <div class="form-body">
+                                        <div class="form-group"><label class="col-md-3 control-label"
+                                                for="consecutive_Tipo factura">Tipo Factura <span
+                                                    class="required">*</span></label>
+                                            <div class="col-md-9">
+                                                <div class="btn-group bootstrap-select form-control">
+                                                    <select class="form-control selectpicker"
+                                                        data-live-search="true" name="consecutive[type_bill]"
+                                                        id="consecutive_type_bill" tabindex="-98">
+                                                        <option value="1" {% if consecutive.type_bill == 1 %} selected {% endif %}>Cotización Venta</option>
+                                                        <option value="2" {% if consecutive.type_bill == 2 %} selected {% endif %}>Devolución compra</option>
+                                                        <option value="3" {% if consecutive.type_bill == 3 %} selected {% endif %}>Devolución venta</option>
+                                                        <option value="4" {% if consecutive.type_bill == 4 %} selected {% endif %}>Factura de venta</option>
+                                                        <option value="5" {% if consecutive.type_bill == 5 %} selected {% endif %}>Remisión Venta</option>
+                                                        <option value="6" {% if consecutive.type_bill == 6 %} selected {% endif %}>Factura de compra</option>
+                                                        <option value="7" {% if consecutive.type_bill == 7 %} selected {% endif %}>Pedido</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="form-group"><label class="col-md-3 control-label"
+                                                for="consecutive_Número actual">Número actual <span
+                                                    class="required">*</span></label>
+                                            <div class="col-md-9"><input class="form-control" type="text"
+                                                    placeholder="Ingrese número actual" value="{{consecutive.current_number}}"
+                                                    name="consecutive[current_number]" id="consecutive_current_number">
+                                            </div>
+                                        </div>
+                                        <div class="form-group"><label class="col-md-3 control-label"
+                                                for="consecutive_Prefijo">Prefijo</label>
+                                            <div class="col-md-9"><input class="form-control input-inline input-small"
+                                                    type="text" name="consecutive[prefix]" id="consecutive_prefix" value="{{consecutive.prefix}}"
+                                                    ><label class="control-label"
+                                                    for="consecutive_No requiere prefijo ">No requiere prefijo
+                                                </label><input name="consecutive[required_prefix]" type="hidden"><input type="checkbox" value="{{consecutive.required_prefix}}" {% if consecutive.required_prefix == 0 %} checked {% endif %}
+                                                    name="consecutive[required_prefix]"
+                                                    id="consecutive_required_prefix"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-actions"><input type="submit" name="commit" value="Guardar"
+                                        class="btn btn-primary" data-style="zoom-in"
+                                        data-disable-with="Guardar">&nbsp;<a class="btn red"
+                                        href="/configs/consecutives">Atrás</a></div>
+                            </form>
+                            <script>$(document).ready(function () {
+                                    Consecutive.init();
+                                });</script>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <ul class="nav pull-right">
+                            <li style="padding-left: 10px;"><a href="/configs/general">General</a></li>
+                            <li style="padding-left: 10px;"><a href="/configs/resolutions">Resoluciones</a></li>
+                            <li style="padding-left: 10px;"><a href="/configs/consecutives">Consecutivos</a></li>
+                            <span>Cuentas</span>
+                            <li style="padding-left: 10px;"><a href="/configs/accounts/banks">Bancos</a></li>
+                            <li style="padding-left: 10px;"><a href="/configs/accounts/boxes">Cajas</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

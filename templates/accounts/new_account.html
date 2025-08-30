@@ -1,0 +1,135 @@
+{% extends 'layouts/application.html' %}
+{% block content %}
+
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li><a href="/"> Inicio</a><i class="fa fa-circle"></i></li>
+        <li><span>Cuentas</span></li>
+    </ul>
+</div>
+<br>
+<div class="row">
+    <div class="col-md-12">
+        <div class="portlet light bordered">
+            <div class="portlet-title">
+                <div class="caption font-dark"><i class="fa fa-cog font-dark"></i>
+                    <span class="caption-subject bold uppercase">{% if edit or delete %} Editar Cuenta Auxiliar {% else %} Crear Cuenta Auxiliar {% endif %}</span>
+                </div>
+            </div>
+            <div class="portlet-body">
+                <div class="row">
+                    <div class="col-md-9">
+                        <div class="col-md-12">
+                            <form  {% if edit %} class="edit_account" id="edit_account" action="/accounts/edit" {% endif %} {% if delete %} class="delete_account" id="delete_account" action="/accounts/delete" {% endif %} class="new_account" id="new_account" action="/accounts/new" accept-charset="UTF-8" method="post">
+                                <input name="utf8" type="hidden" value="✓">
+                                {% csrf_token %}
+                                <div class="form-horizontal" >
+                                    <div class="form-group {% if edit or delete %} hidden {% endif %}" >
+                                        <label class="col-md-3 control-label" for="account_class">Clase: </label>
+                                        <div class="col-md-4">
+                                            <select class="form-control select2" data-live-search="true" name="account[class_id]" id="account_class_id" tabindex="-98">
+                                                <option value="">Selecciona una clase</option>
+                                                {% for class in classesList %}
+                                                <option value="{{class.id}}" tabindex="0" {% if class.id == account.class_id %} selected {% endif %}>
+                                                    {{class.code}} | {{class.name}}</option>
+                                                {% endfor %}
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group {% if edit or delete %} hidden {% endif %}">
+                                        <label class="col-md-3 control-label" for="account_group">Grupo: </label>
+                                        <div class="col-md-4">
+                                            <select class="form-control select2" data-live-search="true" name="account[group_id]" id="account_group_id" tabindex="-98">
+                                                <option value="">Selecciona un grupo</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group {% if edit or delete %} hidden {% endif %}">
+                                        <label class="col-md-3 control-label" for="account_account">Cuenta: </label>
+                                        <div class="col-md-4">
+                                            <select class="form-control select2" data-live-search="true" name="account[account_id]" id="account_account_id" tabindex="-98">
+                                                <option value="">Selecciona una cuenta</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="col-md-3 control-label" for="subaccount_account">Subcuenta: </label>
+                                        <div class="col-md-4">
+                                            <select class="form-control select2" data-live-search="true" name="subaccount[account_id]" id="subaccount_account_id" tabindex="-98">
+                                                <option value="">Selecciona una subcuenta</option>
+                                                {% if edit or delete %} 
+                                                    {% for subaccount in subaccountsList %}
+                                                    <option value="{{subaccount.id}}">{{subaccount.full_code}} || {{subaccount.name}}</option>
+                                                    {% endfor %}
+                                                {% endif %}
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group {% if edit or delete %} {% else %} hidden {% endif %}">
+                                        <label class="col-md-3 control-label" for="third_account_account">Cuenta Auxiliar: </label>
+                                        <div class="col-md-4">
+                                            <select class="form-control select2" data-live-search="true" name="third_account[account_id]" id="third_account_account_id" tabindex="-98">
+                                                <option value="">Selecciona una cuenta auxiliar</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group {% if delete %} hidden {% endif %}">
+                                        <label class="col-md-3 control-label" for="third_account_code">Código<span class="required">*</span>: </label>
+										<div class="col-md-4">
+                                            <input class="form-control" type="number" placeholder="Ingrese código" name="third_account[code]" id="third_account_code" value="">
+                                        </div> 
+                                    </div>
+                                    <div class="form-group {% if delete %} hidden {% endif %}">
+                                        <label class="col-md-3 control-label" for="third_account_name">Nombre<span class="required">*</span>: </label>
+										<div class="col-md-4">
+                                            <input class="form-control" type="text" placeholder="Ingrese nombre" name="third_account[name]" id="third_account_name" value="">
+                                        </div> 
+                                    </div>
+                                    <br>
+                                    <br>
+                                    <div class="form-actions pull-right">
+                                        <button class="btn btn-primary {% if delete %} hidden {% endif %}" type="submit">Guardar</button>&nbsp;
+                                        {% if delete %}
+                                        <button class="btn btn-primary" type="submit">Eliminar</button>&nbsp;
+                                        {% endif %}
+                                        <a class="btn red" href="/accounts">Cancelar</a>
+                                    </div>
+                                    <br>
+                                    <br>
+                                </div>
+                            </form>
+                            <hr>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function(){
+        $('.select2').select2({
+            width: 'resolve'
+        });
+        Accounts.newAccount();
+    });
+</script>
+
+{% if edit %}
+<script>
+    $(document).ready(function(){
+        Accounts.editSubaccount();
+    });
+</script>
+{% endif %}
+
+{% if delete %}
+<script>
+    $(document).ready(function(){
+        Accounts.deleteSubaccount();
+    });
+</script>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,73 @@
+{% extends 'layouts/application.html' %}
+{% block content %}
+
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li><a href="/"> Inicio</a><i class="fa fa-circle"></i><a href="/"> Parametrizacion</a><i
+                class="fa fa-circle"></i></li>
+        <li><span>Retenciones</span></li>
+    </ul>
+</div>
+<br>
+<div class="row">
+    <div class="col-md-12">
+        <div class="portlet light bordered">
+            <div class="portlet-title">
+                <div class="caption font-dark"><i class="fa fa-cog font-dark"></i><span
+                        class="caption-subject bold uppercase">Retenciones</span></div>
+            </div>
+            <div class="portlet-body">
+                <form class="simple_form new_retention" id="new_retention" action="/retentions/new" accept-charset="UTF-8"
+                    method="post"><input name="utf8" type="hidden" value="✓">
+                    {% csrf_token %}
+                    <div class="form-horizontal">
+                        <div class="form-body">
+                            <div class="form-group select optional retention_retention_type field_without_errors"><label
+                                    class="col-md-3 control-label select optional"
+                                    for="retention_retention_type">Retention type</label>
+                                <div class="col-md-6"><select class="form-control select optional"
+                                        name="retention[retention_type]" id="retention_retention_type">
+                                        <option value="0">Retención en la fuente</option>
+                                        <option value="1">Retención de ICA</option>
+                                        <option value="2">Retención de IVA</option>
+                                        <option value="3">Auto retención</option>
+                                    </select></div>
+                            </div>
+                            <div class="form-group string required retention_name">
+                                <label class="col-md-3 control-label string " for="retention_name">Nombre
+                                    <span class="required">*</span> </label>
+                                <div class="col-md-6"><input class="form-control string " required="required"
+                                        aria-required="true" type="text" name="retention[name]" id="retention_name">
+                                </div>
+                            </div>
+                            <div class="form-group string required retention_short_name">
+                                <label class="col-md-3 control-label string " for="retention_short_name">Nombre Corto
+                                    <span class="required">*</span> </label>
+                                <div class="col-md-6"><input class="form-control string " required="required"
+                                        aria-required="true" type="text" name="retention[short_name]" id="retention_short_name">
+                                </div>
+                            </div>
+                            <div class="form-group integer optional retention_percentage"><label
+                                    class="col-md-3 control-label integer optional"
+                                    for="retention_percentage">Percentage</label>
+                                <div class="col-md-6"><input class="form-control numeric integer optional" type="number"
+                                        step="1" name="retention[percentage]" id="retention_percentage"></div>
+                            </div>
+                            <div class="form-group text optional retention_description"><label
+                                    class="col-md-3 control-label text optional"
+                                    for="retention_description">Description</label>
+                                <div class="col-md-6"><textarea class="form-control text optional"
+                                        name="retention[description]" id="retention_description"></textarea></div>
+                            </div>
+                        </div>
+                        <div class="form-actions"><input type="submit" name="commit" value="Guardar"
+                                class="btn btn-primary" data-style="zoom-in" data-disable-with="Guardar">&nbsp;<a
+                                class="btn red" href="/retentions">Atrás</a></div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

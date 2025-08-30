@@ -1,0 +1,96 @@
+{% extends 'layouts/pos.html' %}
+{% block content %}
+
+{% include 'pos_components/status_data.html' %}
+
+<!-- include 'pos_components/menu_cash_register.html' -->
+
+<div class="row" style="margin-left:50px;">
+    <div class="col-md-12">
+        <div class="portlet light bordered">
+            <div class="portlet-title tabbable-line">
+                <div class="caption font-dark">
+                    <i class="fa fa-cog font-dark"></i>
+                    <span class="caption-subject bold uppercase">Caja Registradora</span>
+                </div>
+            </div>
+            <div class="portlet-body">
+                <input name="cash_register" type="hidden" value="{{cash_register}}">
+                <div class="show_data">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="data_group cash_register_code">
+                                <p class="col-md-6"><b>Código:</b></p>
+                                <div class="col-md-6">
+                                    <p></p>
+                                </div>
+                            </div>
+                            <br><br>
+                            <div class="data_group cash_register_mac_addr">
+                                <p class="col-md-6"><b>Dirección Mac:</b></p>
+                                <div class="col-md-6">
+                                    <p></p>
+                                </div>
+                            </div>
+                            <br><br>
+                            <div class="data_group cash_register_bills_number">
+                                <p class="col-md-6"><b>Numeración de Facturas:</b></p>
+                                <div class="col-md-6">
+                                    <p></p>
+                                </div>
+                            </div>
+                            <br><br>
+                            <div class="data_group cash_register_cashers">
+                                <p class="col-md-6"><b>Cajeros:</b></p>
+                                <div class="col-md-6">
+                                    <ul class="list-group list-group-flush">
+                                    </ul>
+                                </div>
+                            </div>
+                            <br><br>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="data_group cash_register_name">
+                                <p class="col-md-6"><b>Nombre:</b></p>
+                                <div class="col-md-6">
+                                    <p></p>
+                                </div>
+                            </div>
+                            <br><br>
+                            <div class="data_group cash_register_warehouse">
+                                <p class="col-md-6"><b>Bodega:</b></p>
+                                <div class="col-md-6">
+                                    <p></p>
+                                </div>
+                            </div>
+                            <br><br>
+                            <div class="data_group cash_register_status">
+                                <p class="col-md-6"><b>Estado:</b></p>
+                                <div class="col-md-6">
+                                    <p></p>
+                                </div>
+                            </div>
+                            <br><br>
+                        </div>
+                    </div>
+                     <div class="pull-right">
+                         <a class="btn red" href="{% url 'pos_cash_register' %}">Atrás</a>
+                     </div>
+                     <br>
+                     <br>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function(){
+        $('.select2').select2({theme:'default'});
+        cashRegister = $('input[name="cash_register"]').val();
+        if(cashRegister != '')
+            CashRegister.show();
+    });
+</script>
+
+{% endblock %}

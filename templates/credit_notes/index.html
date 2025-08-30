@@ -1,0 +1,223 @@
+{% extends 'layouts/application.html' %}
+{% block content %}
+
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li><a href="/"> Inicio</a><i class="fa fa-circle"></i></li>
+        <li><a href="/clients"> Clientes</a><i class="fa fa-circle"></i></li>
+        <li><a href="/clients/credit_notes"> Notas Crédito</a><i class="fa fa-circle"></i></li>
+    </ul>
+</div>
+<br>
+<div class="row">
+    <div class="col-md-12">
+        <div class="portlet light bordered">
+            <div class="portlet-title">
+                <div class="caption font-dark"><i class="fa fa-cog font-dark"></i><span
+                        class="caption-subject bold uppercase">Notas Crédito Clientes</span></div>
+                <div class="actions">
+                    <div class="btn-group"><a class="btn red btn-outline btn-circle" data-toggle="dropdown"
+                            href="javascript:;"><i class="fa fa-share"></i><span class="hidden-xs">Acciones</span><i
+                                class="fa fa-angle-down"></i></a>
+                        <ul class="dropdown-menu pull-right">
+                            <li><a class="tool-action" data-action="1"
+                                    href="credit_notes/new"><i
+                                        class="fa fa-check"></i>Agregar</a></li>
+                            <li><a class="tool-action" data-action="2" href="javascript:;"><i
+                                        class="fa fa-file"></i>PDF</a></li>
+                            <li><a class="tool-action" data-action="3" href="/clients/credit_notes/export/csv?page=1{{addedFilters}}"><i
+                                        class="fa fa-file-excel-o"></i>Excel</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="portlet-body">
+                <div class="text-right">
+                    <div class="form-group">
+                        <label class="control-label col-md-1">Por Página</label>
+                        <div class="col-md-1">
+                            <select class="form-control select_per_page" name="per_page" id="per_page">
+                                <option value="10" {% if filters.per_page == 10 %} selected {% endif %}>10</option>
+                                <option value="25" {% if filters.per_page == 25 %} selected {% endif %}>25</option>
+                                <option value="50" {% if filters.per_page == 50 %} selected {% endif %}>50</option>
+                                <option value="100" {% if  filters.per_page == 100 %} selected {% endif %}>100</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn blue btn-circle" data-style="zoom-in" onclick="filter()" type="submit">
+                        <span class="ladda-label">Filtrar <i class="fa fa-filter"></i></span>
+                    </button>
+                </div></br>
+                <table class="table table-striped table-bordered table-hover">
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Nota Credito No.</th>
+                            <th>Concepto</th>
+                            <th>Factura</th>
+                            <th>Cliente</th>
+                            <th>Valor</th>
+                            <th>Estado</th>
+                            <th>Documento Electrónico</th>
+                            <th colspan="2">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for note in notes %}
+                        <tr>
+                            <td>{{note.date_bill}}</td>
+                            <td>{{note.code}}</td>
+                            <td>{{note.concept}}</td>
+                            <td>{{note.bill}}</td>
+                            <td>{{note.third_party}}</td>
+                            <td>$ {{note.value}}</td>
+                            <td class="{% if note.status == 'Pendiente de pago' %} text-warning {% endif %} {% if note.status == 'Anulada' %} text-primary {% endif %}{% if note.status == 'Pagada' %} text-success {% endif %}{% if note.status == 'Pago parcial' %} text-primary {% endif %}" ><b>{{note.status}}</b></td>
+                            <td>{{note.status_ei}}</td>
+                            <td>
+                                <a class="btn btn-circle btn-xs btn-primary" href="/clients/credit_notes/{{note.id}}/show" data-placement="top" data-toggle="tooltip" href="" title="Ver nota">
+                                    <i class="fa fa-eye"> </i>
+                                </a>
+                                <a class="btn btn-circle btn-xs btn-success" data-placement="top" data-toggle="tooltip" href="{{note.dian_url}}" title="Dian Check" target="_blank"><i class="fa fa-check"></i></a>
+                                <a class="btn btn-circle btn-xs btn-primary" data-placement="top" data-toggle="tooltip" href="{{note.pdf_apidian}}" title="PDF Apidian"><i class="fa fa-download"></i></a>
+                                <!--<a class="btn btn-xs btn-circle btn-danger"
+                                    data-confirm="Are you sure?" rel="nofollow" data-method="delete"
+                                    href="/billing/bill_invoices/{{bill.id}}/delete"><i class="fa fa-close"> </i></a>--></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                <div class="digg_pagination">
+                    {% if currentPage > 1 %}
+                        <a class="previous_page" href="/clients/credit_notes?page={{currentPage|add:'-1'}}{{addedFilters}}">← Anterior</a>
+                    {% else %}
+                        <span class="previous_page disabled">← Anterior</span> 
+                    {% endif %}
+
+                    {% for page in rangePages %}
+                        {% if page > 0 %}
+                            {% if page == currentPage %}
+                                <em class="current">{{currentPage}}</em> 
+                            {% else %}
+                                <a href="/clients/credit_notes?page={{page}}{{addedFilters}}">{{page}}</a> 
+                            {% endif %}
+                        {% endif %}
+                    {% endfor %}
+
+                    {% if currentPage < totalPages %}
+                        <a class="next_page" rel="next" href="/clients/credit_notes?page={{currentPage|add:'1'}}{{addedFilters}}">Siguiente →</a>
+                    {% else %}
+                        <span class="next_page disabled">Siguiente →</span> 
+                    {% endif %}
+                </div>
+            </div>
+            <div aria-hidden="true" class="modal" id="filtrar" role="basic" tabindex="-1">
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-header"><button aria-hidden="true" class="close" data-dismiss="modal"
+                                type="button"></button>
+                            <h4 class="modal-title">Filtros</h4>
+                        </div>
+                        <div class="modal-body">
+                            <form class="form-horizontal" id="form_family" novalidate="novalidate">
+                                <div class="form-group">
+                                    <label class="col-md-3 control-label" for="start_date">Fecha Inicial : </label>
+                                    <div class="col-md-3">
+                                        <div class="input-group date date_picker">
+                                            <input class="form-control" type="text" name="start_date" id="start_date" value="{{filters.start_date}}">
+                                            <span class="input-group-addon">
+                                                <span class="fa fa-calendar">
+                                                </span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-md-3 control-label" for="end_date">Fecha Final: </label>
+                                    <div class="col-md-3">
+                                        <div class="input-group date date_picker">
+                                            <input class="form-control" type="text" name="end_date" id="end_date" value="{{filters.end_date}}">
+                                            <span class="input-group-addon">
+                                                <span class="fa fa-calendar">
+                                                </span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-md-3 control-label" for="note_third">Cliente</label>
+                                    <end></end>
+                                    <div class="col-md-6">
+                                        <select class="form-control select_thirds selectpicker btn-group btn-group-sm" data-live-search="true" name="client_id" id="client_id" tabindex="-98"> 
+                                            <option value="0">Seleccione cliente</option>
+                                            {% for client in clients %}
+                                                <option value="{{client.id}}" {% if client.id == filters.client_id%} selected {% endif %}>{{client.trade_name}}</option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-md-3 control-label" for="note_third">Concept</label>
+                                    <end></end>
+                                    <div class="col-md-6">
+                                        <select class="form-control select_concepts selectpicker btn-group btn-group-sm" data-live-search="true" name="concept_id" id="concept_id" tabindex="-98"> 
+                                            <option value="0">Seleccione concepto</option>
+                                            {% for concept in concepts %}
+                                                <option value="{{concept.id}}" {% if concept.id == filters.concept_id%} selected {% endif %}>{{concept.name}}</option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">Código Factura</label>
+                                    <div class="col-md-6"><input class="form-control spinner" id="bill_code" name="bill_code" placeholder="Código de la Factura" type="text" value="{{filters.bill_code}}"></div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">Código Nota</label>
+                                    <div class="col-md-6"><input class="form-control spinner" id="note_code" name="note_code" placeholder="Código de la Nota Crédito" type="text" value="{{filters.note_code}}"></div>
+                                </div>
+                            </form>
+                            </form>
+                        </div>
+                        <div class="modal-footer"><button class="btn dark btn-outline" data-dismiss="modal"
+                                type="button">Cerrar</button><button class="btn blue ladda-button"
+                                data-style="zoom-in" onclick="setFilter()" type="submit"><span
+                                    class="ladda-label">Aceptar</span></button></div>
+                    </div>
+                </div>
+            </div>
+            <script>
+                $(document).on("change",'select[name$="per_page"]' , function() {
+                    setFilter();
+                });
+                filter = function () {
+                    $("#filtrar").modal("show");
+                };
+                setFilter = function(){
+                    var filters = ''
+                    if($('#start_date').val() != ''){
+                        filters += `&start_date=${$('#start_date').val()}`;
+                    }
+                    if($('#end_date').val() != ''){
+                        filters += `&end_date=${$('#end_date').val()}`;
+                    }
+                    if($('#client_id').val() > 0){
+                        filters += `&client_id=${$('#client_id').val()}`;
+                    }
+                    if($('#concept_id').val() > 0){
+                        filters += `&concept_id=${$('#concept_id').val()}`;
+                    }
+                    if($('#bill_code').val() != ''){
+                        filters += `&bill_code=${$('#bill_code').val()}`;
+                    }
+                    if($('#note_code').val() != ''){
+                        filters += `&note_code=${$('#note_code').val()}`;
+                    }
+                    filters += `&per_page=${$('#per_page').val()}`;
+                    window.location.href = "/clients/credit_notes?page=1"+filters; 
+                };
+            </script>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

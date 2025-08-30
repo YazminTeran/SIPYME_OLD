@@ -1,0 +1,121 @@
+{% extends 'layouts/application.html' %}
+{% block content %}
+
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li><a href="/"> Inicio</a><i class="fa fa-circle"></i></li>
+        <li><a href="/accounts"> Cuentas</a><i class="fa fa-circle"></i></li>
+        <li><span>Cuentas Predeterminadas</span></li>
+    </ul>
+</div>
+<br>
+<div class="row">
+    <div class="col-md-12">
+        <div class="portlet light bordered">
+            <div class="portlet-title">
+                <div class="caption font-dark"><i class="fa fa-cog font-dark"></i>
+                    <span class="caption-subject bold uppercase">Grupo de Cuentas Predeterminadas</span>
+                </div>
+            </div>
+            <div class="portlet-body">
+                <div class="row">
+                    <div class="col-md-9">
+                        <div class="col-md-12">
+                            <form {% if pred_account_group_id %} action="/accounts/pred_accounts/group/{{pred_account_group_id}}/edit" {% else %} action="/accounts/pred_accounts/group/new" {% endif %} class="new_account" id="new_account" accept-charset="UTF-8" method="post">
+                                <input name="utf8" type="hidden" value="✓">
+                                <input class="form-control hidden" type="text" placeholder="Ingrese id" name="pred_account[id]" id="pred_account_id" value="">
+                                <input id="pred_account_group" data-id="{{pred_account_group_id}}" type="hidden" >
+                                {% csrf_token %}
+                                <div class="form-horizontal" >
+                                    
+                                    <div class="form-group">
+                                        <label class="col-md-3 control-label" for="pred_account_group_name">Nombre: </label>
+                                        <div class="col-md-4">
+                                            <input type="text" name="pred_account_group[name]" id="pred_account_group_name" class="form-control">
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <table class="table table-striped table-bordered table-hover" id="pred_accounts_table" name="pred_accounts[table]">
+                                            <thead>
+                                                <tr>
+                                                    <th>Movimiento</th>
+                                                    <th>Descripción</th>
+                                                    <th>Sub Cuenta</th>
+                                                    <th>Cuenta Auxiliar</th>
+                                                    <th style="width:100px">Acciones</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="hidden tr_clone">
+                                                    <td>
+                                                        <select class="select_movement_type" data-live-search="true" name="pred_account[movement_type]" tabindex="-98">
+                                                            <option value="0">Selecciona un tipo de movimiento</option>
+                                                        </select>
+                                                    </td>
+                                                    <td>
+                                                        <Label class="label_movement_description"></Label>
+                                                    </td>
+                                                    <td>
+                                                        <select class="select_subaccount" data-live-search="true" name="pred_account[sub_account_id]" tabindex="-98">
+                                                            <option value="0">Selecciona una cuenta</option>
+                                                        </select>
+                                                    </td>
+                                                    <td>
+                                                        <select class="select_auxaccount" data-live-search="true" name="pred_account[aux_account_id]" tabindex="-98">
+                                                            <option value="">Selecciona una cuenta auxiliar</option>
+                                                        </select>
+                                                    </td>
+                                                    <td class="text-center">
+                                                        <button class="btn btn-xs btn-circle red btn-outline delete_item" type="button">
+                                                            <i class="fa fa-close"></i>
+                                                        </button>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                            <tfoot>
+                                                <tr>
+                                                    <td colspan="4"></td>
+                                                    <td class="text-center">
+                                                        <button class="btn btn-xs btn-circle blue btn-outline hidden" type="button" id="new_account_btn" onclick="PredAccountGroup.new_account()">
+                                                            <i class="fa fa-plus"></i>
+                                                        </button>
+                                                    </td>
+                                                </tr>
+                                            </tfoot>
+                                        </table>
+                                        </br>
+                                    </div>
+
+
+                                    <div class="form-actions pull-right">
+                                        <button class="btn btn-primary" type="submit" id="save_button">Guardar</button>&nbsp;
+                                        <a class="btn red" href="/accounts/pred_accounts">Cancelar</a>
+                                    </div>
+                                    <br>
+                                    <br>
+                                </div>
+                            </form>
+                            <hr>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function(){
+        $('.select2').select2({
+            width: '100%'
+        });
+        {% if pred_account_group_id %}
+            PredAccountGroup.edit();
+        {% else %}
+            PredAccountGroup.init();
+        {% endif %}
+    });
+</script>
+
+{% endblock %}

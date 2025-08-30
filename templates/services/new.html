@@ -1,0 +1,440 @@
+{% extends 'layouts/application.html' %}
+{% block content %}
+
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li><a href="/"> Inicio</a><i class="fa fa-circle"></i></li>
+        <li><span>Artículos / Servicios</span></li>
+    </ul>
+</div><br>
+<div class="row">
+    <div class="col-md-12">
+        <div class="portlet light bordered">
+            <div class="portlet-title">
+                <div class="caption font-dark"><i class="fa fa-cog font-dark"></i><span
+                        class="caption-subject bold uppercase">Artículos / Servicios</span></div>
+            </div>
+            <div class="portlet-body">
+                <form class="new_service" id="new_service" enctype="multipart/form-data" {% if service %}
+                    action="/services/{{service.id}}/update" {% else %} action="/services/save" {% endif %}
+                    accept-charset="UTF-8" method="post">
+                    {% csrf_token %}
+                    <input name="utf8" type="hidden" value="✓">
+                    <input type="hidden" name="service" id="service" value="" data-service="{{service_json}}">
+                    <input type="hidden" name="list_price_values" id="list_price_values" data-list="{{listPriceValues}}">
+                    <input type="hidden" name="pred_accounts_group" id="pred_accounts_group" data-id="{{predAccountGroup}}">
+                    <div class="form-horizontal">
+                        <div class="form-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group"><label class="col-md-3 control-label"
+                                            for="service_Código">Código</label>
+                                        <div class="col-md-9"><input class="form-control input-inline input-small"
+                                                type="text" readonly="readonly" name="service[code]" id="service_code"
+                                                value="{{code}}"><label class="control-label" for="service_Auto ">Auto
+                                            </label><input name="service[code_auto]" type="hidden" value="0"><input
+                                                type="checkbox" value="1" checked="checked" name="service[code_auto]"
+                                                id="service_code_auto"></div>
+                                    </div>
+                                    <div class="form-group"><label class="col-md-3 control-label"
+                                            for="service_Nombre">Nombre</label>
+                                        <div class="col-md-6"><input class="form-control" type="text"
+                                                placeholder="Ingrese Nombre" name="service[name]" id="service_name"
+                                                value="{{service.name}}">
+                                        </div>
+                                    </div>
+                                    <div class="form-group"><label class="col-md-3 control-label"
+                                            for="service_Código de barras">Código de barras</label>
+                                        <div class="col-md-6"><input class="form-control" type="text"
+                                                placeholder="Ingrese Código barras" name="service[barcode]"
+                                                id="service_barcode" value="{{service.barcode}}"></div>
+                                    </div>
+                                    <div class="form-group"><label class="col-md-3 control-label"
+                                            for="service_Referencia">Referencia</label>
+                                        <div class="col-md-6"><input class="form-control" type="text"
+                                                placeholder="Ingrese Referencia" name="service[reference]"
+                                                id="service_reference" value='{{service.reference}}'></div>
+                                    </div>
+                                    <div class="form-group"><label class="col-md-3 control-label"
+                                            for="service_Descripción">Descripción</label>
+                                        <div class="col-md-6"><textarea rows="7" class="form-control" type="text"
+                                                placeholder="Descripción del servicio/articulo"
+                                                name="service[description]" id="service_description"
+                                                value="{{service.description}}">{{service.description}}</textarea></div>
+                                    </div>
+                                    <div class="form-group"><label class="col-md-3 control-label"
+                                            for="service_Unidad">Unidad</label>
+                                        <div class="col-md-6">
+                                            <div class="input-group" style="z-index: 3;">
+                                                <select class="form-control select2" name="service[unit_id]" id="service_unit_id" tabindex="0">
+                                                    {% for unit in units%}
+                                                    <option value="{{unit.id}}" {% if unit.id == service.unit_id %} selected {% endif %}>{{unit.name}}</option>
+                                                    {% endfor %}
+                                                </select>
+                                                <span class="input-group-btn">
+                                                    <a class="btn btn" id="add_unit">
+                                                        <i class="fa fa-plus" onclick="Unit.new_unit()"></i>
+                                                    </a>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="col-md-3 control-label" for="service_Sección">Sección</label>
+                                        <end></end>
+                                        <div class="col-md-6">
+                                            <div class="input-group" style="z-index: 2;">
+                                                <select class="form-control select2"  name="service[section_id]" id="service_section_id" tabindex="-98">
+                                                    {% for section in sections %}
+                                                    <option value="{{section.id}}" {% if section.id == service.section_id %} selected {% endif %}>{{section.name}}</option>
+                                                    {% endfor %}
+                                                </select>
+                                                <span class="input-group-btn"> 
+                                                    <a class="btn btn" id="add_section">
+                                                        <i class="fa fa-plus" onclick="Section.new_section()"></i>
+                                                    </a>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="col-md-3 control-label" for="service_familia">Familia</label>
+                                        <div class="col-md-6">
+                                            <div class="input-group" style="z-index: 1;">
+                                                <select class="form-control select2"  name="service[family_id]" id="service_family_id" tabindex="-98">
+                                                </select>
+                                                <span class="input-group-btn">
+                                                    <a class="btn btn" id="add_family">
+                                                        <i class="fa fa-plus" onclick="Family.new_family()"></i>
+                                                    </a>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group"><label class="col-md-3 control-label"
+                                            for="service_Impuestos">Impuestos</label>
+                                        <div class="col-md-6">
+                                            <select class="form-control select2" name="service[tax_id]" id="service_tax_id" tabindex="-98">
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="col-md-3 control-label" for="service_Es servicio">Es servicio?</label>
+                                        <div class="col-md-6">
+                                            <input type="checkbox"  name="service[is_service]" id="service_is_service" {% if service.is_service == 1 %} value="1" checked="checked" {% endif %} value="0">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="col-md-3 control-label" for="is_available">Activo</label>
+                                        <div class="col-md-6">
+                                            <div class="bootstrap-switch">
+                                                <input class="make-switch" data-size="small" data-on-text="si" data-off-text="no" type="checkbox" name="service[is_available]" id="service_is_available" {% if service.status and service.status == 'disabled'  %} data-switch="false" {% endif %} data-switch="true">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="form-group">
+                                            <div class="portlet light bordered">
+                                                <div class="portlet-title">
+                                                    <div class="caption">
+                                                        <i class="fa fa-shopping-cart"></i>
+                                                        <span class="caption-subject sbold uppercase">
+                                                            Precios
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                                <div class="portlet-body form">
+                                                    <div class="row">
+                                                        <div class="col-md-6 cost_item">
+                                                            <div class="form-group"><label
+                                                                    class="col-md-3 control-label">Precio Costo<span
+                                                                        class="required">*</span></label>
+                                                                <div class="col-md-9"><input
+                                                                        class="form-control spinner money_format"
+                                                                        type="text" name="service[cost_price]"
+                                                                        id="service_cost_price"
+                                                                        value="{{service.cost_price}}"></div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-6 cost_item">
+                                                            <div class="form-group"><label
+                                                                    class="col-md-3 control-label">Precio con
+                                                                    impuesto<span class="required">*</span></label>
+                                                                <div class="col-md-9"><input
+                                                                        class="form-control spinner money_format"
+                                                                        type="text" name="service[price_tax]"
+                                                                        id="service_price_tax"
+                                                                        value="{{service.price_tax}}"></div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-6 cost_item">
+                                                            <div class="form-group"><label
+                                                                    class="col-md-3 control-label">ICO:</span></label>
+                                                                <div class="col-md-9"><input
+                                                                        class="form-control spinner money_format"
+                                                                        type="text" name="service[tax_ico]"
+                                                                        id="service_tax_ico"
+                                                                        value="{{service.tax_ico}}"></div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-6 cost_item">
+                                                            <div class="form-group"><label
+                                                                    class="col-md-3 control-label">IBUA:</span></label>
+                                                                <div class="col-md-9"><input
+                                                                        class="form-control spinner money_format"
+                                                                        type="text" name="service[tax_ibua]"
+                                                                        id="service_tax_ibua"
+                                                                        value="{{service.tax_ibua}}"></div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-6 cost_item">
+                                                            <div class="form-group"><label
+                                                                    class="col-md-3 control-label">ICUI:</span></label>
+                                                                <div class="col-md-5"><input
+                                                                        class="form-control spinner money_format"
+                                                                        type="text" name="service[tax_icui]"
+                                                                        id="service_tax_icui"
+                                                                        value="{{service.tax_icui}}"></div>
+                                                            </div>
+                                                        </div>
+                                                        <br>
+                                                        <div class="col-md-6 cost_item">
+                                                            <div class="form-group">
+                                                                <label class="col-md-3 control-label">Promedio ponderado</label>
+                                                                <div class="col-md-9">
+                                                                    <input class="form-control spinner money_format" type="text" name="service[average_price]" id="service_average_price" value="{{service.average_price}}" data-status="{{average_price_status}}" readonly>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <br>
+                                                        <table class="table table-hover table-light">
+                                                            <thead>
+                                                                <tr>
+                                                                    <th>Nom. Tarifa</th>
+                                                                    <th>Margen %</th>
+                                                                    <th>Precio Venta</th>
+                                                                    <th>Precio Venta con Imp</th>
+                                                                    <th>Pred.</th>
+                                                                    <th></th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody id="list_price_body">
+
+                                                                <tr class="list_price tr_clone hidden">
+                                                                    <td >
+                                                                        <select name="list_prices[id]" class="select_list_price_id "style="min-width: 120px;" {% if forloop.counter == 1 %} disabled {% endif %}>
+                                                                            {% for price_ in listPrices %}
+                                                                            <option value="{{price_.id}}" data-margin="{{price_.margin}}">{{price_.name}}</option>
+                                                                            {% endfor %}
+                                                                        </select>
+                                                                    </td>
+                                                                    <td>
+                                                                        <input class="input_margin" type="hidden" name="list_prices[margin]" >
+                                                                        <div class="margin">
+                                                                        </div>
+                                                                    </td>
+                                                                    <td>
+                                                                        <input class="sold_price form-control spinner" name="list_prices[price]" type="text">
+                                                                    </td>
+                                                                    <td>
+                                                                        <input class="sold_price_tax form-control spinner" id="sold_price_tax" name="list_prices[price_tax]" type="text" ></td>
+                                                                    <td>
+                                                                        <input class="predeterminated_check" name="list_prices[default]" type="checkbox">
+                                                                    </td>
+                                                                    <td>
+                                                                        <button class="delete_row_btn btn btn-xs btn-circle red btn-outline" onclick="Service.delete_list_price_value(this)" type="button">
+                                                                            <i class="fa fa-minus"></i>
+                                                                        </button>
+                                                                    </td>
+                                                                </tr>
+                                                            <tfoot>
+                                                                <th colspan="5"></th>
+                                                                <th>
+                                                                    <button class="btn btn-xs btn-circle blue btn-outline" onclick="Service.add_list_price_value()" type="button">
+                                                                        <i class="fa fa-plus"></i>
+                                                                    </button>
+                                                                </th>
+                                                            </tfoot>
+                                                        </table>
+                                                        <div class="portlet-title" style="margin-left: 15px">
+                                                            <div class="caption">
+                                                                <i class="fa fa-shopping-cart"></i>
+                                                                <span class="caption-subject sbold uppercase">
+                                                                   Cuentas Contables 
+                                                                </span>
+                                                            </div>
+                                                        </div>
+                                                        <br>
+                                                        <div class="col-md-6">
+                                                            <div class="form-group" style="z-index: 3;">
+                                                                <select class="form-control select2 select-pred-accounts-group" name="service[pred_accounts_group_id]" id="service_pred_acounts_group_id" tabindex="0">
+                                                                    <option value="0">Seleccione grupo de cuentas</option>
+                                                                </select>
+                                                            </div>
+                                                        </div>
+                                                        <table class="table table-hover table-light" id="pred_accounts_table">
+                                                            <thead>
+                                                                <tr>
+                                                                    <th>Movimiento</th>
+                                                                    <th>Subcuenta</th>
+                                                                    <th>Cuenta auxiliar</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <h4>Imagen/Documentos</h4>
+                                <div class="m-heading-1 border-red m-bordered clearfix">
+                                    <div class="form-group">
+                                        <div class="col-md-6">
+                                            <div class="input-group"><input multiple="multiple" type="file"
+                                                    name="service[file_services][]" id="service_file_services"></div>
+                                        </div>
+                                    </div>
+                                </div>                                
+                            </div>
+                            <div class="col-md-4">
+                                <h4>Compartir</h4>
+                                <div class="m-heading-1 border-red m-bordered"><a
+                                        class="socicon-btn socicon-btn-circle socicon-solid bg-blue bg-hover-grey-salsa font-white bg-hover-white socicon-twitter tooltips"
+                                        data-original-title="Twitter" href="#"></a><a
+                                        class="socicon-btn socicon-btn-circle socicon-solid bg-blue bg-hover-grey-salsa font-white bg-hover-white socicon-facebook tooltips"
+                                        data-original-title="Facebook" href="#"></a></div>
+                            </div>
+                            <div class="col-md-4 pull-right"><input type="submit" name="commit" value="Guardar" class="btn btn-primary" data-style="zoom-in" data-disable-with="Guardar" {% if editable == False %} disabled="disabled" {% endif %}>&nbsp;<a
+                                    class="btn red" href="/services">Atrás</a></div>
+                        </div>
+                    </div>
+                </form>
+                <div aria-hidden="true" class="modal" id="modal_unit" role="basic" tabindex="-1">
+                    <div class="modal-dialog modal-lg">
+                        <div class="modal-content">
+                            <div class="modal-header"><button aria-hidden="true" class="close" data-dismiss="modal"
+                                    type="button"></button>
+                                <h4 class="modal-title">Nueva unidad</h4>
+                            </div>
+                            <div class="modal-body">
+                                <form class="form-horizontal" id="form_unit" enctype="multipart/form-data">
+                                    {% csrf_token %}
+                                    <div class="form-group"><label class="control-label col-md-3">Nombre<span
+                                                class="required">*</span></label>
+                                        <div class="col-md-6"><input class="form-control spinner" id="name" name="name"
+                                                placeholder="Nombre de la unidad" type="text"></div>
+                                    </div>
+                                    <div class="form-group"><label class="control-label col-md-3">Descripción</label>
+                                        <div class="col-md-6"><textarea class="form-control spinner" id="description"
+                                                name="description" placeholder="Descripción de la unidad"
+                                                rows="7"></textarea></div>
+                                    </div>
+                                </form>
+                            </div>
+                            <div class="modal-footer"><button class="btn dark btn-outline" data-dismiss="modal"
+                                    type="button"> Cerrar</button><button class="btn blue ladda-button"
+                                    data-style="zoom-in" onclick="Unit.create_unit()" type="submit"><span
+                                        class="ladda-label">Guardar</span></button></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div aria-hidden="true" class="modal" id="modal_section" role="basic" tabindex="-1">
+                    <div class="modal-dialog modal-lg">
+                        <div class="modal-content">
+                            <div class="modal-header"><button aria-hidden="true" class="close" data-dismiss="modal"
+                                    type="button"></button>
+                                <h4 class="modal-title">Nueva sección</h4>
+                            </div>
+                            <div class="modal-body">
+                                <form class="form-horizontal" id="form_section" novalidate="novalidate">
+                                    {% csrf_token %}
+                                    <div class="form-group"><label class="control-label col-md-3">Nombre<span
+                                                class="required">*</span></label>
+                                        <div class="col-md-6"><input class="form-control spinner" id="name_section"
+                                                name="name" placeholder="Nombre de la sección" type="text"></div>
+                                    </div>
+                                    <div class="form-group"><label class="control-label col-md-3">Descripción</label>
+                                        <div class="col-md-6"><textarea class="form-control spinner"
+                                                id="description_section" name="description"
+                                                placeholder="Descripción de la sección" rows="7"></textarea></div>
+                                    </div>
+                                </form>
+                            </div>
+                            <div class="modal-footer"><button class="btn dark btn-outline" data-dismiss="modal"
+                                    type="button"> Cerrar</button><button class="btn blue ladda-button"
+                                    data-style="zoom-in" onclick="Section.create_section()" type="submit"><span
+                                        class="ladda-label">Guardar</span></button></div>
+                        </div>
+                    </div>
+                </div>
+                <div aria-hidden="true" class="modal" id="modal_family" role="basic" tabindex="-1">
+                    <div class="modal-dialog modal-lg">
+                        <div class="modal-content">
+                            <div class="modal-header"><button aria-hidden="true" class="close" data-dismiss="modal"
+                                    type="button"></button>
+                                <h4 class="modal-title">Nueva familia</h4>
+                            </div>
+                            <div class="modal-body">
+                                <form class="form-horizontal" id="form_family" novalidate="novalidate">
+                                    {% csrf_token %}
+                                    <div class="form-group"><label class="control-label col-md-3">Nombre<span
+                                                class="required">*</span></label>
+                                        <div class="col-md-6"><input class="form-control spinner" id="name_family_modal"
+                                                name="name" placeholder="Nombre de la familia" type="text"></div>
+                                    </div>
+                                    <div class="form-group"><label class="control-label col-md-3">Asignar sección<span
+                                                class="required">*</span></label>
+                                        <div class="col-md-6">
+                                            <select class="form-control select2" name="section[family_id_modal]" id="section_family_id_modal" tabindex="-98">
+                                                {% for section in sections %}
+                                                <option value="{{section.id}}" {% if section.id == service.section_id %} selected {% endif %}>{{section.name}}</option>
+                                                {% endfor %}
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group"><label class="control-label col-md-3">Descripción</label>
+                                        <div class="col-md-6"><textarea class="form-control spinner"
+                                                id="description_family_modal" name="description"
+                                                placeholder="Descripción de la familia" rows="7"></textarea></div>
+                                    </div>
+                                </form>
+                            </div>
+                            <div class="modal-footer"><button class="btn dark btn-outline" data-dismiss="modal"
+                                    type="button"> Cerrar</button>
+                                    <button class="btn blue ladda-button "
+                                    data-style="zoom-in" onclick="Family.create_family()" type="submit" ><span class="ladda-label">Guardar</span></button></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        $('.select2').select2({
+            width: 'resolve'
+        });
+        Unit.init();
+        Family.init();
+        Service.init();
+        Section.init();
+    });
+</script>
+
+
+{% endblock %}

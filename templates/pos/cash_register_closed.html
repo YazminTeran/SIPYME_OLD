@@ -1,0 +1,46 @@
+{% extends 'layouts/pos.html' %}
+{% block content %}
+
+{% include 'pos_components/status_data.html' %}
+
+<div class="col-md-12" style="padding-left: 60px;">
+    <div class="row">
+        {% csrf_token %}
+        <div class="portlet light">
+            <div class="col-md-12 portlet-title tabbable-line">
+                <div class="caption font-dark">
+                    <i class="fa fa-cog font-dark"></i>
+                    <span class="caption-subject bold uppercase">Cierres de Caja</span>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <table id="cash_register_closed_data" class="table table-striped table-bordered table-hover">
+                    <thead>
+                        <tr>
+                        <th>Cod. Registradora</th>
+                        <th>Registradora</th>
+                        <th>Fecha Apertura</th>
+                        <th>Fecha Cierre</th>
+                        <th>Monto Inicial</th>
+                        <th>Monto Final</th>
+                        <th>Cajero</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+	$(document).ready(function () {
+		//$('#cash_register_data').DataTable();
+    CashRegisterClosed.index();
+	});
+</script>
+
+{% endblock %}

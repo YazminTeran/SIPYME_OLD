@@ -1,0 +1,62 @@
+{% extends 'layouts/application.html' %}
+{% block content %}
+
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li><a href="/"> Inicio</a><i class="fa fa-circle"></i></li>
+        <li><span>Configuración Básica</span></li>
+    </ul>
+</div>
+<br>
+<div class="row">
+    <div class="col-md-12">
+        <div class="portlet light bordered">
+            <div class="portlet-title">
+                <div class="caption font-dark"><i class="fa fa-cog font-dark"></i><span
+                        class="caption-subject bold uppercase">Configuración Básica</span></div>
+            </div>
+            <div class="portlet-body">
+                <div class="row">
+                    <div class="col-md-9">
+                        <div class="portlet-body form"><a class="btn red" href="/configs/consecutives/new"><i aria-hidden="true"
+                                    class="fa fa-plus"></i></a>
+                            <table class="table table-striped table-bordered table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Tipo movimiento</th>
+                                        <th>Número actual</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for consec in consecs %}
+                                        <tr>
+                                            <td>{{consec.name}}</td>
+                                            <td>{{consec.current_number}}</td>
+                                            <td>
+                                                <a class="btn btn-xs btn-circle btn-primary" href="/configs/consecutives/{{consec.id}}/edit"><i class="fa fa-pencil"> </i></a>
+                                                <!--a class="btn btn-xs btn-circle btn-danger" data-confirm="Are you sure?" rel="nofollow" data-method="delete" href="/configs/consecutives/{{consec.id}}/delete"><i class="fa fa-close"> </i></a-->
+                                            </td> 
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <ul class="nav pull-right">
+                            <li style="padding-left: 10px;"><a href="/configs/general">General</a></li>
+                            <li style="padding-left: 10px;"><a href="/configs/resolutions">Resoluciones</a></li>
+                            <li style="padding-left: 10px;"><a href="/configs/consecutives">Consecutivos</a></li>
+                            <span>Cuentas</span>
+                            <li style="padding-left: 10px;"><a href="/configs/accounts/banks">Bancos</a></li>
+                            <li style="padding-left: 10px;"><a href="/configs/accounts/boxes">Cajas</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

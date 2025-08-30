@@ -1,0 +1,48 @@
+{% extends 'layouts/application.html' %}
+{% block content %}
+
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li><a href="/"> Inicio</a><i class="fa fa-circle"></i><a href="/"> Parametrizacion</a><i
+                class="fa fa-circle"></i></li>
+        <li><span>Bodega</span></li>
+    </ul>
+</div>
+<br>
+<div class="row">
+    <div class="col-md-12">
+        <div class="portlet light bordered">
+            <div class="portlet-title">
+                <div class="caption font-dark"><i class="fa fa-cog font-dark"></i><span
+                        class="caption-subject bold uppercase">Bodega</span></div>
+            </div>
+            <div class="portlet-body">
+                <form class="new_warehouse" id="new_warehouse" {% if warehouse.id %} action="/parameters/warehouses/{{warehouse.id}}/edit" {% endif %}  action="/parameters/warehouses/new" accept-charset="UTF-8" method="post"><input
+                        name="utf8" type="hidden" value="✓">
+                    {% csrf_token %}
+                    <div class="form-horizontal">
+                        <div class="form-body">
+                            <div class="form-group"><label class="col-md-3 control-label" for="warehouse_Nombre">Nombre
+                                    <span class="required">*</span></label>
+                                <div class="col-md-6"><input class="form-control" type="text"
+                                        placeholder="Ingrese nombre de la bodega" name="warehouse[name]" id="warehouse_name" value="{{warehouse.name}}">
+                                </div>
+                            </div>
+                            <div class="form-group text optional warehouse_description"><label
+                                    class="col-md-3 control-label text optional"
+                                    for="warehouse_description">Descripción</label>
+                                <div class="col-md-6"><textarea class="form-control text optional"
+                                        name="warehouse[description]" id="warehouse_description">{{warehouse.desc}}</textarea></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-actions"><input type="submit" name="commit" value="Guardar" class="btn btn-primary"
+                            data-style="zoom-in" data-disable-with="Guardar">&nbsp;<a class="btn red"
+                            href="/parameters/warehouses">Atrás</a></div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

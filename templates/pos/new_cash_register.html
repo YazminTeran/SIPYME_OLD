@@ -1,0 +1,104 @@
+{% extends 'layouts/pos.html' %}
+{% block content %}
+
+{% include 'pos_components/status_data.html' %}
+
+<!-- include 'pos_components/menu_cash_register.html' -->
+
+<div class="row" style="margin-left:50px;">
+    <div class="col-md-12">
+        <div class="portlet light bordered">
+            <div class="portlet-title tabbable-line">
+                <div class="caption font-dark">
+                    <i class="fa fa-cog font-dark"></i>
+                    <span class="caption-subject bold uppercase">Caja Registradora</span>
+                </div>
+            </div>
+            <div class="portlet-body">
+                <form class="new_cash_register" id="new_cash_register" {% if cash_register %} action="/pos/cash_register/{{cash_register}}/edit" {% else %} action="/pos/cash_register/new" {% endif %} accept-charset="UTF-8" method="post">
+                    <input name="utf8" type="hidden" value="✓">
+                    <input name="cash_register" type="hidden" value="{{cash_register}}">
+                    {% csrf_token %}
+                    <div class="form-horizontal">
+                        <div class="form-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="col-md-3 control-label" for="cash_register_code">Código:</label>
+                                        <div class="col-md-3">
+                                            <input class="form-control" type="number" name="cash_register[code]" id="cash_register_code">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="col-md-3 control-label" for="cash_register_name">Nombre:</label>
+                                        <div class="col-md-6">
+                                            <input class="form-control" type="text" name="cash_register[name]" id="cash_register_name">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="col-md-3 control-label" for="cash_register_mac_addr">Dirección Mac:</label>
+                                        <div class="col-md-6">
+                                            <input class="form-control" type="text" name="cash_register[mac_addr]" id="cash_register_mac_addr">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="col-md-3 control-label" for="cash_register_warehouse">Bodega:</label>
+                                        <div class="col-md-6">
+                                            <select class="form-control select2" name="cash_register[warehouse]" id="cash_register_warehouse">
+                                                <option value="">Seleccione Bodega</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="col-md-3 control-label" for="cash_register_resolution_code">Numeración de Facturas:</label>
+                                        <div class="col-md-6">
+                                            <select class="form-control select2" name="cash_register[resolution_code]" id="cash_register_resolution_code">
+                                                <option value="">Seleccione Numeración</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="col-md-3 control-label" for="cash_register_cashers">Cajeros:</label>
+                                        <div class="col-md-6">
+                                            <select class="form-control select2" name="cash_register[cashers]" id="cash_register_cashers" multiple="multiple">
+                                                <option value="">Seleccione Cajero</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="col-md-3 control-label" for="is_available">Activa</label>
+                                        <div class="col-md-6">
+                                            <div class="bootstrap-switch">
+                                                <input class="make-switch" data-size="small" data-on-text="si" data-off-text="no" type="checkbox" name="cash_register[is_available]" id="cash_register_is_available" data-switch="true">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <br>
+                                    <div class="form-actions pull-right">
+                                        <input type="submit" name="commit" value="Guardar" class="btn btn-primary" data-style="zoom-in" data-disable-with="Guardar">&nbsp;
+                                        <a class="btn red" href="{% url 'pos_cash_register' %}">Atrás</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <br>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function(){
+        $('.select2').select2({theme:'default'});
+        cashRegister = $('input[name="cash_register"]').val();
+        if(cashRegister == '')
+            CashRegister.new();
+        else
+            CashRegister.edit();
+
+    });
+</script>
+
+{% endblock %}

@@ -1,0 +1,254 @@
+{% extends 'layouts/application.html' %}
+{% block content %}
+
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li><a href="/"> Inicio</a><i class="fa fa-circle"></i></li>
+        <li><a href="/providers"> Providers</a><i class="fa fa-circle"></i></li>
+        <li><a href="/providers/credit_notes"> Notas Crédito</a><i class="fa fa-circle"></i></li>
+    </ul>
+</div>
+<br>
+<div class="row">
+    <div class="col-md-12">
+        <div class="portlet light bordered">
+            <div class="portlet-title">
+                <div class="caption font-dark"><i class="fa fa-cog font-dark"></i><span
+                        class="caption-subject bold uppercase">Nota Crédito Proveedores</span></div>
+            </div>
+            <div class="portlet-body">
+                <form class="new_credit_note" id="new_credit_note" {% if note %}action="/providers/credit_notes/{{note.id}}/update" {% else %} action="new" {% endif %} accept-charset="UTF-8" method="post">
+                    <input name="utf8" type="hidden" value="✓">
+                    {% csrf_token %}
+                    <div class="form-horizontal">
+                        <div class="form-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="col-md-3 control-label" for="note_code">Nota Crédito</label>
+                                        <div class="col-md-9">
+                                            <div class="col-md-6">
+                                                <input class="form-control" type="text" placeholder="Ingrese Prefijo" name="note[prefix]" id="note_prefix" value="{{note.prefix}}">
+                                            </div>
+                                            <div class="col-md-6">
+                                                <input class="form-control" type="text" placeholder="Ingrese código" name="note[consec]" id="note_consec" value="{{note.consec}}">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="col-md-3 control-label" for="note_third">Proveedor</label>
+                                        <end></end>
+                                        <div class="col-md-6">
+                                            <select class="form-control select_thirds select2" data-live-search="true" name="note[third]" id="note_third" tabindex="-98"> 
+                                                <option value="0">Seleccione proveedor</option>
+                                                {% for provider in providers %}
+                                                    <option value="{{provider.id}}">{{provider.name}}</option>
+                                                {% endfor %}
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="col-md-3 control-label" for="note_concept">Concepto</label>
+                                        <end></end>
+                                        <div class="col-md-6">
+                                            <select class="form-control select_concepts select2" data-live-search="true" name="note[concept]" id="note_concept" tabindex="-98">
+                                                <option value="0">Seleccione concepto</option>
+                                                {% for concept in note_concepts %}
+                                                    <option value="{{concept.id}}">{{concept.name}}</option>
+                                                {% endfor %}
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="col-md-3 control-label" for="note_observations">Observaciones</label>
+                                        <end></end>
+                                        <div class="col-md-6">
+                                            <textarea class="form-control" maxlength="225" name="note[observations]"></textarea>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="col-md-3 control-label" for="note_bill_search">Busqueda</label>
+                                        <div class="col-md-6">
+                                            <input class="form-control" type="text" placeholder="Ingrese busqueda" name="note[bill_search]" id="note_bill_search">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="col-md-3 control-label" for="note_date">Fecha</label>
+                                        <div class="col-md-4">
+                                            <div class="input-group date date_picker">
+                                                <input class="form-control" value="{{date}}" type="text" name="note[date]" id="note_date">
+                                                <span class="input-group-addon">
+                                                    <span class="fa fa-calendar"></span>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-1"></div>
+                                <div class="col-md-10">
+                                    <table class="table table-striped table-bordered table-hover" id="bills_table">
+                                        <thead>
+                                            <tr>
+                                                <th>Fecha</th>
+                                                <th>Factura No</th>
+                                                <th>Valor</th>
+                                                <th>Seleccionar</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr class="hidden" data-index='0' id='tr_clone_bill'>
+                                                <input class="form-control note_bill_id" type="hidden">
+                                                <input class="form-control note_bill_selected" type="hidden" value="false">
+                                                <td class='note_bill_date'></td>
+                                                <td class='note_bill_code'></td>
+                                                <td class='note_bill_total'></td>
+                                                <td class='note_bill_check'>
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="radio" name="flexRadioDefault" id="flexRadioDefault1">
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="hidden" id="services_module">
+                                <div class="row">
+                                    <div class="col-md-1"></div>
+                                    <div class="col-md-3">
+                                        <span>Items a devolver</span>
+                                    </div>
+                                </div>
+                                <div class="row" >
+                                    <div class="col-md-1"></div>
+                                    <div class="col-md-10">
+                                        <table class="table table-striped table-bordered table-hover" id="services_table">
+                                            <thead>
+                                                <tr>
+                                                    <th>Código</th>
+                                                    <th>Nombre</th>
+                                                    <th>Cantidad en Factura</th>
+                                                    <th>Cantidad a devolver</th>
+                                                    <th>Valor sin IVA</th>
+                                                    <th>Valor con IVA</th>
+                                                    <th>Total</th>
+                                                    <th colspan="2">Acciones</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="hidden" data-index='0' id='tr_clone_service'>
+                                                    <input class="bill_service_id form-control" type="hidden">
+                                                    <input class="bill_service_service_id form-control" type="hidden">
+                                                    <td class="bill_service_code">
+                                                        <input class="form-control" type="hidden">
+                                                        <p></p>
+                                                    </td>
+                                                    <td class="bill_service_name">
+                                                        <input class="form-control" type="hidden">
+                                                        <p></p>
+                                                    </td>
+                                                    <td class="bill_service_count_bill">
+                                                        <input class="form-control" type="hidden">
+                                                        <p></p>
+                                                    </td>
+                                                    <td class="bill_service_new_count">
+                                                        <input class="form-control" type="text" placeholder="Ingrese cantidad" name="bill_service[new_count]" id="bill_service_new_count">
+                                                    </td>
+                                                    <td class="bill_service_price">
+                                                        <input class="form-control" type="hidden">
+                                                        <p></p>
+                                                    </td>
+                                                    <td class="bill_service_tax_price">
+                                                        <input class="form-control" type="hidden">
+                                                        <p></p>
+                                                    </td>
+                                                    <td class="bill_service_total_price">
+                                                        <input class="form-control" type="hidden" name="total_tax">
+                                                        <input class="form-control" type="hidden" name="total_price">
+                                                        <p></p>
+                                                    </td>
+                                                    <td></td>
+                                                    <td></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div><br>
+                    <div class="row">
+                        <div class="col-md-7"></div>
+                        <div class="col-md-5">
+                            <div class="thumbnail text-right">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <h5 class="note_taxable_base_label">Base Gravable:</h5>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <input step="any" type="hidden" id="note_taxable_base" name='note[taxable_base]'>
+                                        <h5 class="note_taxable_base">$ 0.00</h5>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <h5 class="note_taxes_label">Impuestos:</h5>
+                                        <div class="note_taxes_titles"></div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <input step="any" type="hidden" id="note_tax_price" name='note[tax_price]'>
+                                        <div class="note_taxes_list"></div>
+                                        <h5 class="note_taxes">$ 0.00</h5>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <h5>Retenciones:</h5>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h5></h5>
+                                    </div>
+                                </div>
+                                <div class="hidden note_retentions_list"></div>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <h5 class="hidden note_retentions_label">Total Retenciones:</h5>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <input step="any" type="hidden" id="note_retentions" name='note[retention]'>
+                                        <h5 class="hidden note_retentions">$ 0.00</h5>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <h5>Valor:</h5>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <input step="any" class="hidden col-md-12" type="text" id="note_value" name='note[value]'>
+                                        <h5 class="note_value">$ 0.00</h5>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-actions text-right">
+                                <input type="submit" name="commit" value="Guardar" class="btn btn-primary" data-style="zoom-in" data-disable-with="Guardar">&nbsp;
+                                <a class="btn red" href="javascript:history.back()">Cancelar</a>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+                <script>
+                    $(document).ready(function () {
+                        $('.select2').select2({theme:'default',width:'100%'})
+                        CreditNotes.init('Provider');
+                    });
+                </script>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

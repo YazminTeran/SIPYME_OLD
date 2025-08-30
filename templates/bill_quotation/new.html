@@ -1,0 +1,499 @@
+{% extends 'layouts/application.html' %}
+{% block content %}
+
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li><a href="/"> Inicio</a><i class="fa fa-circle"></i></li>
+        <li><span>Cotización</span></li>
+    </ul>
+</div>
+<br>
+<div class="row">
+    <div class="col-md-12">
+        <div class="portlet light bordered">
+            <div class="portlet-title">
+                <div class="caption font-dark"><i class="fa fa-cog font-dark"></i><span
+                        class="caption-subject bold uppercase">Cotización</span></div>
+            </div>
+            <div class="portlet-body">
+                <form class="new_bill_quotation" id="new_bill_quotation" enctype="multipart/form-data" action="new" accept-charset="UTF-8" method="post">
+                    <input name="utf8" type="hidden" value="✓">
+                    {% csrf_token %}
+                    <input name="bill_data" type="hidden" data-bill="{{billData}}" id="bill_data">
+                    <div class="form-horizontal">
+                        <div class="form-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="col-md-2 control-label" for="bill_quotation_prefix">Prefijo <span class="required">*</span></label>
+                                        <div class="col-md-3">
+                                            <input class="form-control" type="text" readonly="readonly"  name="bill_quotation[prefix]" id="bill_quotation_prefix" value="{{bill.prefix}}">
+                                        </div>
+                                        <label class="col-md-2 control-label" for="bill_quotation_code">Cotización <span class="required">*</span></label>
+                                        <div class="col-md-2">
+                                            <input class="form-control" type="text" readonly="readonly"  name="bill_quotation[code]" id="bill_quotation_code" value="{{bill.current_number}}">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="col-md-3 control-label" for="bill_quotation_third">Cliente <span class="required">*</span></label>
+                                        <end></end>
+                                        <div class="col-md-9">
+                                            <div class="input-group">
+                                                <select class="form-control select2" data-live-search="true" name="bill_quotation[third]" id="bill_quotation_third">
+                                                    <option value="">Seleccione cliente</option>
+                                                    {% for third in thirds%}
+                                                        <option value="{{third.id}}" {% if third.id == bill.third %} selected {% endif %} data-json="{{third.json}}">{{third.number_doc}} || {{third.name}}</option>
+                                                    {% endfor %}
+                                                </select>
+                                                <span class="input-group-btn">
+                                                    <button class="btn btn-default" href="#modal_user" id="add_user" onclick="ThirdParty.new_third('Cliente')" type="button">
+                                                        <span class="fa fa-plus"></span>
+                                                    </button>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="col-md-3 control-label" for="bill_quotation_address">Dirección</label>
+                                        <div class="col-md-9">
+                                            <input class="form-control" type="text" placeholder="Ingrese dirección" name="bill_quotation[address]" id="bill_quotation_address" value="{{bill.third_address}}">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="col-md-3 control-label" for="bill_quotationl_email">Correo electrónico</label>
+                                        <div class="col-md-9">
+                                            <input class="form-control" type="text" placeholder="Ingrese email" name="bill_quotation[email]" id="bill_quotation_email" value="{{bill.third_email}}">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="col-md-3 control-label" for="bill_quotation_date_bill">Fecha <span class="required">*</span></label>
+                                        <div class="col-md-9">
+                                            <div class="input-group date date_picker">
+                                                <input class="form-control" {% if bill %} value="{{bill.date_bill}}" {% endif %} value="{{date}}" type="text" name="bill_quotation[date_bill]" id="bill_quotation_date_bill">
+                                                <span class="input-group-addon">
+                                                    <span class="fa fa-calendar"></span>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <table class="table table-responsive-sm table-striped table-bordered table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th>Artículo/Servicio</th>
+                                                <th>Impuesto</th>
+                                                <th>Desc %</th>
+                                                <th>Cant.</th>
+                                                <th>Precio S/Imp</th>
+                                                <th>Precio C/Imp</th>
+                                                <th>Total</th>
+                                                <th></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="content_services">
+                                            <tr class="hidden tr_clone" data-index="0">
+                                                <td>
+                                                    <select class="select_service form-control" data-live-search="true" name="bill_quotation[service_bill][service_id]" id="bill_quotation_service_bill_service_id">
+                                                        <option value="">Seleccione Artículo/Servicio</option>
+                                                        {% for service in services %}
+                                                            <option value="{{service.id}}" data-service="{{service.json}}" data-prices-list="{{service.prices_list_json}}">{{service.barcode}} || {{service.name}}</option>
+                                                        {% endfor %}
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <input step="any" class="hidden" type="text" name="bill_quotation[service_bill][tax_value]" id="bill_quotation_service_bill_tax_value">
+                                                    <select class="select_tax form-control" data-live-search="true" name="bill_quotation[service_bill][tax_id]" id="bill_quotation_service_bill_tax_id">
+                                                        <option value="">Seleccione Impuesto</option>
+                                                        {% for tax in taxes %}
+                                                            <option value="{{tax.id}}" data-value="{{tax.percentage}}">{{tax.name}}</option>
+                                                        {% endfor %}
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <input step="any" class="form-control" type="number" name="bill_quotation[service_bill][discount]" id="bill_quotation_service_bill_discount">
+                                                </td>
+                                                <td>
+                                                    <input step="any" class="form-control" type="number" name="bill_quotation[service_bill][count]" id="bill_quotation_service_bill_count">
+                                                </td>
+                                                <td>
+                                                    <input step="any" class="form-control" type="text" name="bill_quotation[service_bill][cost_price_to]" id="bill_quotation_service_bill_cost_price_to">
+                                                </td>
+                                                <td>
+                                                    <input step="any" class="hidden" type="text" name="bill_quotation[service_bill][cost_price]" id="bill_quotation_service_bill_cost_price">
+                                                    <input step="any" class="hidden" type="text" name="bill_quotation[service_bill][cost_price_tax]" id="bill_quotation_service_bill_cost_price_tax">
+                                                    <input step="any" class="form-control" type="text" name="bill_quotation[service_bill][cost_price_tax_to]" id="bill_quotation_service_bill_cost_price_tax_to">
+                                                </td>
+                                                <td>
+                                                    <input step="any" class="hidden" type="text" name="bill_quotation[service_bill][subtotal]" id="bill_quotation_service_bill_subtotal">
+                                                    <input step="any" class="form-control" type="text" name="bill_quotation[service_bill][total]" id="bill_quotation_service_bill_total">
+                                                </td>
+                                                <td>
+                                                    <input step="any" class="hidden" type="text" name="bill_quotation[service_bill][list_price_id]" id="bill_quotation_service_bill_list_price_id">
+                                                    <button class="btn btn-xs btn-circle red btn-outline" name="remove" type="button">
+                                                        <i class="fa fa-minus"></i>
+                                                    </button>
+                                                    <button class="btn btn-xs btn-circle blue btn-outline show_list_prices" type="button">
+                                                        <i class="fa fa-dollar"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                        <tfoot>
+                                            <tr>
+                                                <th colspan="7"></th>
+                                                <th>
+                                                    <button class="btn btn-xs btn-circle blue btn-outline" onclick="BillQuotation.add_row()" type="button">
+                                                        <i class="fa fa-plus"></i>
+                                                    </button>
+                                                </th>
+                                            </tr>
+                                        </tfoot>
+                                    </table>
+                                </div><br>
+                                <div class="col-md-6">
+                                    <h4 id="count_units">Unidades: 0</h4>
+                                    <h4 id="count_products">Artículos: 0</h4>
+                                    <hr>
+                                    <h4>Imagen/Documentos</h4><input type="file"
+                                        name="bill_quotation[file_bills_attributes][0][file_attachment]"
+                                        id="bill_quotation_file_bills_attributes_0_file_attachment">
+                                    <m-heading-1 class="border-red m-bordered clearfix" id="content_files_bills">
+                                    </m-heading-1><br><br>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="util-btn-group-margin-bottom-5">
+                                        <div class="thumbnail">
+                                            <input step="any" class="hidden" type="number" name="bill_quotation[subtotal]" id="bill_quotation_subtotal">
+                                            <input step="any" class="hidden" type="number" name="bill_quotation[discount]" id="bill_quotation_discount">
+                                            <input step="any" class="hidden" type="number" name="bill_quotation[taxable_base]" id="bill_quotation_taxable_base">
+                                            <input step="any" class="hidden" type="number" name="bill_quotation[total]" id="bill_quotation_total">
+                                            <input step="any" class="hidden" type="number" name="bill_quotation[total_pay]" id="bill_quotation_total_pay">
+                                            <div class="total_label row">
+                                                <div class="col-md-4">
+                                                    <h5>Subtotal:</h5>
+                                                </div>
+                                                <div class="col-md-5">
+                                                    <h5 class="subtotal_bill pull-right">$ 0.00</h5>
+                                                </div>
+                                            </div>
+                                            <div class="total_label row">
+                                                <div class="col-md-4">
+                                                    <h5>Descuentos:</h5>
+                                                </div>
+                                                <div class="col-md-5">
+                                                    <h5 class="discount_total pull-right">$ 0.00</h5>
+                                                </div>
+                                            </div>
+                                            <div class="total_label row">
+                                                <div class="col-md-4">
+                                                    <h5>Subtotal:</h5>
+                                                </div>
+                                                <div class="col-md-5">
+                                                    <h5 class="subtotal_with_discount pull-right">$ 0.00</h5>
+                                                </div>
+                                            </div>
+                                            <div class="total_label row">
+                                                <div class="col-md-4">
+                                                    <h5>Base gravable:</h5>
+                                                </div>
+                                                <div class="col-md-5">
+                                                    <h5 class="taxable_base pull-right">$ 0.00</h5>
+                                                </div>
+                                            </div>
+                                            <div class="total_label row">
+                                                <div class="col-md-4">
+                                                    <h5>Base exenta:</h5>
+                                                </div>
+                                                <div class="col-md-5">
+                                                    <h5 class="exempt_base pull-right">$ 0.00</h5>
+                                                </div>
+                                            </div>
+                                            <div class="total_label row">
+                                                <div class="col-md-4">
+                                                    <h5>Impuestos:</h5>
+                                                </div>
+                                                <br>
+                                            </div>
+                                            <div class="content_tax"> </div>
+                                            <div class="total_label row">
+                                                <div class="col-md-4">
+                                                    <h5>Total Impuestos:</h5>
+                                                </div>
+                                                <div class="col-md-5">
+                                                    <h5 class="total_tax pull-right">$ 0.00</h5>
+                                                </div>
+                                            </div>
+                                            <div class="total_label row">
+                                                <div class="col-md-4">
+                                                    <h5>Total:</h5>
+                                                </div>
+                                                <div class="col-md-5">
+                                                    <h5 class="total_bill pull-right">$ 0.00</h5>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-actions">
+                                        <input type="submit" name="commit" value="Guardar" class="btn btn-primary" data-style="zoom-in" data-disable-with="Guardar">&nbsp;
+                                        <a id="to_bill_sale" class="btn btn-primary hidden" href="#">Convertir en Factura</a>
+                                        <a class="btn red" href="/billing/bill_quotations">Atrás</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+                <div aria-hidden="true" class="modal " id="modal_third_party" role="basic" tabindex="-1">
+                    <div class="modal-dialog modal-lg">
+                        <div class="modal-content">
+                            <div class="modal-header"><button aria-hidden="true" class="close" data-dismiss="modal"
+                                    type="button"></button>
+                                <h4 class="modal-title" id="title_modal_third">Nuevo</h4>
+                            </div>
+                            <div class="modal-body">
+                                <form class="form-horizontal" id="form_third" novalidate="novalidate">
+                                    <div class="form-body">
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-group"><label
+                                                        class="control-label col-md-3">Nombre<span
+                                                            class="required">*</span></label>
+                                                    <div class="col-md-9"><input class="form-control spinner" id="name"
+                                                            name="name" type="text"></div>
+                                                </div>
+                                                <div class="form-group"><label
+                                                        class="control-label col-md-3">Apellido</label>
+                                                    <div class="col-md-9"><input class="form-control spinner"
+                                                            id="last_name" name="last_name" type="text"></div>
+                                                </div>
+                                                <div class="form-group"><label class="control-label col-md-3">Tipo
+                                                        Documento<span class="required">*</span></label>
+                                                    <div class="col-md-9">
+                                                        <div class="btn-group bootstrap-select form-control"><select
+                                                                class="selectpicker form-control"
+                                                                name="type_document[id]" id="type_document_id"
+                                                                tabindex="-98">
+                                                            {% for documentType in documentTypes%}
+                                                                <option value="{{documentType.id}}" tabindex="0">
+                                                                {{documentType.name}}</option>
+                                                            {% endfor %}
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group"><label class="control-label col-md-3">Número
+                                                        Documento<span class="required">*</span></label>
+                                                    <div class="col-md-9"><input class="form-control spinner"
+                                                            id="number_doc" name="number_doc" type="text"></div>
+                                                </div>
+                                                <div class="form-group"><label
+                                                        class="control-label col-md-3">Teléfono</label>
+                                                    <div class="row">
+                                                        <div class="col-md-6">
+                                                            <div class="col-md-6"><input class="form-control spinner"
+                                                                    id="phone_1" name="phone_1" placeholder="Tel 1"
+                                                                    type="text"></div>
+                                                            <div class="col-md-6"><input class="form-control spinner"
+                                                                    id="phone_2" name="phone_2" placeholder="Tel 2"
+                                                                    type="text"></div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group"><label
+                                                        class="control-label col-md-3">Celular</label>
+                                                    <div class="col-md-9"><input class="form-control spinner"
+                                                            id="cellphone" name="cellphone" type="text"></div>
+                                                </div>
+                                                <div class="form-group"><label
+                                                        class="control-label col-md-3">Dirección</label>
+                                                    <div class="col-md-9"><input class="form-control spinner"
+                                                            id="address" name="address" type="text"></div>
+                                                </div>
+                                                <div class="form-group"><label
+                                                        class="control-label col-md-3">Ciudad</label>
+                                                    <div class="col-md-9">
+                                                        <div class="btn-group bootstrap-select form-control"><select
+                                                                class="selectpicker form-control" name="city[id]"
+                                                                id="city_id" tabindex="-98"></select>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group"><label class="control-label col-md-3">Email<span
+                                                            class="required">*</span></label>
+                                                    <div class="col-md-9"><input class="form-control spinner" id="email"
+                                                            name="email" type="email"></div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group"><label class="control-label col-md-3">Razón
+                                                        social</label>
+                                                    <div class="col-md-6"><input class="form-control spinner"
+                                                            id="business_name" name="business_name" type="text"></div>
+                                                </div>
+                                                <div class="form-group"><label
+                                                        class="control-label col-md-3">Régimen</label>
+                                                    <div class="col-md-6">
+                                                        <div class="btn-group bootstrap-select form-control"><select
+                                                                class="selectpicker form-control" name="regimen[id]"
+                                                                id="regimen_id" tabindex="-98">
+                                                            {% for regimen in regimenList%}
+                                                                <option value="{{regimen.id}}" tabindex="0">
+                                                                {{regimen.name}}</option>
+                                                            {% endfor %}
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group"><label class="control-label col-md-3">Agente de
+                                                        retención</label>
+                                                    <div class="col-md-6">
+                                                        <div class="btn-group bootstrap-select form-control"><select
+                                                                class="selectpicker form-control"
+                                                                name="retention_agent[id]" id="retention_agent_id"
+                                                                tabindex="-98">
+                                                            {% for agent in retentionAgent%}
+                                                                <option value="{{agent.id}}" tabindex="0">
+                                                                {{agent.name}}</option>
+                                                            {% endfor %}
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group"><label class="control-label col-md-3">Lista de
+                                                        precios</label>
+                                                    <div class="col-md-6">
+                                                        <div class="btn-group bootstrap-select form-control"><select
+                                                                class="selectpicker form-control" name="list_price[id]"
+                                                                id="list_price_id" tabindex="-98">
+                                                            {% for price in listPrices%}
+                                                                <option value="{{price.id}}" tabindex="0">
+                                                                {{price.name}}</option>
+                                                            {% endfor %}
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group"><label class="control-label col-md-3">Formas de
+                                                        pago</label>
+                                                    <div class="col-md-6">
+                                                        <div class="btn-group bootstrap-select form-control"><select
+                                                                class="selectpicker form-control" name="pay_format[id]"
+                                                                id="pay_format_id" tabindex="-98">
+                                                            {% for format in payFormats%}
+                                                                <option value="{{format.id}}" tabindex="0">
+                                                                {{format.name}}</option>
+                                                            {% endfor %}
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group"><label class="control-label col-md-3">Cupo
+                                                        crédito</label>
+                                                    <div class="col-md-6"><input class="form-control spinner"
+                                                            id="credit_coupe" name="credit_coupe" type="text" value = "0"></div>
+                                                </div>
+                                                <div class="form-group"><label
+                                                        class="control-label col-md-3">Vendedor</label>
+                                                    <div class="col-md-6">
+                                                        <div class="btn-group bootstrap-select form-control"><select
+                                                                class="selectpicker form-control" name="seller[id]"
+                                                                id="seller_id" tabindex="-98">
+                                                            {% for seller in sellers %}
+                                                                <option value="{{seller.id}}" tabindex="0">
+                                                                    {{seller.name}}</option>
+                                                            {% endfor %}
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group"><label class="control-label col-md-3">Página
+                                                        web</label>
+                                                    <div class="col-md-6"><input class="form-control spinner"
+                                                            id="webpage" name="webpage" type="text"></div>
+                                                </div>
+                                                <div class="form-group"><label
+                                                        class="control-label col-md-3">Twitter</label>
+                                                    <div class="col-md-6"><input class="form-control spinner"
+                                                            id="twitter" name="twitter" type="text"></div>
+                                                </div>
+                                                <div class="form-group"><label
+                                                        class="control-label col-md-3">Facebook</label>
+                                                    <div class="col-md-6"><input class="form-control spinner"
+                                                            id="facebook" name="facebook" type="text"></div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-12">
+                                                <div class="form-group"><label
+                                                        class="control-label col-md-3">Observaciones</label>
+                                                    <div class="col-md-6"><textarea class="form-control spinner"
+                                                            id="observation" name="observation" rows="7"
+                                                            type="text"></textarea></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                            <div class="modal-footer"><button class="btn red" data-dismiss="modal" type="button">
+                                    Cerrar</button><button class="btn btn-primary ladda-button" data-style="zoom-in" onclick="ThirdParty.create_third()" type="submit"><span
+                                        class="ladda-label">Guardar</span></button></div>
+                        </div>
+                    </div>
+                </div>
+                <div aria-hidden="true" aria-labelledby="choose_price" class="modal" id="choose_price"
+                    role="dialog" tabindex="-1">
+                    <div class="modal-dialog" role="document">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title">Precios</h5><button aria-label="Close" class="close"
+                                    data-dismiss="modal" type="button"><span aria-hidden="true">×</span></button>
+                            </div>
+                            <div class="modal-body">
+                                <table class="table table-sm">
+                                    <thead>
+                                        <tr>
+                                            <th>Nom. Tarifa</th>
+                                            <th>Precio Venta</th>
+                                            <th>Precio Venta con Imp</th>
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="body_prices">
+                                        {% for price in list_price%}
+                                            <tr data-id="{{price.id}}" id="row_list_price_{{forloop.counter}}">
+                                                <td>{{price.name}}</td>
+                                                <td id="list_price_{{price.id}}"></td>
+                                                <td id="list_price_tax_{{price.id}}"></td>
+                                                <td id="list_price_check_{{price.id}}">
+                                                    <input data-index="{{forloop.counter}}" data-price="{{price.json}}" class="change_list_price" type="radio" id="{{price.id}}" name="{{price.id}}" ></td>
+                                            </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="modal-footer">
+                                <button class="btn btn-secondary" data-dismiss="modal" type="button" onclick="BillQuotation.hide_list_prices_modal()">Cerrar</button></div>
+                        </div>
+                    </div>
+                </div>
+                <script>
+                    $(document).ready(function () {
+                        $('.select2').select2({width: '100%'});
+                        ThirdParty.init('Client');
+                        BillQuotation.init();
+
+                        if($('#bill_data').attr('data-bill') != '')
+                            BillQuotation.init_bill($('#bill_data').attr('data-bill'));
+                    });
+                </script>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

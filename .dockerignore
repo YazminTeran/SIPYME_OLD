@@ -1,0 +1,10 @@
+# flyctl launch added from .gitignore
+# Django #
+**/*.log
+**/*.pot
+**/*.pyc
+**/__pycache__
+**/db.sqlite3
+**/media
+**/.envs
+**/migrations

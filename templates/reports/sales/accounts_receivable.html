@@ -1,0 +1,399 @@
+{% extends 'layouts/application.html' %}
+{% block content %}
+
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li><a href="/"> Inicio</a><i class="fa fa-circle"></i><a href="/Reports">Informes</a><i
+                class="fa fa-circle"></i></li>
+        <li><span>{{reportName}}</span></li>
+    </ul>
+</div><br>
+<div class="row">
+    <div class="col-md-12">
+        <div class="portlet light bordered">
+            <div class="portlet-title">
+                <div class="caption font-dark">
+                    <i class="fa fa-cog font-dark"></i>
+                    <span class="caption-subject bold uppercase">{{reportName}}</span>
+                </div>
+                <div class="actions">
+                    <div class="btn-group">
+                        <a class="btn red btn-outline btn-circle" data-toggle="dropdown" href="javascript:;">
+                            <i class="fa fa-share"></i>
+                            <span class="hidden-xs">Acciones</span>
+                            <i class="fa fa-angle-down"></i>
+                        </a>
+                        <ul class="dropdown-menu pull-right">
+                            <li>
+                                <a class="tool-action" data-action="2" href="/reports/report/export?type=3&format=pdf&{{addedFilters}}">
+                                    <i class="fa fa-file"></i>
+                                    PDF
+                                </a>
+                            </li>
+                            <li>
+                                <a class="tool-action" data-action="3" href="/reports/report/export?type=3&format=excel&{{addedFilters}}">
+                                    <i class="fa fa-file-excel-o"></i>
+                                    Excel
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="portlet-body">
+              <div class="row">
+                <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12">
+                  <a class="dashboard-stat blue-soft" href="#">
+                    <div class="visual">
+                      <i class="fa fa-comments"></i>
+                    </div>
+                    <div class="details">
+                      <div class="number">
+                        <!--- Controlador de Cifras de Feedbacks --->
+                        <span data-counter="counterup" data-value="1349">1349</span>
+                      </div> <div class="desc"> New Feedbacks </div> </div>
+                  </a>
+                </div>
+                <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12">
+                  <a class="dashboard-stat purple-soft" href="#">
+                    <div class="visual">
+                      <i class="fa fa-comments"></i>
+                    </div>
+                    <div class="details">
+                      <div class="number">
+                        <!--- Controlador de Cifras de Feedbacks --->
+                        <span data-counter="counterup" data-value="1349">1349</span>
+                      </div> <div class="desc"> New Feedbacks </div> </div>
+                  </a>
+                </div>
+                <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12">
+                  <a class="dashboard-stat blue-hoki" href="#">
+                    <div class="visual">
+                      <i class="fa fa-comments"></i>
+                    </div>
+                    <div class="details">
+                      <div class="number">
+                        <!--- Controlador de Cifras de Feedbacks --->
+                        <span data-counter="counterup" data-value="1349">1349</span>
+                      </div> <div class="desc"> New Feedbacks </div> </div>
+                  </a>
+                </div>
+                <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12">
+                  <a class="dashboard-stat green-soft" href="#">
+                    <div class="visual">
+                      <i class="fa fa-comments"></i>
+                    </div>
+                    <div class="details">
+                      <div class="number">
+                        <!--- Controlador de Cifras de Feedbacks --->
+                        <span data-counter="counterup" data-value="1349">1349</span>
+                      </div> <div class="desc"> New Feedbacks </div> </div>
+                  </a>
+                </div>
+              </div>
+              <br>
+              <div class="row">
+                <div class="col-md-12">
+                  <ul class="nav nav-tabs" id="nav_tabs">
+                    <li class="active" for="general_module">
+                        <a href="#" onClick="changeTab(0)">General</a>
+                    </li>
+                    <li for="client_module">
+                        <a href="#" onClick="changeTab(1)">Cliente</a>
+                    </li>
+                    <li for="seller_module">
+                        <a href="#" onClick="changeTab(2)">Vendedor</a>
+                    </li>
+                  </ul>
+                </div>
+                <div class="col-md-12" id="general_module">
+                  <table id="general_table" class="table table-striped table-bordered table-hover text-center">
+                    <thead class="text-center">
+                      <tr>
+                        <th class="text-center uppercase" style="min-width:100px;">Fecha</th>
+                        <th class="text-center uppercase" style="min-width:100px;">Fecha Vencimiento</th>
+                        <th class="text-center uppercase">Dias vencidos</th>
+                        <th class="text-center uppercase">Tipo de Documento</th>
+                        <th class="text-center uppercase">Número Documento</th>
+                        <th class="text-center uppercase">Cliente</th>
+                        <th class="text-center uppercase">Vendedor</th>
+                        <th class="text-center uppercase" style="min-width:140px;">Total</th>
+                        <th class="text-center uppercase" style="min-width:140px;">Ingreso</th>
+                        <th class="text-center uppercase" style="min-width:140px;">Saldo</th>
+                        <th class="text-center uppercase">Acciones</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                    <tfoot>
+                    </tfoot>
+                  </table>
+                </div>
+                <div class="col-md-12 hidden" id="client_module">
+                  <table id="client_table" class="table table-striped table-bordered table-hover text-center">
+                    <thead class="text-center">
+                      <tr>
+                        <th class="text-center uppercase" style="min-width:100px;">Fecha</th>
+                        <th class="text-center uppercase" style="min-width:100px;">Fecha Vencimiento</th>
+                        <th class="text-center uppercase">Dias vencidos</th>
+                        <th class="text-center uppercase">Tipo de Documento</th>
+                        <th class="text-center uppercase">Número Documento</th>
+                        <th class="text-center uppercase">Cliente</th>
+                        <th class="text-center uppercase">Vendedor</th>
+                        <th class="text-center uppercase" style="min-width:140px;">Total</th>
+                        <th class="text-center uppercase" style="min-width:140px;">Ingreso</th>
+                        <th class="text-center uppercase" style="min-width:140px;">Saldo</th>
+                        <th class="text-center uppercase">Acciones</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                    <tfoot>
+                    </tfoot>
+                  </table>
+                </div>
+                <div class="col-md-12 hidden" id="seller_module">
+                  <table id="seller_table" class="table table-striped table-bordered table-hover text-center">
+                    <thead class="text-center">
+                      <tr>
+                        <th class="text-center uppercase" style="min-width:100px;">Fecha</th>
+                        <th class="text-center uppercase" style="min-width:100px;">Fecha Vencimiento</th>
+                        <th class="text-center uppercase">Dias vencidos</th>
+                        <th class="text-center uppercase">Tipo de Documento</th>
+                        <th class="text-center uppercase">Número Documento</th>
+                        <th class="text-center uppercase">Cliente</th>
+                        <th class="text-center uppercase">Vendedor</th>
+                        <th class="text-center uppercase" style="min-width:140px;">Total</th>
+                        <th class="text-center uppercase" style="min-width:140px;">Ingreso</th>
+                        <th class="text-center uppercase" style="min-width:140px;">Saldo</th>
+                        <th class="text-center uppercase">Acciones</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                    <tfoot>
+                    </tfoot>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <script> 
+                $(document).ready(function () {
+                  $('.select2').select2({
+                      width: 'resolve'
+                  });
+
+                  $(document).on('click', '.panel', function(){
+                    var id = $(this).data('id');
+                    var contentPanels = $(`[name="content_panel_${id}"]`);
+                    var clientNameTd = $(this).find('.name')
+
+                    contentPanels.each(function(index, item){
+                      if(item.classList.contains('hidden')){
+                        item.classList.remove('hidden');
+                        clientNameTd.find('i').removeClass('fa-angle-down')
+                        clientNameTd.find('i').addClass('fa-angle-up')
+                      }else {
+                        item.classList.add('hidden');
+                        clientNameTd.find('i').removeClass('fa-angle-up')
+                        clientNameTd.find('i').addClass('fa-angle-down')
+                      };
+                    });
+                  });
+
+                  get_general_data();
+                });
+                var get_general_data = function(){
+                  $.ajax({
+                    method: 'GET',
+                    url: '/reports/sales/accounts_receivable?type=0'
+                  }).done(function(res){
+                    console.log(res);
+                    var data = res.data;
+                    var dataTotals = res.data_totals;
+                    var tbody = $('#general_table tbody');
+                    var tfoot = $('#general_table tfoot');
+                    var html = '';
+
+                    tbody.html(html);
+                    tfoot.html('');
+
+                    tfoot.html(
+                    ` <tr>
+                        <td colspan="6"></td>
+                        <td class="uppercase">Totales</td>
+                        <td class="text-right">$ ${dataTotals.total_amount}</td>
+                        <td class="text-right">$ ${dataTotals.amount_paid}</td>
+                        <td class="text-right">$ ${dataTotals.balance}</td>
+                      </tr>`
+                    );
+
+                    data.forEach(function(sale, index) {
+                      var trSale = `<tr>
+                          <td>${sale.date}</td>
+                          <td>${sale.date_due}</td>
+                          <td>${sale.days}</td>
+                          <td>${sale.document_type}</td>
+                          <td>${sale.document_code}</td>
+                          <td>${sale.client_name}</td>
+                          <td>${sale.seller_name}</td>
+                          <td class="text-right">$ ${sale.total_amount}</td>
+                          <td class="text-right">$ ${sale.amount_paid}</td>
+                          <td class="text-right">$ ${sale.balance}</td>
+                          <td><a class="btn btn-circle btn-xs btn-primary" href="${sale.url}" title="Ver Factura"><i class="fa fa-eye"></i></a></td>
+                        </tr>`;
+
+                        html += trSale;
+                    });
+
+                    tbody.html(html);
+                  });
+                };
+                var get_client_data = function(){
+                  $.ajax({
+                    method: 'GET',
+                    url: '/reports/sales/accounts_receivable?type=2'
+                  }).done(function(res){
+                    console.log(res);
+                    var data = res.data;
+                    var dataTotals = res.data_totals;
+                    var tbody = $('#client_table tbody');
+                    var tfoot = $('#client_table tfoot');
+                    var html = '';
+
+                    tbody.html(html);
+                    tfoot.html('');
+
+                    tfoot.html(
+                    ` <tr>
+                        <td colspan="6"></td>
+                        <td class="uppercase">Totales</td>
+                        <td class="text-right">$ ${dataTotals.total_amount}</td>
+                        <td class="text-right">$ ${dataTotals.amount_paid}</td>
+                        <td class="text-right">$ ${dataTotals.balance}</td>
+                      </tr>`
+                    );
+
+                    data.forEach(function(element, index) {
+                      var totals = element.totals;
+                      var tr = `<tr class="panel" style="cursor: pointer;" data-id="${index+1}">
+                        <td class="text-left uppercase name" class="position:relative;" colspan="6">${element.name} <i class="fa fa-angle-down"></i></td>
+                        <td class="text-left">Totales</td>
+                        <td class="text-right">$ ${totals.total_amount}</td>
+                        <td class="text-right">$ ${totals.amount_paid}</td>
+                        <td class="text-right">$ ${totals.balance}</td>
+                        <td></td>
+                        </tr>`;
+                      
+                      html += tr;
+
+                      element.sales.forEach(function(sale, indexSale){
+                        var trSale = `<tr class="content_panel hidden" name="content_panel_${index+1}">
+                            <td>${sale.date}</td>
+                            <td>${sale.date_due}</td>
+                            <td>${sale.days}</td>
+                            <td>${sale.document_type}</td>
+                            <td>${sale.document_code}</td>
+                            <td>${sale.client_name}</td>
+                            <td>${sale.seller_name}</td>
+                            <td class="text-right">$ ${sale.total_amount}</td>
+                            <td class="text-right">$ ${sale.amount_paid}</td>
+                            <td class="text-right">$ ${sale.balance}</td>
+                            <td><a class="btn btn-circle btn-xs btn-primary" href="${sale.url}" title="Ver Factura"><i class="fa fa-eye"></i></a></td>
+                          </tr>`;
+
+                          html += trSale;
+                      });
+                    });
+
+                    tbody.html(html);
+                  });
+                };
+                var get_seller_data = function(){
+                  $.ajax({
+                    method: 'GET',
+                    url: '/reports/sales/accounts_receivable?type=1'
+                  }).done(function(res){
+                    console.log(res);
+                    var data = res.data;
+                    var dataTotals = res.data_totals;
+                    var tbody = $('#seller_table tbody');
+                    var tfoot = $('#seller_table tfoot');
+                    var html = '';
+
+                    tbody.html(html);
+                    tfoot.html('');
+
+                    tfoot.html(
+                    ` <tr>
+                        <td colspan="6"></td>
+                        <td class="uppercase">Totales</td>
+                        <td class="text-right">$ ${dataTotals.total_amount}</td>
+                        <td class="text-right">$ ${dataTotals.amount_paid}</td>
+                        <td class="text-right">$ ${dataTotals.balance}</td>
+                      </tr>`
+                    );
+
+                    data.forEach(function(element, index) {
+                      var totals = element.totals;
+                      var tr = `<tr class="panel" style="cursor: pointer;" data-id="${index+1}">
+                        <td class="text-left uppercase name" class="position:relative;" colspan="6">${element.name} <i class="fa fa-angle-down"></i></td>
+                        <td class="text-left">Totales</td>
+                        <td class="text-right">$ ${totals.total_amount}</td>
+                        <td class="text-right">$ ${totals.amount_paid}</td>
+                        <td class="text-right">$ ${totals.balance}</td>
+                        <td></td>
+                        </tr>`;
+                      
+                      html += tr;
+
+                      element.sales.forEach(function(sale, indexSale){
+                        var trSale = `<tr class="content_panel hidden" name="content_panel_${index+1}">
+                            <td>${sale.date}</td>
+                            <td>${sale.date_due}</td>
+                            <td>${sale.days}</td>
+                            <td>${sale.document_type}</td>
+                            <td>${sale.document_code}</td>
+                            <td>${sale.client_name}</td>
+                            <td>${sale.seller_name}</td>
+                            <td class="text-right">$ ${sale.total_amount}</td>
+                            <td class="text-right">$ ${sale.amount_paid}</td>
+                            <td class="text-right">$ ${sale.balance}</td>
+                            <td><a class="btn btn-circle btn-xs btn-primary" href="${sale.url}" title="Ver Factura"><i class="fa fa-eye"></i></a></td>
+                          </tr>`;
+
+                          html += trSale;
+                      });
+                    });
+
+                    tbody.html(html);
+                  });
+                };
+                var changeTab = function(tab){
+                  var tabs = $('#nav_tabs li');
+
+                  if(tab == 0) get_general_data();
+                  if(tab == 1) get_client_data();
+                  if(tab == 2) get_seller_data();
+
+                  tabs.each(function(index, element){
+                    if(index == tab){
+                      $(element).addClass('active');
+                      var module = $(element).attr('for');
+                      $(`#${module}`).removeClass('hidden');
+                    } else{
+                      $(element).removeClass('active');
+                      var module = $(element).attr('for');
+                      $(`#${module}`).addClass('hidden');
+                    }
+                  });
+                }
+            </script>
+        </div>
+    </div>
+</div>
+
+
+
+{% endblock %}

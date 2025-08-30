@@ -1,0 +1,247 @@
+{% extends 'layouts/application.html' %}
+{% block content %}
+
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li><a href="/"> Inicio</a><i class="fa fa-circle"></i></li>
+        <li><span>Facturas de venta</span></li>
+    </ul>
+</div>
+<br>
+<div class="row">
+    <div class="col-md-12">
+        <div class="portlet light bordered">
+            <div class="portlet-title tabbable-line text-center">
+                <div class="caption">
+                    <div class="btn-group"><a class="btn red btn-outline btn-circle" data-toggle="dropdown"
+                            href="javascript:;"><i class="fa fa-share"></i><span class="hidden-xs">Informes</span><i
+                                class="fa fa-angle-down"></i></a>
+                        <ul class="dropdown-menu pull-right">
+                            <li><a class="tool-action" data-action="1" href="javascript:;" onclick=""><i
+                                        class="fa fa-files-o"></i>Facturas Cliente</a></li>
+                            <li><a class="tool-action" data-action="2" href="javascript:;" onclick=""><i
+                                        class="fa fa-file"></i>Trazabilidad</a></li>
+                        </ul>
+                    </div>
+                </div>
+                    <a class="btn blue" href="/clients/incomes/new?third={{bill.third_party.id}}&bill={{bill.id}}" target="_blank"> Pagar</a>&nbsp;
+                    <a class="btn blue" href="/export_bill_sale?bill_id={{bill.id}}" target="_blank"> Imprimir</a>&nbsp;
+                    <a class="btn blue" href="/export_bill_sale?bill_id={{bill.id}}" target="_blank"> Descargar</a>&nbsp;
+                    <a class="btn blue" onclick="alert('¿A dónde se debe de enviar?')"> Enviar</a>&nbsp;
+                    <a class="btn red" href="javascript:history.back()"> Atras</a>
+                <div class="actions">
+                    <div class="btn-group"><a class="btn red btn-outline btn-circle" data-toggle="dropdown"
+                            href="javascript:;"><i class="fa fa-share"></i><span class="hidden-xs">Acciones</span><i
+                                class="fa fa-angle-down"></i></a>
+                        <ul class="dropdown-menu pull-right">
+                            <li><a class="tool-action" href="/billing/bill_sales/new"><i class="fa fa-check"></i>Nueva
+                                    Factura</a></li>
+                            <li><a class="tool-action" href="/billing/bill_sales/{{bill.id}}/edit"><i
+                                        class="fa fa-pencil"></i>Editar</a></li>
+                            <li><a class="tool-action" href="/bill_sales/new?bill_id_to_clone={{bill.id}}"><i
+                                        class="fa fa-clone"></i>Duplicar</a></li>
+                            <li><a class="tool-action" data-confirm="Seguro desea eliminar la factura actual?"
+                                    data-method="delete" href="/billing/bill_sales/{{bill.id}}/delete"><i class="fa fa-trash"></i>Borrar</a>
+                            </li>
+                            <li><a class="tool-action" data-action="2" href="javascript:;" onclick=""><i
+                                        class="fa fa-credit-card"></i>Agregar Pago</a></li>
+                            <li><a class="tool-action" data-action="2" href="javascript:;" onclick=""><i
+                                        class="fa fa-undo"></i>Realizar Devolucion</a></li>
+                            <li><a class="tool-action" data-action="2" href="javascript:;" onclick=""><i
+                                        class="fa fa-envelope"></i>Enviar Correo</a></li>
+                            <li><a class="tool-action" data-action="2" href="javascript:;" onclick=""><i
+                                        class="fa fa-file-excel-o"></i>Exportar Excel</a></li>
+                            <li><a class="tool-action" data-action="2" href="/export_bill_sale?bill_id={{bill.id}}"
+                                    target="_blank"><i class="fa fa-file-pdf-o"></i>Descargar PDF</a></li>
+                            <li><a class="tool-action" data-action="2" href="javascript:;" onclick=""><i
+                                        class="fa fa-file"></i>Impuestos</a></li>
+                            <li><a class="tool-action" data-action="2" href="javascript:;" onclick=""><i
+                                        class="fa fa-file-o"></i>Rentabilidad</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="portlet-body form">
+                <input type="hidden" value="{{bill.id}}" name="current_bill">
+                <div class="row">
+                    <div class="col-md-12 text-center">
+                        <h4>Factura #<b>{{bill.prefix.prefix}} - {{bill.code}}</b>&nbsp;<input {% if bill.code_auto == 1 %} checked {% endif %} name="show_bill_code_auto"
+                                onclick="return false;" type="checkbox"><label class="control-label">Auto</label></h4>
+                    </div>
+                    <div class="col-md-4">
+                        <form class="form-horizontal" role="form">
+                            <div class="form-group"><label class="col-md-3 control-label"><b>Cliente:</b></label>
+                                <div class="col-md-9 label-result">{{bill.third_party.trade_name}}</div>
+                            </div>
+                            <div class="form-group"><label class="col-md-3 control-label"><b>Fecha:</b></label>
+                                <div class="col-md-9 label-result">{{bill.date_bill|slugify|slice:'10'}} UTC</div>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="col-md-4">
+                        <form class="form-horizontal" role="form">
+                            <div class="form-group"><label
+                                    class="col-md-3 control-label pull-left"><b>Dirección:</b></label>
+                                <div class="col-md-9 label-result">{{bill.third_party.address}}</div>
+                            </div>
+                            <div class="form-group"><label
+                                    class="col-md-3 control-label pull-left"><b>Vencimiento:</b></label>
+                                <div class="col-md-9 label-result">{{bill.date_due|slugify|slice:'10'}}</div>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="col-md-4">
+                        <form class="form-horizontal" role="form">
+                            <div class="form-group"><label class="col-md-3 control-label"><b>Email:</b></label>
+                                <div class="col-md-9 label-result">{{bill.email}}</div>
+                            </div>
+                            <div class="form-group"><label class="col-md-3 control-label"><b>Vendedor:</b></label>
+                                <div class="col-md-9 label-result">{{bill.seller.name}} {{bill.seller.last_name}}</div>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="col-md-12 text-center">
+                        <h4>Detalle Factura</h4>
+                    </div>
+                    <table class="table table-striped table-bordered table-hover">
+                        <thead>
+                            <tr>
+                                <th class="text-center">Código de Barras</th>
+                                <th class="text-center">Articulo/Servicio</th>
+                                <th class="text-center">Descripción</th>
+                                <th class="text-center">Impuesto</th>
+                                <th class="text-center">Descuento</th>
+                                <th class="text-center">Cant.</th>
+                                <th class="text-center">Precio C/imp</th>
+                                <th class="text-center">Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for service in serviceBills %}
+                            <tr>
+                                <td class="text-center">{{service.service_id}}</td>
+                                <td class="text-center">{{service.name}}</td>
+                                <td class="text-justify">{{service.description}}</td>
+                                <td class="text-center">{{service.tax_name}}</td>
+                                <td class="text-center">{{service.discount}}</td>
+                                <td class="text-center">{{service.count}}</td>
+                                <td class="text-center">$ {{service.cost_price_tax}}</td>
+                                <td class="text-center">$ {{service.total}}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table><br>
+                    <br>
+                    <div class="col-md-12 text-center">
+                        <h4>Retenciones Aplicadas</h4>
+                    </div>
+                    <table class="table table-striped table-bordered table-hover">
+                        <thead>
+                            <tr>
+                                <th class="text-center">Tipo</th>
+                                <th class="text-center">Retención</th>
+                                <th class="text-center">Porcentaje</th>
+                                <th class="text-center">Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for retention in retentionsBill %}
+                            <tr>
+                                <td class="text-center">{{retention.type}}</td>
+                                <td class="text-center">{{retention.retention}}</td>
+                                <td class="text-justify">{{retention.percentage}}</td>
+                                <td class="text-center">$ {{retention.total}}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table><br>
+                    <br>
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="col-md-12">
+                                <div class="col-md-6">
+                                    <h4><b>Unidades:</b>{{units}}</h4><label>Observaciones (No se muestra):</label>
+                                    <div class="thumbnail">
+                                        <p>{{bill.observation}}</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <h4><b>Articulos:</b>{{serviceBills|length}}</h4><label>Mensaje que se muestra en la factura</label>
+                                    <div class="thumbnail">
+                                        <p>{{bill.message}}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div id="content_images_bill"></div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="thumbnail">
+                                <h4><b>Subtotal:</b> $ {{bill.subtotal}}</h4>
+                                <h4><b>Impuestos:</b>$ {{tax_value}}</h4>
+                                <h4><b>Descuento:</b>$ {{bill.discount}}</h4>
+                                <h3><b>Total:</b> $ {{bill.total}}</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div><br>
+                <div class="row">
+                    <div class="col-md-12 text-center">
+                        <h4>Documentos asociados (Cotización, Remisión, Pagos, Devoluciones)</h4>
+                    </div>
+                    <table class="table table-striped table-bordered table-hover">
+                        <thead>
+                            <tr>
+                                <th class="text-center">Tipo Documento</th>
+                                <th class="text-center">Nro. Doc</th>
+                                <th class="text-center">Fecha</th>
+                                <th class="text-center">Total</th>
+                                <th class="text-center">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="text-center">Factura de Venta</td>
+                                <td class="text-center">{{bill.code}}</td>
+                                <td class="text-center">{{bill.date_bill|slugify|slice:'10'}} UTC</td>
+                                <td class="text-center">$ {{bill.total}}</td>
+                                <td class="text-center"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="account_movements hidden">
+                <div class="portlet-title">
+                    <div class="caption font-dark"><i class="fa fa-cog font-dark"></i><span
+                        class="caption-subject bold uppercase">Movimiento de cuentas contables</span></div>
+                </div>
+                <br>
+                <table class="table table-striped table-bordered table-hover">
+                    <thead>
+                        <tr>
+                            <th class="text-center">Tercero</th>
+                            <th class="text-center">Código</th>
+                            <th class="text-center">Cuenta Conatble</th>
+                            <th class="text-center">Débito</th>
+                            <th class="text-center">Crédito</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                    <tfoot>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        BillSale.show();
+    });
+</script>
+
+{% endblock %}

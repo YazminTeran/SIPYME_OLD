@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Sipymes</title>
+    {# Cargamos la librería #}
+    {% load static %}
+    {% load compress %}
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-select/1.13.18/css/bootstrap-select.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'stylesheets/application.css' %}">
+    <link rel="stylesheet" href="{% static 'stylesheets/global/font-awesome/css/font-awesome.min.css'%}">
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.1/css/jquery.dataTables.min.css">
+
+    <script src="https://code.jquery.com/jquery-3.5.1.js"
+        integrity="sha256-QWo7LDvxbWT2tbbQ97B53yJnYU3WhH/C8ycbRAkjPDc=" crossorigin="anonymous"></script>
+
+
+</head>
+
+<body class="page-header-fixed page-sidebar-closed-hide-logo page-content-white">
+
+    {% include 'components/header.html' %}
+    <div class="clearfix"></div>
+    <div class="page-container">
+        {% include 'components/menu.html' %}
+        <div class="page-content-wrapper">
+            <!-- BEGIN CONTENT BODY -->
+            <div class="page-content" style="min-height:765px">
+                <!-- Flash messages se muestran aquí -->
+                <div id="notification"></div>
+                {% block content %}
+                {% endblock%}
+            </div>
+        </div>
+    </div>
+
+
+    <script src="https://code.jquery.com/jquery-3.5.1.js"
+        integrity="sha256-QWo7LDvxbWT2tbbQ97B53yJnYU3WhH/C8ycbRAkjPDc=" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"
+        integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/js/bootstrap.min.js"
+        integrity="sha384-w1Q4orYjBQndcko6MimVbzY0tgp4pWB4lZ7lr30WKz0vr/aWKhXdBNmNb5D92v7s"
+        crossorigin="anonymous"></script>
+
+    <script src="https://cdn.datatables.net/1.13.1/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-select/1.13.18/js/bootstrap-select.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/accounting.js/0.4.1/accounting.min.js"></script>
+
+    <script
+        src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datetimepicker/4.17.47/js/bootstrap-datetimepicker.min.js"></script>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.2/jquery.validate.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/accounting.js/0.1/accounting.js" integrity="sha512-1hc1qo8amzs9GZbiWKAkl2YULo48W4Xk6xjdjvjTlsiQ62Hft2NuSeNrLxTnSigNstumZzOOCYMDDcDwjrogDw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+    <script src="{% static 'javascripts/plugin/bootstrap-switch.min.js' %}"></script>
+    <script src="https://unpkg.com/dropzone@5.9.3/dist/min/dropzone.min.js"></script>
+
+    <script src="{% static 'javascripts/api/app.js' %}"></script>
+    <script src="{% static 'javascripts/api/layout.js' %}"></script>
+    <script src="{% static 'javascripts/api/Service.js' %}"></script>
+    <script src="{% static 'javascripts/api/Unit.js' %}"></script>
+    <script src="{% static 'javascripts/api/Family.js' %}"></script>
+    <script src="{% static 'javascripts/api/public_functions.js' %}"></script>
+    <script src="{% static 'javascripts/api/Section.js' %}"></script>
+    <script src="{% static 'javascripts/api/ThirdParty.js' %}"></script>
+    <script src="{% static 'javascripts/api/User.js' %}"></script>
+    <script src="{% static 'javascripts/api/BillQuotation.js'%}"></script>
+    <script src="{% static 'javascripts/api/BillSale.js'%}"></script>
+    <script src="{% static 'javascripts/api/BillInvoice.js'%}"></script>
+    <script src="{% static 'javascripts/api/ListPrice.js'%}"></script>
+    <script src="{% static 'javascripts/api/Tax.js'%}"></script>
+    <script src="{% static 'javascripts/api/CombinedTax.js'%}"></script>
+    <script src="{% static 'javascripts/api/ConfigResolution.js'%}"></script>
+    <script src="{% static 'javascripts/api/Consecutive.js'%}"></script>
+    <script src="{% static 'javascripts/api/Accounts.js'%}"></script>
+    <script src="{% static 'javascripts/api/Incomes.js'%}"></script>
+    <script src="{% static 'javascripts/api/Expenses.js'%}"></script>
+    <script src="{% static 'javascripts/api/CreditNotes.js'%}"></script>
+    <script src="{% static 'javascripts/api/Client.js'%}"></script>
+    <script src="{% static 'javascripts/api/Provider.js'%}"></script>
+    <script src="{% static 'javascripts/api/Stockadj.js'%}"></script>
+    <script src="{% static 'javascripts/api/Imports.js'%}"></script>
+    <script src="{% static 'javascripts/api/Rols.js'%}"></script>
+    <script src="{% static 'javascripts/api/SalesReferral.js'%}"></script>
+    <script src="{% static 'javascripts/api/DebitNotes.js'%}"></script>
+    <script src="{% static 'javascripts/api/DebitNotesProvider.js'%}"></script>
+    <script src="{% static 'javascripts/api/ReceivedDocument.js'%}"></script>
+    <script src="{% static 'javascripts/api/PredAccount.js'%}"></script>
+    <script src="{% static 'javascripts/api/PredAccountGroup.js'%}"></script>
+    <script src="{% static 'javascripts/api/InvoiceSuppDocuments.js'%}"></script>
+
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            App.init();
+            Layout.init();
+            $("form").keypress(function(e) {
+                if (e.which == 13) {
+                    return false;
+                }
+            });
+        });
+        $(function() {                                    
+            $('[data-switch="true"]').each(function () {                                        
+                $(this).bootstrapSwitch({ state: $(this).is(':checked') }).trigger('click');
+                console.log($(this).bootstrapSwitch('state'));
+                console.log($(this));
+            });
+        });
+    </script>
+
+
+
+
+</body>
+
+</html>

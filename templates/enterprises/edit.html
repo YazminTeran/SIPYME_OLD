@@ -1,0 +1,243 @@
+{% extends 'layouts/application.html' %}
+{% block content %}
+
+<div class="page-bar">
+	<ul class="page-breadcrumb">
+		<li><a href="/"> Inicio</a><i class="fa fa-circle"></i></li>
+		<li><span>Empresa</span></li>
+	</ul>
+</div>
+<br>
+<div class="row">
+	<div class="col-md-12">
+		<div class="portlet light bordered">
+			<div class="portlet-title">
+				<div class="caption font-dark"><i class="fa fa-cog font-dark"></i><span
+						class="caption-subject bold uppercase">Empresa</span></div>
+			</div>
+			<div class="portlet-body form">
+				<form class="form-horizontal" id="edit_enterprise_{{enterprise.id}}" action="/enterprises/edit" accept-charset="UTF-8"
+					method="post"><input name="utf8" type="hidden" value="✓"><input type="hidden" name="_method"
+						value="patch">
+					{% csrf_token %}
+					<div class="form-body">
+						<div class="row">
+							<div class="col-md-6">
+								<div class="form-group"><label class="col-md-3 control-label"
+										for="enterprise_Nombre Empresa">Nombre Empresa<span
+											class="required">*</span></label>
+									<div class="col-md-9"><input class="form-control" type="text"
+											placeholder="Ingrese nombre de la empresa" value="{{enterprise.name}}"
+											name="enterprise[name]" id="enterprise_name"></div>
+								</div>
+								<div class="form-group"><label class="col-md-3 control-label"
+										for="enterprise_Tipo Documento">Tipo Documento<span
+											class="required">*</span></label>
+									<div class="col-md-4">
+										<div class="btn-group bootstrap-select form-control">
+											<select class="selectpicker form-control" data-live-search="true"
+												name="enterprise[type_doc]" id="enterprise_type_doc" tabindex="-98">
+												{% for docType in docTypes %}
+												<option value="{{docType.id}}" {% if enterprise.type_doc == docType.id %} selected {% endif %}>{{docType.name}}</option>
+												{% endfor %}
+											</select>
+										</div>
+									</div>
+									<div class="col-md-4"><input class="form-control" type="text"
+											placeholder="número de documento" value="{{enterprise.number_doc}}"
+											name="enterprise[number_doc]" id="enterprise_number_doc"></div>
+								</div>
+								<div class="form-group"><label class="col-md-3 control-label"
+										for="enterprise_Razón social">Razón social<span
+											class="required">*</span></label>
+									<div class="col-md-9"><input class="form-control" type="text"
+											placeholder="Ingrese nombre de la razón social"
+											value="{{enterprise.business_name}}" name="enterprise[business_name]"
+											id="enterprise_business_name"></div>
+								</div>
+								<h3 class="text-center">Datos Representante legal</h3>
+								<div class="form-group"><label class="col-md-3 control-label"
+										for="enterprise_Nombre">Nombre</label>
+									<div class="col-md-4"><input class="form-control" type="text"
+											placeholder="primer nombre" value="{{enterprise.representative_first_name}}"
+											name="enterprise[representative_first_name]"
+											id="enterprise_representative_first_name"></div>
+									<div class="col-md-4"><input class="form-control" type="text"
+											placeholder="segundo nombre" value="{{enterprise.representative_second_name}}"
+											name="enterprise[representative_second_name]"
+											id="enterprise_representative_second_name"></div>
+								</div>
+								<div class="form-group"><label class="col-md-3 control-label"
+										for="enterprise_Apellidos">Apellidos</label>
+									<div class="col-md-4"><input class="form-control" type="text"
+											placeholder="primer nombre" value="{{enterprise.representative_first_surname}}"
+											name="enterprise[representative_first_surname]"
+											id="enterprise_representative_first_surname"></div>
+									<div class="col-md-4"><input class="form-control" type="text"
+											placeholder="segundo nombre" value="{{enterprise.representative_second_surname}}"
+											name="enterprise[representative_second_surname]"
+											id="enterprise_representative_second_surname"></div>
+								</div>
+								<div class="form-group"><label class="col-md-3 control-label"
+										for="enterprise_Tipo Documento">Tipo Documento<span
+											class="required">*</span></label>
+									<div class="col-md-4">
+										<div class="btn-group bootstrap-select form-control"><select class="selectpicker form-control" data-live-search="true"
+												name="enterprise[representative_type_doc]"
+												id="enterprise_representative_type_doc" tabindex="-98">
+												{% for docType in docTypes %}
+												<option value="{{docType.id}}" {% if enterprise.representative_number_doc == docType.id %} selected {% endif %}>{{docType.name}}</option>
+												{% endfor %}
+											</select>
+										</div>
+									</div>
+									<div class="col-md-4"><input class="form-control" type="text"
+											placeholder="número de documento" value="1144151411"
+											name="enterprise[representative_number_doc]"
+											id="enterprise_representative_number_doc"></div>
+								</div>
+								<h3 class="text-center">Logo Empresa</h3>
+								<div class="form-group">
+									<div class="col-md-4">
+										<div class="form-group text-center">
+											<h4><b>Documentos</b></h4>
+											<div class="dropzone dropzone-file-area dz-clickable" id="logo_document"
+												style="display:none">
+												<div class="dz-default dz-message"><span>Arrastra aquí el logo del
+														Documento</span></div>
+											</div>
+											<div id="content_logo_document"></div><a class="btn btn-primary"
+												onclick="Enterprise.logo_document()">Actualizar</a>
+										</div>
+									</div>
+									<div class="col-md-4">
+										<div class="form-group text-center">
+											<h4><b>POS</b></h4>
+											<div class="dropzone dropzone-file-area dz-clickable" id="logo_pos"
+												style="display:none">
+												<div class="dz-default dz-message"><span>Arrastra aquí el logo de
+														POS</span></div>
+											</div>
+											<div id="content_logo_pos"></div><a class="btn btn-primary"
+												onclick="Enterprise.logo_pos()">Actualizar</a>
+										</div>
+									</div>
+									<div class="col-md-4">
+										<div class="form-group text-center">
+											<h4><b>Redes</b></h4>
+											<div class="dropzone dropzone-file-area dz-clickable" id="logo_red"
+												style="display:none">
+												<div class="dz-default dz-message"><span>Arrastra aquí el logo de
+														redes</span></div>
+											</div>
+											<div id="content_logo_red_social"></div><a class="btn btn-primary"
+												onclick="Enterprise.logo_red_social()">Actualizar</a>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="col-md-6">
+								<div class="form-group"><label class="col-md-3 control-label"
+										for="enterprise_Regimen">Regimen<span class="required">*</span></label>
+									<div class="col-md-9">
+										<div class="btn-group bootstrap-select form-control">
+											<select class="selectpicker form-control" data-live-search="true"
+												name="enterprise[regiman_id]" id="enterprise_regiman_id" tabindex="-98">
+												{% for regimen in regimens %}
+												<option value="{{regimen.id}}" {% if enterprise.regiman_id == regimen.id %} selected {% endif %}>{{regimen.name}}</option>
+												{% endfor %}
+											</select>
+										</div>
+									</div>
+								</div>
+								<div class="form-group"><label class="col-md-3 control-label"
+										for="enterprise_Sector">Sector<span class="required">*</span></label>
+									<div class="col-md-9">
+										<div class="btn-group bootstrap-select form-control">
+											<select class="selectpicker form-control" data-live-search="true"
+												name="enterprise[sector]" id="enterprise_sector" tabindex="-98">
+												{% for sector in sectors %}
+												<option value="{{sector.id}}" {% if enterprise.sector == sectori.id %} selected {% endif %}>{{sector.name}}</option>
+												{% endfor %}
+											</select>
+										</div>
+									</div>
+								</div>
+								<div class="form-group"><label class="col-md-3 control-label"
+										for="enterprise_Nombre Comercial">Nombre Comercial<span
+											class="required">*</span></label>
+									<div class="col-md-9"><input class="form-control" type="text"
+											placeholder="Ingrese el Nombre Comercial " value="{{enterprise.tradename}}"
+											name="enterprise[tradename]" id="enterprise_tradename"></div>
+								</div>
+								<h3 class="text-center">Localización</h3>
+								<div class="form-group"><label class="col-md-3 control-label"
+										for="enterprise_Dirección">Dirección<span class="required">*</span></label>
+									<div class="col-md-9"><input class="form-control" type="text"
+											placeholder="Ingrese la dirección" value="{{enterprise.address_enterprise}}"
+											name="enterprise[address_enterprise]" id="enterprise_address_enterprise">
+									</div>
+								</div>
+								<div class="form-group"><label class="col-md-3 control-label"
+										for="enterprise_Ciudad">Ciudad<span class="required">*</span></label>
+									<div class="col-md-9">
+										<div class="btn-group bootstrap-select form-control">
+											<select class="selectpicker form-control" data-live-search="true"
+												name="enterprise[city_id]" id="enterprise_city_id"
+												tabindex="-98"></select>
+										</div>
+									</div>
+								</div>
+								<div class="form-group"><label class="col-md-3 control-label"
+										for="enterprise_Correo Electrónico">Correo Electrónico<span
+											class="required">*</span></label>
+									<div class="col-md-9"><input class="form-control" type="text"
+											placeholder="Ingrese la email" value="{{enterprise.email_enterprise}}"
+											name="enterprise[email_enterprise]" id="enterprise_email_enterprise"></div>
+								</div>
+								<div class="form-group"><label class="col-md-3 control-label"
+										for="enterprise_Telefono">Telefono<span class="required">*</span></label>
+									<div class="col-md-4"><input class="form-control" type="text"
+											placeholder="Telefono 1" value="{{enterprise.phone_1}}" name="enterprise[phone_1]"
+											id="enterprise_phone_1"></div>
+									<div class="col-md-4"><input class="form-control" type="text"
+											placeholder="Telefono 2" value="{{enterprise.phone_2}}" name="enterprise[phone_2]"
+											id="enterprise_phone_2"></div>
+								</div>
+								<div class="form-group"><label class="col-md-3 control-label"
+										for="enterprise_Celular">Celular<span class="required">*</span></label>
+									<div class="col-md-9"><input class="form-control" type="text" placeholder="Celular"
+											value="{{enterprise.cellphone}}" name="enterprise[cellphone]" id="enterprise_cellphone"></div>
+								</div>
+								<div class="form-group"><label class="col-md-3 control-label"
+										for="enterprise_Página Web">Página Web</label>
+									<div class="col-md-9"><input class="form-control" type="text"
+											placeholder="Pagina web" value="{{enterprise.webpage}}"
+											name="enterprise[webpage]" id="enterprise_webpage"></div>
+								</div>
+								<div class="form-group"><label class="col-md-3 control-label"
+										for="enterprise_Twitter">Twitter</label>
+									<div class="col-md-9"><input class="form-control" type="text" placeholder="Twitter"
+											value="{{enterprise.twitter}}" name="enterprise[twitter]" id="enterprise_twitter"></div>
+								</div>
+								<div class="form-group"><label class="col-md-3 control-label"
+										for="enterprise_Facebook">Facebook</label>
+									<div class="col-md-9"><input class="form-control" type="text" placeholder="Facebook"
+											value="{{enterprise.facebook}}" name="enterprise[facebook]" id="enterprise_facebook"></div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="form-actions right"><input type="submit" name="commit" value="Guardar" class="btn blue"
+							data-style="zoom-in" data-disable-with="Guardar"></div>
+				</form>
+			</div>
+		</div>
+	</div>
+</div>
+<script>$(document).ready(function () {
+		Enterprise.init();
+	});</script>
+
+
+{% endblock %}

@@ -1,0 +1,37 @@
+from django.urls import path, include
+from clients import views
+
+urlpatterns = [
+    path('',views.index, name='clients'),
+    path('get', views.getClients),
+    path('export/csv',views.exportCSV),
+    path('new',views.create),
+    path('save',views.save),
+    path('<client_id>/edit',views.edit),
+    path('<client_id>/update',views.update),
+    path('<client_id>/delete',views.delete),
+    path('new_third_ajax',views.newThird),
+    path('incomes',views.incomesIndex,name= 'incomes'),
+    path('incomes/bybill/<bill_id>',views.incomesByBill),
+    path('incomes/new',views.incomesNew),
+    path('incomes/<incomeId>/edit',views.incomeEdit),
+    path('incomes/<incomeId>/delete',views.incomeDelete),
+    path('incomes/export/csv',views.incomeExportCSV),
+    path('incomes/<incomeId>/show',views.incomeShow),
+    path('credit_notes',views.creditNotes,name= 'clientsCreditNotes'),
+    path('credit_notes/export/csv',views.creditNotesCSV),
+    path('credit_notes/new',views.newCreditNote),
+    path('credit_notes/<noteId>/show',views.showCreditNote),
+    path('credit_notes/<noteId>/event',views.eventCreditNote),
+    path('<clientId>/topaybills', views.toPayBills),
+    path('incomes/<incomeId>/incomebills', views.incomeBills),
+    path('debit_notes',views.debitNotes,name= 'clientsDebitNotes'),
+    path('debit_notes/new',views.newDebitNote),
+    path('debit_notes/<debitNoteId>/edit',views.editDebitNote),
+    path('debit_notes/<debitNoteId>/show',views.showDebitNote),
+    path('debit_notes/<debitNoteId>/delete',views.deleteDebitNote),
+    path('debit_notes/get',views.getDebitNotes),
+    path('debit_notes/<debitNoteId>/get',views.getDebitNote),
+    path('debit_notes/<debitNoteId>/event',views.eventDebitNote),
+]
+

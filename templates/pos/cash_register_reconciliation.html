@@ -1,0 +1,257 @@
+{% extends 'layouts/pos.html' %}
+{% block content %}
+
+{% include 'pos_components/status_data.html' %}
+
+<input type="hidden" value="{{params}}" id="params">
+
+<div class="col-md-12" style="padding-left: 60px;">
+    <div class="row">
+        <div class="portlet light">
+            <div class="col-md-12 portlet-title tabbable-line">
+                <div class="caption font-dark">
+                    <i class="fa fa-cog font-dark"></i>
+                    <span class="caption-subject bold uppercase">Arqueos de Caja</span>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="col-md-4">
+                    <select class="select2 select_cash_register" id="select_cash_register">
+                        <option value="0">Seleccione Caja Registradora</option>
+                    </select>
+                </div>
+                <br>
+                <br>
+                <table id="cash_register_reconciliations_table" class="table table-striped table-bordered table-hover text-center">
+                    <thead>
+                        <tr>
+                            <td>#</td>
+                            <td>Creado el</td>
+                            <td>Transacciones</td>
+                            <td>Monto</td>
+                            <td>Acciones</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="" onclick="" style="cursor: pointer">
+                            <td>1</td>
+                            <td>2023-05-23 16:15</td>
+                            <td>539</td>
+                            <td>$ 000.000.000,00</td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="col-md-6">
+                <div class="col-md-12 portlet-title tabbable-line">
+                    <h2 class="caption-subject uppercase total_amount">Monto Total: $ 000.000.000.000</h2>
+                </div>
+                <br>
+                <br>
+                <br>
+                <br>
+                <ul class="nav nav-tabs" id="nav_tabs">
+                    <li class="active" for="general_module">
+                        <a href="#">General</a>
+                    </li>
+                    <li for="sales_module">
+                        <a href="#">Ventas</a>
+                    </li>
+                    <li for="incomes_module">
+                        <a href="#">Ingresos</a>
+                    </li>
+                    <li for="cash_incomes_module">
+                        <a href="#">Ingresos (Efectivo)</a>
+                    </li>
+                    <li for="cash_outcomes_module">
+                        <a href="#">Retiros</a>
+                    </li>
+                    <li class="disabled" for="details_module">
+                        <a href="#">Detalles</a>
+                    </li>
+                </ul>
+                <div class="col-md-12 general_module">
+                    <br>
+                    <div class="col-md-6">
+                        <div class="form-group" style="display: flex;">
+                            <div class="col-md-10" style="margin-top: 8px;">
+                                <label>Fecha Apertura: </label>
+                            </div>
+                            <input class="form-control" type="text" value="" id="init_date" disabled>
+                        </div>
+                        <div class="form-group" style="display: flex;">
+                            <div class="col-md-10" style="margin-top: 8px;">
+                                <label>Caja registradora: </label>
+                            </div>
+                            <input class="form-control" type="text" value="" id="cash_register_name" disabled>
+                        </div>
+                        <div class="form-group" style="display: flex;">
+                            <div class="col-md-10" style="margin-top: 8px;">
+                                <label>Cajero: </label>
+                            </div>
+                            <input class="form-control" type="text" value="" id="casher_name" disabled>
+                        </div>
+                        <div class="form-group" style="display: flex;">
+                            <div class="col-md-10" style="margin-top: 8px;">
+                                <label>No Ventas: </label>
+                            </div>
+                            <input class="form-control" type="text" value="" id="sales_count" disabled>
+                        </div>
+                        <div class="form-group" style="display: flex;">
+                            <div class="col-md-10" style="margin-top: 8px;">
+                                <label>Lineas de Detalle: </label>
+                            </div>
+                            <input class="form-control" type="text" value="" id="line_details_count" disabled>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group" style="display: flex;">
+                            <div class="col-md-10" style="margin-top: 8px;">
+                                <label>Fecha Cierre: </label>
+                            </div>
+                            <input class="form-control" type="text" value="" id="end_date" disabled>
+                        </div>
+                        <div class="form-group" style="display: flex;">
+                            <div class="col-md-10" style="margin-top: 8px;">
+                                <label>Factura Inicial: </label>
+                            </div>
+                            <input class="form-control" type="text" value="" id="init_bill" disabled>
+                        </div>
+                        <div class="form-group" style="display: flex;">
+                            <div class="col-md-10" style="margin-top: 8px;">
+                                <label>Factura Final: </label>
+                            </div>
+                            <input class="form-control" type="text" value="" id="last_bill" disabled>
+                        </div>
+                        <div class="form-group" style="display: flex;">
+                            <div class="col-md-10" style="margin-top: 8px;">
+                                <label>No Artículos: </label>
+                            </div>
+                            <input class="form-control" type="text" value="" id="products_count" disabled>
+                        </div>
+                        <div class="form-group" style="display: flex;">
+                            <div class="col-md-10" style="margin-top: 8px;">
+                                <label>No Unidades: </label>
+                            </div>
+                            <input class="form-control" type="text" value="" id="units_count" disabled>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12 sales_module hidden">
+                    <table id="sales_data_table" class="table table-striped table-bordered table-hover" style="width:100%;">
+                        <thead>
+                            <tr>
+                                <td>Nombre</td>
+                                <td>Cantidad</td>
+                                <td>Monto</td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col-md-12 incomes_module hidden">
+                    <table id="incomes_data_table" class="table table-striped table-bordered table-hover" style="width:100%;">
+                        <thead>
+                            <tr>
+                                <td>No. Factura</td>
+                                <td>Fecha</td>
+                                <td>Descripción</td>
+                                <td>Valor</td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>FV 1</td>
+                                <td>0000-00-00 00:00</td>
+                                <td>Efectivo</td>
+                                <td>$ 57.006,08</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col-md-12 cash_incomes_module hidden">
+                    <table id="cash_incomes_data_table" class="table table-striped table-bordered table-hover" style="width:100%;">
+                        <thead>
+                            <tr>
+                                <td>Origen</td>
+                                <td>Fecha</td>
+                                <td>Descripción</td>
+                                <td>Valor</td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>FV 1</td>
+                                <td>0000-00-00 00:00</td>
+                                <td>Efectivo</td>
+                                <td>$ 57.006,08</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col-md-12 cash_outcomes_module hidden">
+                    <table id="cash_outcomes_data_table" class="table table-striped table-bordered table-hover" style="width:100%;">
+                        <thead>
+                            <tr>
+                                <td>Destino</td>
+                                <td>Fecha</td>
+                                <td>Descripción</td>
+                                <td>Valor</td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>FV 1</td>
+                                <td>0000-00-00 00:00</td>
+                                <td>Efectivo</td>
+                                <td>$ 57.006,08</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col-md-12 details_module hidden">
+                    <table id="details_table" class="table table-striped table-bordered table-hover">
+                        <thead>
+                            <tr>
+                                <td>Descripción</td>
+                                <td>Monto</td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Transferencia Bancaria</td>
+                                <td>$ 57.006,08</td>
+                            </tr>
+                            <tr>
+                                <td>Transferencia de Débito</td>
+                                <td>$ 5.160,08</td>
+                            </tr>
+                            <tr>
+                                <td>Efectivo</td>
+                                <td>$ 112.614,08</td>
+                            </tr>
+                            <tr>
+                                <td>Cheque</td>
+                                <td>$ 30.728,08</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+	$(document).ready(function () {
+      $('.select2').select2({
+          theme: 'default',
+          width: '100%'
+      });
+      CashRegisterReconciliation.init();
+	});
+</script>
+
+{% endblock %}
